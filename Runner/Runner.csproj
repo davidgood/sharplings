@@ -1,0 +1,748 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>sharplings</ToolCommandName>
+    <PackageId>sharplings</PackageId>
+    <Version>0.2.0</Version>
+    <Description>Interactive C# exercises for CS 111</Description>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <Content Include="..\sharplings\00_intro\intro1.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\00_intro\intro1.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\00_intro\intro2.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\00_intro\intro2.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\00_intro\README.md">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\00_intro\README.md</Link>
+    </Content>
+    <Content Include="..\sharplings\01_variables\README.md">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\01_variables\README.md</Link>
+    </Content>
+    <Content Include="..\sharplings\01_variables\variables1.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\01_variables\variables1.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\01_variables\variables2.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\01_variables\variables2.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\01_variables\variables3.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\01_variables\variables3.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\01_variables\variables4.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\01_variables\variables4.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\01_variables\variables5.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\01_variables\variables5.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\01_variables\variables6.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\01_variables\variables6.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\02_functions\functions1.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\02_functions\functions1.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\02_functions\functions2.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\02_functions\functions2.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\02_functions\functions3.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\02_functions\functions3.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\02_functions\functions4.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\02_functions\functions4.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\02_functions\functions5.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\02_functions\functions5.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\02_functions\README.md">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\02_functions\README.md</Link>
+    </Content>
+    <Content Include="..\sharplings\03_if\if1.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\03_if\if1.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\03_if\if2.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\03_if\if2.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\03_if\if3.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\03_if\if3.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\03_if\README.md">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\03_if\README.md</Link>
+    </Content>
+    <Content Include="..\sharplings\04_primitive_types\primitive_types1.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\04_primitive_types\primitive_types1.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\04_primitive_types\primitive_types2.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\04_primitive_types\primitive_types2.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\04_primitive_types\primitive_types3.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\04_primitive_types\primitive_types3.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\04_primitive_types\primitive_types4.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\04_primitive_types\primitive_types4.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\04_primitive_types\primitive_types5.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\04_primitive_types\primitive_types5.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\04_primitive_types\primitive_types6.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\04_primitive_types\primitive_types6.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\04_primitive_types\README.md">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\04_primitive_types\README.md</Link>
+    </Content>
+    <Content Include="..\sharplings\05_vecs\README.md">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\05_vecs\README.md</Link>
+    </Content>
+    <Content Include="..\sharplings\05_vecs\vecs1.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\05_vecs\vecs1.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\05_vecs\vecs2.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\05_vecs\vecs2.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\06_move_semantics\move_semantics1.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\06_move_semantics\move_semantics1.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\06_move_semantics\move_semantics2.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\06_move_semantics\move_semantics2.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\06_move_semantics\move_semantics3.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\06_move_semantics\move_semantics3.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\06_move_semantics\move_semantics4.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\06_move_semantics\move_semantics4.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\06_move_semantics\move_semantics5.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\06_move_semantics\move_semantics5.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\06_move_semantics\README.md">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\06_move_semantics\README.md</Link>
+    </Content>
+    <Content Include="..\sharplings\07_structs\README.md">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\07_structs\README.md</Link>
+    </Content>
+    <Content Include="..\sharplings\07_structs\structs1.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\07_structs\structs1.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\07_structs\structs2.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\07_structs\structs2.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\07_structs\structs3.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\07_structs\structs3.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\08_enums\enums1.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\08_enums\enums1.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\08_enums\enums2.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\08_enums\enums2.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\08_enums\enums3.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\08_enums\enums3.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\08_enums\README.md">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\08_enums\README.md</Link>
+    </Content>
+    <Content Include="..\sharplings\09_strings\README.md">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\09_strings\README.md</Link>
+    </Content>
+    <Content Include="..\sharplings\09_strings\strings1.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\09_strings\strings1.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\09_strings\strings2.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\09_strings\strings2.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\09_strings\strings3.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\09_strings\strings3.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\09_strings\strings4.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\09_strings\strings4.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\10_modules\modules1.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\10_modules\modules1.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\10_modules\modules2.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\10_modules\modules2.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\10_modules\modules3.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\10_modules\modules3.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\10_modules\README.md">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\10_modules\README.md</Link>
+    </Content>
+    <Content Include="..\sharplings\11_hashmaps\hashmaps1.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\11_hashmaps\hashmaps1.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\11_hashmaps\hashmaps2.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\11_hashmaps\hashmaps2.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\11_hashmaps\hashmaps3.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\11_hashmaps\hashmaps3.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\11_hashmaps\README.md">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\11_hashmaps\README.md</Link>
+    </Content>
+    <Content Include="..\sharplings\12_options\options1.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\12_options\options1.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\12_options\options2.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\12_options\options2.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\12_options\options3.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\12_options\options3.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\12_options\README.md">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\12_options\README.md</Link>
+    </Content>
+    <Content Include="..\sharplings\13_error_handling\errors1.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\13_error_handling\errors1.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\13_error_handling\errors2.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\13_error_handling\errors2.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\13_error_handling\errors3.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\13_error_handling\errors3.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\13_error_handling\errors4.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\13_error_handling\errors4.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\13_error_handling\errors5.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\13_error_handling\errors5.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\13_error_handling\errors6.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\13_error_handling\errors6.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\13_error_handling\README.md">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\13_error_handling\README.md</Link>
+    </Content>
+    <Content Include="..\sharplings\14_generics\generics1.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\14_generics\generics1.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\14_generics\generics2.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\14_generics\generics2.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\14_generics\README.md">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\14_generics\README.md</Link>
+    </Content>
+    <Content Include="..\sharplings\15_traits\README.md">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\15_traits\README.md</Link>
+    </Content>
+    <Content Include="..\sharplings\15_traits\traits1.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\15_traits\traits1.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\15_traits\traits2.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\15_traits\traits2.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\15_traits\traits3.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\15_traits\traits3.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\15_traits\traits4.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\15_traits\traits4.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\15_traits\traits5.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\15_traits\traits5.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\16_lifetimes\lifetimes1.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\16_lifetimes\lifetimes1.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\16_lifetimes\lifetimes2.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\16_lifetimes\lifetimes2.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\16_lifetimes\lifetimes3.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\16_lifetimes\lifetimes3.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\16_lifetimes\README.md">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\16_lifetimes\README.md</Link>
+    </Content>
+    <Content Include="..\sharplings\17_tests\README.md">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\17_tests\README.md</Link>
+    </Content>
+    <Content Include="..\sharplings\17_tests\tests1.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\17_tests\tests1.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\17_tests\tests2.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\17_tests\tests2.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\17_tests\tests3.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\17_tests\tests3.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\18_iterators\iterators1.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\18_iterators\iterators1.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\18_iterators\iterators2.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\18_iterators\iterators2.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\18_iterators\iterators3.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\18_iterators\iterators3.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\18_iterators\iterators4.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\18_iterators\iterators4.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\18_iterators\iterators5.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\18_iterators\iterators5.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\18_iterators\README.md">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\18_iterators\README.md</Link>
+    </Content>
+    <Content Include="..\sharplings\19_smart_pointers\arc1.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\19_smart_pointers\arc1.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\19_smart_pointers\box1.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\19_smart_pointers\box1.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\19_smart_pointers\cow1.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\19_smart_pointers\cow1.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\19_smart_pointers\rc1.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\19_smart_pointers\rc1.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\19_smart_pointers\README.md">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\19_smart_pointers\README.md</Link>
+    </Content>
+    <Content Include="..\sharplings\20_threads\README.md">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\20_threads\README.md</Link>
+    </Content>
+    <Content Include="..\sharplings\20_threads\threads1.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\20_threads\threads1.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\20_threads\threads2.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\20_threads\threads2.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\20_threads\threads3.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\20_threads\threads3.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\21_macros\macros1.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\21_macros\macros1.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\21_macros\macros2.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\21_macros\macros2.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\21_macros\macros3.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\21_macros\macros3.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\21_macros\macros4.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\21_macros\macros4.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\21_macros\README.md">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\21_macros\README.md</Link>
+    </Content>
+    <Content Include="..\sharplings\22_clippy\clippy1.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\22_clippy\clippy1.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\22_clippy\clippy2.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\22_clippy\clippy2.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\22_clippy\clippy3.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\22_clippy\clippy3.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\22_clippy\README.md">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\22_clippy\README.md</Link>
+    </Content>
+    <Content Include="..\sharplings\23_conversions\as_ref_mut.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\23_conversions\as_ref_mut.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\23_conversions\from_into.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\23_conversions\from_into.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\23_conversions\from_str.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\23_conversions\from_str.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\23_conversions\README.md">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\23_conversions\README.md</Link>
+    </Content>
+    <Content Include="..\sharplings\23_conversions\try_from_into.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\23_conversions\try_from_into.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\23_conversions\using_as.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\23_conversions\using_as.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\course.json">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\course.json</Link>
+    </Content>
+    <Content Include="..\sharplings\quizzes\quiz1.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\quizzes\quiz1.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\quizzes\quiz2.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\quizzes\quiz2.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\quizzes\quiz3.cs">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\quizzes\quiz3.cs</Link>
+    </Content>
+    <Content Include="..\sharplings\quizzes\README.md">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\quizzes\README.md</Link>
+    </Content>
+    <Content Include="..\sharplings\README.md">
+      <Pack>false</Pack>
+      <LinkBase>course/</LinkBase>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>course\README.md</Link>
+    </Content>
+    <None Include="../README.md" Pack="true" PackagePath="/" />
+    <Reference Include="Microsoft.CodeAnalysis" HintPath="$(MSBuildToolsPath)/Roslyn/bincore/Microsoft.CodeAnalysis.dll" />
+    <Reference Include="Microsoft.CodeAnalysis.CSharp" HintPath="$(MSBuildToolsPath)/Roslyn/bincore/Microsoft.CodeAnalysis.CSharp.dll" />
+    <Content Include="../sharplings/**/*.cs;../sharplings/**/README.md;../sharplings/sharplings.csproj;../sharplings/course.json"
+             Pack="false" Exclude="../sharplings/.sharplings/**;../sharplings/05_Lists/**;../sharplings/obj/**;../sharplings/bin/**"
+             LinkBase="course" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2012/06/nuspec.xsd">
+  <metadata>
+    <id>CSharplings</id>
+    <version>0.2.0</version>
+    <authors>Runner</authors>
+    <readme>README.md</readme>
+    <description>Interactive C# exercises for CS 111</description>
+    <packageTypes>
+      <packageType name="DotnetTool" />
+    </packageTypes>
+    <repository type="git" />
+  </metadata>
+</package>

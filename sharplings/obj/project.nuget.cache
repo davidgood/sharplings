@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "ibg3jDjosbY=",
+  "success": true,
+  "projectFilePath": "/home/dgood/Projects/csharp/csharplings/sharplings/sharplings.csproj",
+  "expectedPackageFiles": [
+    "/home/dgood/.nuget/packages/microsoft.aspnetcore.app.ref/11.0.1/microsoft.aspnetcore.app.ref.11.0.1.nupkg.sha512"
+  ],
+  "logs": []
+}

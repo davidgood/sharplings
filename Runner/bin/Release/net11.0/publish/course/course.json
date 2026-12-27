@@ -1,0 +1,472 @@
+[
+  {
+    "Path": "00_intro/intro1.cs",
+    "Hint": "Press n after reading the welcome message.",
+    "Expected": null
+  },
+  {
+    "Path": "00_intro/intro2.cs",
+    "Hint": "See how intro1.cs prints a line.",
+    "Expected": "Hello world!"
+  },
+  {
+    "Path": "01_variables/variables1.cs",
+    "Hint": "Declare the local with its type or let C# infer it.",
+    "Expected": "x has the value 5"
+  },
+  {
+    "Path": "01_variables/variables2.cs",
+    "Hint": "Assign a value before the comparison. Try both branches.",
+    "Expected": null
+  },
+  {
+    "Path": "01_variables/variables3.cs",
+    "Hint": "Local variables must be assigned before use.",
+    "Expected": null
+  },
+  {
+    "Path": "01_variables/variables4.cs",
+    "Hint": "Which modifier prevents reassignment?",
+    "Expected": "Number 3\nNumber 5"
+  },
+  {
+    "Path": "01_variables/variables5.cs",
+    "Hint": "The qualified field stays a string. Declare a local integer with the same name.",
+    "Expected": "Spell a number: T-H-R-E-E\nNumber plus two is: 5"
+  },
+  {
+    "Path": "01_variables/variables6.cs",
+    "Hint": "A constant field requires an explicit type.",
+    "Expected": "Number: 3"
+  },
+  {
+    "Path": "02_functions/functions1.cs",
+    "Hint": "Use a static void method.",
+    "Expected": null
+  },
+  {
+    "Path": "02_functions/functions2.cs",
+    "Hint": "The loop compares an integer to num.",
+    "Expected": null
+  },
+  {
+    "Path": "02_functions/functions3.cs",
+    "Hint": "Supply the argument at the call site.",
+    "Expected": "Ring! Call number 1\nRing! Call number 2\nRing! Call number 3\nRing! Call number 4\nRing! Call number 5\nRing! Call number 6\nRing! Call number 7\nRing! Call number 8"
+  },
+  {
+    "Path": "02_functions/functions4.cs",
+    "Hint": "Both branches return whole numbers.",
+    "Expected": "Your sale price is 48"
+  },
+  {
+    "Path": "02_functions/functions5.cs",
+    "Hint": "Send the result back to the caller.",
+    "Expected": "The square of 3 is 9"
+  },
+  {
+    "Path": "03_if/if1.cs",
+    "Hint": "Consider both outcomes of a comparison.",
+    "Expected": null
+  },
+  {
+    "Path": "03_if/if2.cs",
+    "Hint": "Each path must return a string.",
+    "Expected": null
+  },
+  {
+    "Path": "03_if/if3.cs",
+    "Hint": "Use a default case for any other animal.",
+    "Expected": null
+  },
+  {
+    "Path": "quizzes/quiz1.cs",
+    "Hint": "Test both sides of the cutoff.",
+    "Expected": null
+  },
+  {
+    "Path": "04_primitive_types/primitive_types1.cs",
+    "Hint": "Choose a Boolean value.",
+    "Expected": null
+  },
+  {
+    "Path": "04_primitive_types/primitive_types2.cs",
+    "Hint": "Single quotes delimit a char.",
+    "Expected": null
+  },
+  {
+    "Path": "04_primitive_types/primitive_types3.cs",
+    "Hint": "Specify a length between brackets.",
+    "Expected": null
+  },
+  {
+    "Path": "04_primitive_types/primitive_types4.cs",
+    "Hint": "The end of a range is exclusive.",
+    "Expected": null
+  },
+  {
+    "Path": "04_primitive_types/primitive_types5.cs",
+    "Hint": "Put the variable names in parentheses.",
+    "Expected": null
+  },
+  {
+    "Path": "04_primitive_types/primitive_types6.cs",
+    "Hint": "Tuple fields start at Item1.",
+    "Expected": null
+  },
+  {
+    "Path": "05_vecs/vecs1.cs",
+    "Hint": "A list constructor can accept a sequence.",
+    "Expected": null
+  },
+  {
+    "Path": "05_vecs/vecs2.cs",
+    "Hint": "Use Add in the loop and Select in the query.",
+    "Expected": null
+  },
+  {
+    "Path": "06_move_semantics/move_semantics1.cs",
+    "Hint": "IReadOnlyList exposes no Add method.",
+    "Expected": null
+  },
+  {
+    "Path": "06_move_semantics/move_semantics2.cs",
+    "Hint": "Assignment shares a list. Construct a separate copy.",
+    "Expected": null
+  },
+  {
+    "Path": "06_move_semantics/move_semantics3.cs",
+    "Hint": "Pass the variable by reference in both places.",
+    "Expected": null
+  },
+  {
+    "Path": "06_move_semantics/move_semantics4.cs",
+    "Hint": "Both names refer to the same list.",
+    "Expected": null
+  },
+  {
+    "Path": "06_move_semantics/move_semantics5.cs",
+    "Hint": "Match each call to the method signature.",
+    "Expected": null
+  },
+  {
+    "Path": "07_structs/structs1.cs",
+    "Hint": "RGB uses red, green and blue in that order.",
+    "Expected": null
+  },
+  {
+    "Path": "07_structs/structs2.cs",
+    "Hint": "Record structs support non-destructive updates.",
+    "Expected": null
+  },
+  {
+    "Path": "07_structs/structs3.cs",
+    "Hint": "One method compares strings. The other multiplies integers.",
+    "Expected": null
+  },
+  {
+    "Path": "08_enums/enums1.cs",
+    "Hint": "Read the member names in Main.",
+    "Expected": null
+  },
+  {
+    "Path": "08_enums/enums2.cs",
+    "Hint": "Unlike enum members, derived records can carry different data.",
+    "Expected": null
+  },
+  {
+    "Path": "08_enums/enums3.cs",
+    "Hint": "Pattern match the derived records and update the corresponding state.",
+    "Expected": null
+  },
+  {
+    "Path": "09_strings/strings1.cs",
+    "Hint": "Construct a string from the character array.",
+    "Expected": null
+  },
+  {
+    "Path": "09_strings/strings2.cs",
+    "Hint": "AsSpan accepts a starting index.",
+    "Expected": null
+  },
+  {
+    "Path": "09_strings/strings3.cs",
+    "Hint": "String methods return new values.",
+    "Expected": null
+  },
+  {
+    "Path": "09_strings/strings4.cs",
+    "Hint": "AsSpan returns a view. ToString creates a string.",
+    "Expected": null
+  },
+  {
+    "Path": "10_modules/modules1.cs",
+    "Hint": "The method is private to the nested type.",
+    "Expected": null
+  },
+  {
+    "Path": "10_modules/modules2.cs",
+    "Hint": "Use namespace-level using aliases with fully qualified type names.",
+    "Expected": null
+  },
+  {
+    "Path": "10_modules/modules3.cs",
+    "Hint": "A using static directive imports static properties.",
+    "Expected": null
+  },
+  {
+    "Path": "11_hashmaps/hashmaps1.cs",
+    "Hint": "Map fruit names to counts.",
+    "Expected": null
+  },
+  {
+    "Path": "11_hashmaps/hashmaps2.cs",
+    "Hint": "TryAdd keeps existing entries.",
+    "Expected": null
+  },
+  {
+    "Path": "11_hashmaps/hashmaps3.cs",
+    "Hint": "Look up each previous tuple with GetValueOrDefault.",
+    "Expected": null
+  },
+  {
+    "Path": "quizzes/quiz2.cs",
+    "Hint": "Switch on the command and add one result per input.",
+    "Expected": null
+  },
+  {
+    "Path": "12_options/options1.cs",
+    "Hint": "Use a nullable integer for invalid hours.",
+    "Expected": null
+  },
+  {
+    "Path": "12_options/options2.cs",
+    "Hint": "Match a non-null string and use TryPop with an out variable.",
+    "Expected": null
+  },
+  {
+    "Path": "12_options/options3.cs",
+    "Hint": "A type pattern checks for a value and unwraps it.",
+    "Expected": "4\nPoint { X = 4, Y = 8 }"
+  },
+  {
+    "Path": "13_error_handling/errors1.cs",
+    "Hint": "Use a tuple of nullable strings.",
+    "Expected": null
+  },
+  {
+    "Path": "13_error_handling/errors2.cs",
+    "Hint": "TryParse reports success separately from the value.",
+    "Expected": null
+  },
+  {
+    "Path": "13_error_handling/errors3.cs",
+    "Hint": "Catch the exception thrown by int.Parse.",
+    "Expected": "Invalid quantity"
+  },
+  {
+    "Path": "13_error_handling/errors4.cs",
+    "Hint": "Use two different error values.",
+    "Expected": null
+  },
+  {
+    "Path": "13_error_handling/errors5.cs",
+    "Hint": "Both exceptions derive from the same base class.",
+    "Expected": null
+  },
+  {
+    "Path": "13_error_handling/errors6.cs",
+    "Hint": "Check the result of TryParse before checking the sign.",
+    "Expected": null
+  },
+  {
+    "Path": "14_generics/generics1.cs",
+    "Hint": "Check the value passed to Add.",
+    "Expected": null
+  },
+  {
+    "Path": "14_generics/generics2.cs",
+    "Hint": "Introduce a type parameter on the record.",
+    "Expected": null
+  },
+  {
+    "Path": "15_traits/traits1.cs",
+    "Hint": "Concatenate the suffix and return the new string.",
+    "Expected": null
+  },
+  {
+    "Path": "15_traits/traits2.cs",
+    "Hint": "A public instance method must match the signature.",
+    "Expected": null
+  },
+  {
+    "Path": "15_traits/traits3.cs",
+    "Hint": "Interface members can have method bodies.",
+    "Expected": null
+  },
+  {
+    "Path": "15_traits/traits4.cs",
+    "Hint": "Use the interface for both parameters.",
+    "Expected": null
+  },
+  {
+    "Path": "15_traits/traits5.cs",
+    "Hint": "Separate constraints with a comma.",
+    "Expected": null
+  },
+  {
+    "Path": "quizzes/quiz3.cs",
+    "Hint": "Parameterize the grade type.",
+    "Expected": null
+  },
+  {
+    "Path": "16_lifetimes/lifetimes1.cs",
+    "Hint": "A scoped parameter cannot escape the method.",
+    "Expected": null
+  },
+  {
+    "Path": "16_lifetimes/lifetimes2.cs",
+    "Hint": "A name declared inside braces is local to that block.",
+    "Expected": "9\nlong text"
+  },
+  {
+    "Path": "16_lifetimes/lifetimes3.cs",
+    "Hint": "Use a stack-only struct.",
+    "Expected": "1984 by George Orwell"
+  },
+  {
+    "Path": "17_tests/tests1.cs",
+    "Hint": "Use ! to assert that a condition is false.",
+    "Expected": null
+  },
+  {
+    "Path": "17_tests/tests2.cs",
+    "Hint": "Each step doubles the previous value.",
+    "Expected": null
+  },
+  {
+    "Path": "17_tests/tests3.cs",
+    "Hint": "Supply one invalid argument at a time.",
+    "Expected": null
+  },
+  {
+    "Path": "18_iterators/iterators1.cs",
+    "Hint": "MoveNext advances to the next item.",
+    "Expected": null
+  },
+  {
+    "Path": "18_iterators/iterators2.cs",
+    "Hint": "Handle an empty string before indexing. Use Select.",
+    "Expected": null
+  },
+  {
+    "Path": "18_iterators/iterators3.cs",
+    "Hint": "Check long.MinValue divided by -1 before taking the remainder.",
+    "Expected": null
+  },
+  {
+    "Path": "18_iterators/iterators4.cs",
+    "Hint": "Seed Aggregate with the multiplicative identity.",
+    "Expected": null
+  },
+  {
+    "Path": "18_iterators/iterators5.cs",
+    "Hint": "Count the matching Values, then sum those counts.",
+    "Expected": null
+  },
+  {
+    "Path": "19_smart_pointers/box1.cs",
+    "Hint": "A struct cannot contain another instance of itself by value.",
+    "Expected": null
+  },
+  {
+    "Path": "19_smart_pointers/rc1.cs",
+    "Hint": "Count references explicitly. C# does not expose a reference count.",
+    "Expected": null
+  },
+  {
+    "Path": "19_smart_pointers/arc1.cs",
+    "Hint": "Each task can capture the same reference.",
+    "Expected": null
+  },
+  {
+    "Path": "19_smart_pointers/cow1.cs",
+    "Hint": "Check Any before allocating a transformed array.",
+    "Expected": null
+  },
+  {
+    "Path": "20_threads/threads1.cs",
+    "Hint": "Each Task<long> has a Result that waits for completion.",
+    "Expected": null
+  },
+  {
+    "Path": "20_threads/threads2.cs",
+    "Hint": "Use Interlocked with a reference to the counter.",
+    "Expected": null
+  },
+  {
+    "Path": "20_threads/threads3.cs",
+    "Hint": "Pass the same destination to each producer.",
+    "Expected": null
+  },
+  {
+    "Path": "21_macros/macros1.cs",
+    "Hint": "Use the syntax for a method call.",
+    "Expected": "Hello!"
+  },
+  {
+    "Path": "21_macros/macros2.cs",
+    "Hint": "A local delegate must be assigned before use.",
+    "Expected": "Hello!"
+  },
+  {
+    "Path": "21_macros/macros3.cs",
+    "Hint": "Qualify the static member.",
+    "Expected": "Hello!"
+  },
+  {
+    "Path": "21_macros/macros4.cs",
+    "Hint": "Expression-bodied methods end with a semicolon.",
+    "Expected": "Hello!\nValue: 7777"
+  },
+  {
+    "Path": "22_clippy/clippy1.cs",
+    "Hint": "Use the constant in Math. Warnings count as errors here.",
+    "Expected": null
+  },
+  {
+    "Path": "22_clippy/clippy2.cs",
+    "Hint": "Pattern matching can unwrap int? safely.",
+    "Expected": null
+  },
+  {
+    "Path": "22_clippy/clippy3.cs",
+    "Hint": "Check for a value before reading. Tuple assignment swaps two values.",
+    "Expected": null
+  },
+  {
+    "Path": "23_conversions/using_as.cs",
+    "Hint": "Cast either integer to double before division.",
+    "Expected": null
+  },
+  {
+    "Path": "23_conversions/from_into.cs",
+    "Hint": "Use an implicit conversion operator, Split and byte.TryParse.",
+    "Expected": null
+  },
+  {
+    "Path": "23_conversions/from_str.cs",
+    "Hint": "Validate the number of fields before indexing.",
+    "Expected": null
+  },
+  {
+    "Path": "23_conversions/try_from_into.cs",
+    "Hint": "Validate the span once and forward the tuple to it.",
+    "Expected": null
+  },
+  {
+    "Path": "23_conversions/as_ref_mut.cs",
+    "Hint": "Use Encoding.UTF8, EnumerateRunes and INumber<T>.",
+    "Expected": null
+  }
+]

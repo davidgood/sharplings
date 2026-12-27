@@ -1,0 +1,13 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Library gives each exercise an IDE context without selecting a single Main. -->
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <OutputType>Library</OutputType>
+    <RootNamespace>sharplings</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="05_Lists/**;.sharplings/**" />
+  </ItemGroup>
+</Project>

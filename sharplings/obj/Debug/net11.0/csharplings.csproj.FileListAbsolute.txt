@@ -1,0 +1,16 @@
+/home/dgood/Projects/csharp/csharplings/csharplings/bin/Debug/net11.0/csharplings
+/home/dgood/Projects/csharp/csharplings/csharplings/bin/Debug/net11.0/csharplings.deps.json
+/home/dgood/Projects/csharp/csharplings/csharplings/bin/Debug/net11.0/csharplings.runtimeconfig.json
+/home/dgood/Projects/csharp/csharplings/csharplings/bin/Debug/net11.0/csharplings.runtimeconfig.dev.json
+/home/dgood/Projects/csharp/csharplings/csharplings/bin/Debug/net11.0/csharplings.dll
+/home/dgood/Projects/csharp/csharplings/csharplings/bin/Debug/net11.0/csharplings.pdb
+/home/dgood/Projects/csharp/csharplings/csharplings/obj/Debug/net11.0/csharplings.GeneratedMSBuildEditorConfig.editorconfig
+/home/dgood/Projects/csharp/csharplings/csharplings/obj/Debug/net11.0/csharplings.AssemblyInfoInputs.cache
+/home/dgood/Projects/csharp/csharplings/csharplings/obj/Debug/net11.0/csharplings.AssemblyInfo.cs
+/home/dgood/Projects/csharp/csharplings/csharplings/obj/Debug/net11.0/csharplings.csproj.CoreCompileInputs.cache
+/home/dgood/Projects/csharp/csharplings/csharplings/obj/Debug/net11.0/csharplings.dll
+/home/dgood/Projects/csharp/csharplings/csharplings/obj/Debug/net11.0/refint/csharplings.dll
+/home/dgood/Projects/csharp/csharplings/csharplings/obj/Debug/net11.0/csharplings.pdb
+/home/dgood/Projects/csharp/csharplings/csharplings/obj/Debug/net11.0/csharplings.genruntimeconfig.cache
+/home/dgood/Projects/csharp/csharplings/csharplings/obj/Debug/net11.0/ref/csharplings.dll
+/home/dgood/Projects/csharp/csharplings/csharplings/obj/Debug/net11.0/csharpli.50E0CEC2.Up2Date

@@ -1,3 +1,5 @@
+[![CI](https://github.com/davidgood/sharplings/actions/workflows/ci.yml/badge.svg)](https://github.com/davidgood/sharplings/actions/workflows/ci.yml)
+
 # sharplings · CS 111
 
 sharplings is a C# adaptation of [Rustlings](https://github.com/rust-lang/rustlings). Students edit ordinary C# programs in an IDE or text editor. The terminal watches the current file, checks it on save and waits for **n** before moving on.

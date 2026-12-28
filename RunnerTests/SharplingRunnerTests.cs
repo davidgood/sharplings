@@ -31,7 +31,12 @@ public sealed class SharplingRunnerTests : IDisposable {
   }
 
   private SharplingRunner CreateRunner(string directory, Func<Task<string?>> readKey) {
-    var console = AnsiConsole.Create(new AnsiConsoleSettings { Out = new AnsiConsoleOutput(_output) });
+    var console = AnsiConsole.Create(new AnsiConsoleSettings {
+      Out = new AnsiConsoleOutput(_output),
+      Ansi = AnsiSupport.No,
+      Interactive = InteractionSupport.No
+    });
+    console.Profile.Width = 80;
     return new SharplingRunner(console, _error, readKey, _checker, directory, _templates);
   }
 
@@ -39,6 +44,34 @@ public sealed class SharplingRunnerTests : IDisposable {
     Task.FromResult(_keys.TryDequeue(out var key) ? key : null);
 
   private string Progress => Path.Combine(_root.FullName, ".sharplings", "progress.txt");
+
+  [Theory]
+  [InlineData(true)]
+  [InlineData(false)]
+  public async Task Start_Hint_ShowsMultilineTextAndRestoresProgressAndCommands(bool passed) {
+    File.WriteAllText(Path.Combine(_templates, "course.json"), """
+      [{"Path":"first.cs","Hint":"Use [index].\n\nTry again."}]
+      """);
+    _checker.Passes = passed;
+    _keys.Enqueue("h");
+    _keys.Enqueue("q");
+
+    (await _runner.Start(["watch"])).Should().Be(0);
+
+    var text = _output.ToString().ReplaceLineEndings("\n");
+    var sections = text.Split("Hint\n");
+    sections.Should().HaveCount(2);
+    var view = sections[1];
+    view.Should().StartWith("Use [index].\n\nTry again.\n\nProgress: [>")
+        .And.Contain("] 0/1\nCurrent Exercise: first.cs\n\n")
+        .And.EndWith(Markup.Remove(Strings.Menu))
+        .And.NotContain(Markup.Remove(Strings.HintCommand));
+    var next = Markup.Remove(Strings.NextCommand);
+    if (passed) view.Should().Contain(next);
+    else view.Should().NotContain(next);
+    _checker.Checked.Should().ContainSingle();
+    File.Exists(Progress).Should().BeFalse();
+  }
 
   [Theory]
   [InlineData("h")]

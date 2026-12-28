@@ -150,8 +150,17 @@
   <data name="Header" xml:space="preserve">
     <value>[#D75F00]Sharplings | CS 111[/]</value>
   </data>
+  <data name="HintHeading" xml:space="preserve">
+    <value>[bold yellow]Hint[/]</value>
+  </data>
+  <data name="HintCommand" xml:space="preserve">
+    <value>[bold yellow](h)[/]:hint / </value>
+  </data>
+  <data name="NextCommand" xml:space="preserve">
+    <value>[bold yellow](n)[/]:next / </value>
+  </data>
   <data name="Menu" xml:space="preserve">
-    <value>[bold yellow](h)[/]:hint / [bold yellow](l)[/]:list / [bold yellow](r)[/]:reset / [bold yellow](q)[/]:quit ? </value>
+    <value>[bold yellow](l)[/]:list / [bold yellow](r)[/]:reset / [bold yellow](q)[/]:quit ? </value>
   </data>
   <data name="MissingCourseFilesError" xml:space="preserve">
     <value>Open your course directory or run sharplings init first.</value>
@@ -166,8 +175,7 @@
     <value>[Green]Passed![/] Press n to continue.</value>
   </data>
   <data name="Progress" xml:space="preserve">
-    <value>
-Progress: ([green]{0}[/][Yellow]&gt;[/]{1}) {2}/{3}</value>
+    <value>Progress: [[[green]{0}[/][Yellow]&gt;[/][Red1]{1}[/]]] {2}/{3}</value>
   </data>
   <data name="RetryMessage" xml:space="preserve">
     <value>Edit the file and save to retry.</value>

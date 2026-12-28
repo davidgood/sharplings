@@ -36,7 +36,7 @@
   },
   {
     "Path": "01_variables/variables6.cs",
-    "Hint": "A constant field requires an explicit type.",
+    "Hint": "Use const for a value that is known at compile time and cannot change.\n\nIn C#, a constant needs an explicit type between const and its name. For example, const string Greeting = \"Hello\"; declares a constant string.\n\nWhich type would you use for the whole number 3?",
     "Expected": "Number: 3"
   },
   {

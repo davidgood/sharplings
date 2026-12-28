@@ -155,8 +155,23 @@ public sealed class SharplingRunner {
   private string FileFor(Exercise e, string root) =>
     Path.GetFullPath(e.Path, root);
 
+  private void ShowProgressAndMenu(RunnerOptions options, bool passed, bool showHintCommand) {
+    var current = options.CurrentIndex;
+    var total = options.Exercises.Length;
+    var label = string.Format(Strings.Progress, "", "", current, total);
+    var width = Math.Max(0, _console.Profile.Width - Markup.Remove(label).Length - 1);
+    var complete = width * current / total;
+    _console.MarkupLine(Strings.Progress, new string('#', complete), new string('-', width - complete), current, total);
+    _console.MarkupLine(Strings.CurrentExercise, Markup.Escape(options.Exercises[current].Path));
+    _console.WriteLine();
+
+    if (showHintCommand) _console.Markup(Strings.HintCommand);
+    if (passed) _console.Markup(Strings.NextCommand);
+    _console.Markup(Strings.Menu);
+  }
+
   private async Task<int> Run(RunnerOptions options) {
-    _console.MarkupLine(Strings.Header);
+    _console.MarkupLine(Strings.Header + Environment.NewLine);
 
     Task<string?>? input = null;
     while (options.CurrentIndex < options.Exercises.Length) {
@@ -176,17 +191,10 @@ public sealed class SharplingRunner {
         if (options.Args is ["run"]) return passed ? 0 : 1;
         if (source != Read()) continue;
         _console.MarkupLine(passed ? Strings.PassedMessage : Strings.RetryMessage);
+        _console.WriteLine();
       }
 
-      //
-      //  Current progress indicator
-      //
-      var bars = options.Exercises.Length;
-      var completedHashes = new string('#', options.CurrentIndex == 0 ? 0 : options.CurrentIndex - 1);
-      var remaining = new string('-', bars - options.CurrentIndex);
-      _console.MarkupLine(Strings.Progress, completedHashes, remaining, options.CurrentIndex, options.Exercises.Length);
-      _console.MarkupLine(Strings.CurrentExercise, path);
-      _console.Markup(Strings.Menu);
+      ShowProgressAndMenu(options, passed, showHintCommand: true);
 
       while (true) {
         string? key;
@@ -209,12 +217,18 @@ public sealed class SharplingRunner {
           case null or "q":
             return 0;
           case "h":
-            await _output.WriteLineAsync(item.Hint);
+            if (_console.Profile.Capabilities.Interactive) _console.Clear();
+            else _console.WriteLine();
+
+            _console.MarkupLine(Strings.HintHeading);
+            _console.WriteLine(item.Hint);
+            _console.WriteLine();
+            ShowProgressAndMenu(options, passed, showHintCommand: false);
             continue;
           case "l":
             await _output.WriteLineAsync();
             ListCourse(options.Exercises, options.CurrentIndex);
-            _console.MarkupLine(Strings.CurrentExercise, path);
+            ShowProgressAndMenu(options, passed, showHintCommand: true);
             continue;
           case "r":
             _output.WriteLine(Strings.DiscardEdits, item.Path);

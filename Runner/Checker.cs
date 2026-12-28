@@ -51,7 +51,7 @@ internal sealed class Checker(IAnsiConsole console) : IChecker {
       foreach (var diagnostic in compilationResult.Diagnostics.Where(d => d.Severity >= DiagnosticSeverity.Warning)
                                                   .Take(8))
         console.MarkupLineInterpolated($"[Red1]{diagnostic}[/]");
-
+      
       if (!compilationResult.Success) return false;
 
       //

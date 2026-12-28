@@ -105,6 +105,24 @@ namespace Runner.Resources {
             }
         }
         
+        internal static string HintHeading {
+            get {
+                return ResourceManager.GetString("HintHeading", resourceCulture);
+            }
+        }
+
+        internal static string HintCommand {
+            get {
+                return ResourceManager.GetString("HintCommand", resourceCulture);
+            }
+        }
+
+        internal static string NextCommand {
+            get {
+                return ResourceManager.GetString("NextCommand", resourceCulture);
+            }
+        }
+
         internal static string Menu {
             get {
                 return ResourceManager.GetString("Menu", resourceCulture);

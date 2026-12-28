@@ -3,31 +3,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using Spectre.Console;
-
 namespace Runner;
-
-internal readonly struct Exercise(string path, string hint, Option<string> expected) {
-  public required string         Path     { get; init; } = path;
-  public required string         Hint     { get; init; } = hint;
-  public          Option<string> Expected { get; init; } = expected;
-}
-
-internal struct RunnerOptions(
-  string[]     args,
-  int          currentIndex,
-  Exercise[]   exercises,
-  string       rootPath,
-  List<string> completed,
-  string       stateDir,
-  string       progress) {
-  public string[]     Args         { get; init; } = args;
-  public int          CurrentIndex { get; set; }  = currentIndex;
-  public Exercise[]   Exercises    { get; init; } = exercises;
-  public string       RootPath     { get; init; } = rootPath;
-  public List<string> Completed    { get; init; } = completed;
-  public string       StateDir     { get; init; } = stateDir;
-  public string       Progress     { get; init; } = progress;
-}
 
 public static class SharplingRunner {
   public static async Task<int> Main(string[] args) {

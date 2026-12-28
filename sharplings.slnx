@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="Runner/Runner.csproj" />
+  <Project Path="RunnerTests/RunnerTests.csproj" />
+  <Project Path="sharplings\sharplings.csproj">
+    <Build Project="false" />
+  </Project>
+</Solution>

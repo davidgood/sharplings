@@ -9,5 +9,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Remove="05_Lists/**;.sharplings/**" />
+    <Compile Include="05_lists\lists1.cs" />
+    <Compile Include="05_lists\lists2.cs" />
   </ItemGroup>
 </Project>

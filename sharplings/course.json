@@ -115,12 +115,12 @@
     "Expected": null
   },
   {
-    "Path": "05_vecs/vecs1.cs",
+    "Path": "05_lists/lists1.cs",
     "Hint": "A list constructor can accept a sequence.",
     "Expected": null
   },
   {
-    "Path": "05_vecs/vecs2.cs",
+    "Path": "05_lists/lists2.cs",
     "Hint": "Use Add in the loop and Select in the query.",
     "Expected": null
   },
@@ -290,27 +290,27 @@
     "Expected": null
   },
   {
-    "Path": "15_traits/traits1.cs",
+    "Path": "15_interfaces/interfaces1.cs",
     "Hint": "Concatenate the suffix and return the new string.",
     "Expected": null
   },
   {
-    "Path": "15_traits/traits2.cs",
+    "Path": "15_interfaces/interfaces2.cs",
     "Hint": "A public instance method must match the signature.",
     "Expected": null
   },
   {
-    "Path": "15_traits/traits3.cs",
+    "Path": "15_interfaces/interfaces3.cs",
     "Hint": "Interface members can have method bodies.",
     "Expected": null
   },
   {
-    "Path": "15_traits/traits4.cs",
+    "Path": "15_interfaces/interfaces4.cs",
     "Hint": "Use the interface for both parameters.",
     "Expected": null
   },
   {
-    "Path": "15_traits/traits5.cs",
+    "Path": "15_interfaces/interfaces5.cs",
     "Hint": "Separate constraints with a comma.",
     "Expected": null
   },

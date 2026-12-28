@@ -2,6 +2,7 @@ using System.Diagnostics;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
+using Runner.Resources;
 using Spectre.Console;
 
 namespace Runner;
@@ -68,7 +69,7 @@ internal static class Checker {
 
       var expected = exercise.Expected.Match(
                                       some: e => e,
-                                      none: () => "No expected results."
+                                      none: () => Strings.NoExpectedResults
                                      );
 
       return await Run(workingDirectory.FullName, expected);
@@ -101,13 +102,13 @@ internal static class Checker {
       if (child.ExitCode != 0) return false;
       if (expected == null || output[0].ReplaceLineEndings("\n").TrimEnd('\n') == expected)
         return true;
-      Console.WriteLine($"Expected output:\n{expected}");
+      Console.WriteLine(Strings.ExpectedOutput + Environment.NewLine, expected);
       return false;
     }
     catch (OperationCanceledException) {
       if (!child.HasExited) child.Kill(true);
       await child.WaitForExitAsync(timeout.Token);
-      Console.WriteLine("Time or output limit exceeded. Check for an infinite loop.");
+      Console.WriteLine(Strings.TimeoutMessage);
       return false;
     }
   }

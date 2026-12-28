@@ -2,6 +2,10 @@
 
 sharplings is a C# adaptation of [Rustlings](https://github.com/rust-lang/rustlings). Students edit ordinary C# programs in an IDE or text editor. The terminal watches the current file, checks it on save and waits for **n** before moving on.
 
+Some rustlings concepts, such as ownership and lifetimes, don't translate directly to C#, so I had to make adjustments to the exercises to accomodate language differences. 
+
+Sharplings is built on .Net 11 on Linux.  It should work on macOS and Windows as well.
+
 ## Try it from this repository
 
 Install the .NET 11 SDK. From the solution directory run:
@@ -31,7 +35,7 @@ cd sharplings
 sharplings
 ```
 
-Open the generated folder in your editor. It contains the C# project and 94 exercises, including three quizzes. It omits the instructor's Rust reference files and previous prototypes. See the [student guide](sharplings/README.md) for commands.
+Open the generated folder in your editor. It contains the C# project and 94 exercises, including three quizzes. See the [student guide](sharplings/README.md) for commands.
 
 ## Maintaining the course
 

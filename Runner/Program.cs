@@ -1,12 +1,20 @@
 using System.ComponentModel;
+using System.Globalization;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
+using Runner.Resources;
 using Spectre.Console;
 namespace Runner;
 
 public static class SharplingRunner {
   public static async Task<int> Main(string[] args) {
+    
+    Console.OutputEncoding       = Encoding.UTF8;
+    Console.InputEncoding        = Encoding.UTF8;
+    CultureInfo.CurrentCulture   = CultureInfo.CurrentCulture;
+    CultureInfo.CurrentUICulture = CultureInfo.CurrentCulture; 
+    
     try {
       return await Start(args);
     }
@@ -23,7 +31,7 @@ public static class SharplingRunner {
     }
 
     if (args is not ([] or ["watch"] or ["check"] or ["list"] or ["hint"] or ["run"] or ["reset"])) {
-      Console.WriteLine("Usage: sharplings [init|watch|check|list|hint|run|reset]");
+      Console.WriteLine(Strings.UsageHelp);
       return args is ["--help" or "-h"] ? 0 : 2;
     }
 
@@ -35,7 +43,7 @@ public static class SharplingRunner {
                         && !File.Exists(Path.Combine(here.FullName, "sharplings.slnx")))
       here = here.Parent;
     if (here == null) {
-      await Console.Error.WriteLineAsync("Open your course directory or run sharplings init first.");
+      await Console.Error.WriteLineAsync(Strings.MissingCourseFilesError);
       return 2;
     }
 
@@ -77,11 +85,9 @@ public static class SharplingRunner {
     //
     //  Display status and menu
     //
-    AnsiConsole.MarkupLine("[#D75F00]Sharplings | CS 111[/]");
-    
     var status  = await Run(options);
 
-    Console.WriteLine($"{exercises.Length}/{exercises.Length} complete. Congratulations!");
+    Console.WriteLine(Strings.CompleteCongratulations, exercises.Length, exercises.Length);
     return 0;
     
   }
@@ -94,7 +100,7 @@ public static class SharplingRunner {
         return 1;
     }
 
-    Console.WriteLine($"All {exercises.Length} exercises passed.");
+    Console.WriteLine(Strings.AllExercisesPassed, exercises.Length);
     return 0;
   }
   
@@ -116,8 +122,18 @@ public static class SharplingRunner {
   }
   
   private static void ListCourse(Exercise[] exercises, int currentIndex) {
-    for (var i = 0; i < exercises.Length; i++)
-      Console.WriteLine($"{(i < currentIndex ? "[x]" : i == currentIndex ? " > " : "[ ]")} {exercises[i].Path}");
+    const string checkMark     = "[Green3][[\u2714]]";
+    const string currentMarker = "[Yellow1][[>]]";
+    const string incomplete    = "[White][[ ]]";
+    
+    for (var i = 0; i < exercises.Length; i++) {
+      AnsiConsole.MarkupLine("{0} {1}[/]", 
+                             (i  < currentIndex ? checkMark : 
+                               i == currentIndex ? 
+                                 currentMarker : 
+                                 incomplete ),
+                             exercises[i].Path);
+    }
   }
   
   private static string FileFor(Exercise e, string root) {
@@ -125,6 +141,8 @@ public static class SharplingRunner {
   }
 
   private static async Task<int> Run(RunnerOptions options) {
+    AnsiConsole.MarkupLine(Strings.Header);
+    
     Task<string?>? input = null;
     while (options.CurrentIndex < options.Exercises.Length) {
       var item = options.Exercises[options.CurrentIndex];
@@ -138,20 +156,22 @@ public static class SharplingRunner {
       var source = Read();
       var passed = false;
       if (options.Args is not ["reset"]) {
-        if (source == null) Console.WriteLine("Missing exercise. Press r to restore it.");
+        if (source == null) Console.WriteLine(Strings.MissingExerciseMessage);
         else passed = await Checker.Compile(item, path, source);
         if (options.Args is ["run"]) return passed ? 0 : 1;
         if (source != Read()) continue;
-        AnsiConsole.MarkupLine(passed ? "[Green]Passed![/] Press n to continue." : "Edit the file and save to retry.");
+        AnsiConsole.MarkupLine(passed ? Strings.PassedMessage : Strings.RetryMessage);
       }
 
       //
       //  Current progress indicator
       //
-      var bars = options.Exercises.Length;
-      AnsiConsole.MarkupLineInterpolated($"\nProgress: ([green]{new string('#', options.CurrentIndex - 1)}[/][Yellow]>[/]{new string('-', bars  - options.CurrentIndex)}) {options.CurrentIndex}/{options.Exercises.Length}");
-      AnsiConsole.MarkupLineInterpolated($"Current Exercise: [#00FFFF]{path}[/]\n");
-      AnsiConsole.Markup("[bold yellow](h)[/]:hint / [bold yellow](l)[/]:list / [bold yellow](r)[/]:reset / [bold yellow](q)[/]:quit ? ");
+      var bars         = options.Exercises.Length;
+      var completedHashes = new string('#', options.CurrentIndex - 1);
+      var remaining       = new string('-', bars                 - options.CurrentIndex);
+      AnsiConsole.MarkupLine(Strings.Progress, completedHashes , remaining, options.CurrentIndex, options.Exercises.Length);
+      AnsiConsole.MarkupLine(Strings.CurrentExercise, path);
+      AnsiConsole.Markup(Strings.Menu);
       
       while (true) {
         string? key;
@@ -177,11 +197,12 @@ public static class SharplingRunner {
             Console.WriteLine(item.Hint);
             break;
           case "l":
+            Console.WriteLine();
             ListCourse(options.Exercises, options.CurrentIndex);
-            AnsiConsole.MarkupLineInterpolated($"Current Exercise: [#00FFFF]{path}[/]\n");
+            AnsiConsole.MarkupLine(Strings.CurrentExercise, path);
             break;
           case "r":
-            Console.WriteLine($"Discard edits to {item.Path}? [y/N]");
+            Console.WriteLine(Strings.DiscardEdits, item.Path);
             if (await ReadCommand() is "y" or "yes") {
               Directory.CreateDirectory(Path.GetDirectoryName(path)!);
               File.Copy(Starter(item, options.StateDir), path, true);
@@ -193,7 +214,7 @@ public static class SharplingRunner {
         }
 
         if (!passed || source == null) {
-          Console.WriteLine("Fix this exercise first.");
+          Console.WriteLine(Strings.FixExerciseMessage);
           continue;
         }
 

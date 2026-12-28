@@ -1,5 +1,4 @@
 using System.ComponentModel;
-using System.Globalization;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
@@ -7,43 +6,69 @@ using Runner.Resources;
 using Spectre.Console;
 namespace Runner;
 
-public static class SharplingRunner {
+public sealed class SharplingRunner {
+  private readonly IAnsiConsole        _console;
+  private readonly TextWriter          _output;
+  private readonly TextWriter          _error;
+  private readonly Func<Task<string?>> _readKey;
+  private readonly IChecker            _checker;
+  private readonly string              _workingDirectory;
+  private readonly string              _templatesDir;
+
+  internal SharplingRunner(IAnsiConsole console, TextWriter error,            Func<Task<string?>> readKey,
+                           IChecker     checker, string     workingDirectory, string              templatesDir) {
+    _console          = console;
+    _output           = console.Profile.Out.Writer;
+    _error            = error;
+    _readKey          = readKey;
+    _checker          = checker;
+    _workingDirectory = workingDirectory;
+    _templatesDir     = templatesDir;
+  }
+
   public static async Task<int> Main(string[] args) {
-    
-    Console.OutputEncoding       = Encoding.UTF8;
-    Console.InputEncoding        = Encoding.UTF8;
-    CultureInfo.CurrentCulture   = CultureInfo.CurrentCulture;
-    CultureInfo.CurrentUICulture = CultureInfo.CurrentCulture; 
-    
+    Console.OutputEncoding = Encoding.UTF8;
+    Console.InputEncoding  = Encoding.UTF8;
+
+    var console = AnsiConsole.Console;
+    var runner = new SharplingRunner(console, Console.Error, ReadKey, new Checker(console),
+                                     Environment.CurrentDirectory, Path.Combine(AppContext.BaseDirectory, "course"));
+    return await runner.Start(args);
+
+    Task<string?> ReadKey() => Task.Run(() => Console.IsInputRedirected
+                                          ? Console.ReadLine()
+                                          : Console.ReadKey(true).KeyChar.ToString());
+  }
+
+  internal async Task<int> Start(string[] args) {
     try {
-      return await Start(args);
+      return await Execute(args);
     }
     catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException or Win32Exception) {
-      await Console.Error.WriteLineAsync(e.Message);
+      await _error.WriteLineAsync(e.Message);
       return 2;
     }
   }
 
-  private static async Task<int> Start(string[] args) {
-    var templatesDir = Path.Combine(AppContext.BaseDirectory, "course");
+  private async Task<int> Execute(string[] args) {
     if (args is ["init"]) {
-      return Initialize(templatesDir);
+      return Initialize();
     }
 
     if (args is not ([] or ["watch"] or ["check"] or ["list"] or ["hint"] or ["run"] or ["reset"])) {
-      Console.WriteLine(Strings.UsageHelp);
+      await _output.WriteLineAsync(Strings.UsageHelp);
       return args is ["--help" or "-h"] ? 0 : 2;
     }
 
     // 
     //  Check that we have the course files to work with
     //
-    var here = new DirectoryInfo(Environment.CurrentDirectory);
+    var here = new DirectoryInfo(_workingDirectory);
     while (here != null && !File.Exists(Path.Combine(here.FullName, "sharplings.csproj"))
                         && !File.Exists(Path.Combine(here.FullName, "sharplings.slnx")))
       here = here.Parent;
     if (here == null) {
-      await Console.Error.WriteLineAsync(Strings.MissingCourseFilesError);
+      await _error.WriteLineAsync(Strings.MissingCourseFilesError);
       return 2;
     }
 
@@ -55,13 +80,13 @@ public static class SharplingRunner {
       : here.FullName;
     var exercises = JsonSerializer.Deserialize<Exercise[]>(
                                                            await File.ReadAllTextAsync(
-                                                            Path.Combine(templatesDir, "course.json")))!;
-    var stateDir    = Path.Combine(root,  ".sharplings");
+                                                            Path.Combine(_templatesDir, "course.json")))!;
+    var stateDir = Path.Combine(root,     ".sharplings");
     var progress = Path.Combine(stateDir, "progress.txt");
 
     var completed = File.Exists(progress) ? (await File.ReadAllLinesAsync(progress)).ToList() : new List<string>();
-    
-    var options      = new RunnerOptions(args, 0, exercises, root, completed, stateDir, progress);
+
+    var options = new RunnerOptions(args, 0, exercises, root, completed, stateDir, progress);
     options.CurrentIndex = Current(options);
 
     switch (args) {
@@ -79,75 +104,65 @@ public static class SharplingRunner {
       var original = Starter(item, stateDir);
       if (File.Exists(original)) continue;
       Directory.CreateDirectory(Path.GetDirectoryName(original)!);
-      File.Copy(Path.Combine(templatesDir, item.Path), original);
+      File.Copy(Path.Combine(_templatesDir, item.Path), original);
     }
 
-    //
-    //  Display status and menu
-    //
-    var status  = await Run(options);
-
-    Console.WriteLine(Strings.CompleteCongratulations, exercises.Length, exercises.Length);
-    return 0;
-    
+    return await Run(options);
   }
 
-  private static async Task<int> PerformCheck(Exercise[] exercises, string root) {
+  private async Task<int> PerformCheck(Exercise[] exercises, string root) {
     foreach (var item in exercises) {
-      Console.WriteLine(item.Path);
+      _output.WriteLine(item.Path);
       var file = FileFor(item, root);
-      if (!File.Exists(file) || !await Checker.Compile(item, file, await File.ReadAllTextAsync(file)))
+      if (!File.Exists(file) || !await _checker.Compile(item, file, await File.ReadAllTextAsync(file)))
         return 1;
     }
 
-    Console.WriteLine(Strings.AllExercisesPassed, exercises.Length);
+    _output.WriteLine(Strings.AllExercisesPassed, exercises.Length);
     return 0;
   }
-  
-  private static string Stamp(Exercise e, string text) {
-    return e.Path + " " + Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(text)));
-  }
-  
-  private static int Current(RunnerOptions options) {
+
+  private string Stamp(Exercise e, string text) =>
+    e.Path + " " + Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(text)));
+
+  private int Current(RunnerOptions options) {
     var i = 0;
-    while (i < Math.Min(options.Completed.Count, options.Exercises.Length) && File.Exists(FileFor(options.Exercises[i], options.RootPath))
-                                                           && options.Completed[i] == Stamp(options.Exercises[i],
-                                                                File.ReadAllText(FileFor(options.Exercises[i], options.RootPath)))) i++;
+    while (i < Math.Min(options.Completed.Count, options.Exercises.Length) &&
+           File.Exists(FileFor(options.Exercises[i], options.RootPath))
+        && options.Completed[i] == Stamp(options.Exercises[i],
+                                         File.ReadAllText(FileFor(options.Exercises[i], options.RootPath)))) i++;
     options.Completed.RemoveRange(i, options.Completed.Count - i);
     return i;
   }
-  
-  private static string Starter(Exercise e, string stateDir) {
-    return Path.Combine(stateDir, "original", e.Path + ".txt");
-  }
-  
-  private static void ListCourse(Exercise[] exercises, int currentIndex) {
+
+  private string Starter(Exercise e, string stateDir) => 
+    Path.Combine(stateDir, "original", e.Path + ".txt");
+
+  private void ListCourse(Exercise[] exercises, int currentIndex) {
     const string checkMark     = "[Green3][[\u2714]]";
     const string currentMarker = "[Yellow1][[>]]";
     const string incomplete    = "[White][[ ]]";
-    
+
     for (var i = 0; i < exercises.Length; i++) {
-      AnsiConsole.MarkupLine("{0} {1}[/]", 
-                             (i  < currentIndex ? checkMark : 
-                               i == currentIndex ? 
-                                 currentMarker : 
-                                 incomplete ),
-                             exercises[i].Path);
+      _console.MarkupLine("{0} {1}[/]",
+                          (i  < currentIndex  ? checkMark :
+                            i == currentIndex ? currentMarker :
+                                                incomplete),
+                          exercises[i].Path);
     }
   }
-  
-  private static string FileFor(Exercise e, string root) {
-    return Path.GetFullPath(e.Path, root);
-  }
 
-  private static async Task<int> Run(RunnerOptions options) {
-    AnsiConsole.MarkupLine(Strings.Header);
-    
+  private string FileFor(Exercise e, string root) =>
+    Path.GetFullPath(e.Path, root);
+
+  private async Task<int> Run(RunnerOptions options) {
+    _console.MarkupLine(Strings.Header);
+
     Task<string?>? input = null;
     while (options.CurrentIndex < options.Exercises.Length) {
       var item = options.Exercises[options.CurrentIndex];
       if (options.Args is ["hint"]) {
-        Console.WriteLine(item.Hint);
+        await _output.WriteLineAsync(item.Hint);
         return 0;
       }
 
@@ -156,23 +171,23 @@ public static class SharplingRunner {
       var source = Read();
       var passed = false;
       if (options.Args is not ["reset"]) {
-        if (source == null) Console.WriteLine(Strings.MissingExerciseMessage);
-        else passed = await Checker.Compile(item, path, source);
+        if (source == null) await _output.WriteLineAsync(Strings.MissingExerciseMessage);
+        else passed = await _checker.Compile(item, path, source);
         if (options.Args is ["run"]) return passed ? 0 : 1;
         if (source != Read()) continue;
-        AnsiConsole.MarkupLine(passed ? Strings.PassedMessage : Strings.RetryMessage);
+        _console.MarkupLine(passed ? Strings.PassedMessage : Strings.RetryMessage);
       }
 
       //
       //  Current progress indicator
       //
-      var bars         = options.Exercises.Length;
-      var completedHashes = new string('#', options.CurrentIndex - 1);
-      var remaining       = new string('-', bars                 - options.CurrentIndex);
-      AnsiConsole.MarkupLine(Strings.Progress, completedHashes , remaining, options.CurrentIndex, options.Exercises.Length);
-      AnsiConsole.MarkupLine(Strings.CurrentExercise, path);
-      AnsiConsole.Markup(Strings.Menu);
-      
+      var bars = options.Exercises.Length;
+      var completedHashes = new string('#', options.CurrentIndex == 0 ? 0 : options.CurrentIndex - 1);
+      var remaining = new string('-', bars - options.CurrentIndex);
+      _console.MarkupLine(Strings.Progress, completedHashes, remaining, options.CurrentIndex, options.Exercises.Length);
+      _console.MarkupLine(Strings.CurrentExercise, path);
+      _console.Markup(Strings.Menu);
+
       while (true) {
         string? key;
         if (options.Args is ["reset"]) {
@@ -194,34 +209,37 @@ public static class SharplingRunner {
           case null or "q":
             return 0;
           case "h":
-            Console.WriteLine(item.Hint);
-            break;
+            await _output.WriteLineAsync(item.Hint);
+            continue;
           case "l":
-            Console.WriteLine();
+            await _output.WriteLineAsync();
             ListCourse(options.Exercises, options.CurrentIndex);
-            AnsiConsole.MarkupLine(Strings.CurrentExercise, path);
-            break;
+            _console.MarkupLine(Strings.CurrentExercise, path);
+            continue;
           case "r":
-            Console.WriteLine(Strings.DiscardEdits, item.Path);
+            _output.WriteLine(Strings.DiscardEdits, item.Path);
             if (await ReadCommand() is "y" or "yes") {
               Directory.CreateDirectory(Path.GetDirectoryName(path)!);
               File.Copy(Starter(item, options.StateDir), path, true);
             }
+
             if (options.Args is ["reset"]) return 0;
             break;
-          case "n": 
+          case "n":
+            if (!passed || source == null) {
+              await _output.WriteLineAsync(Strings.FixExerciseMessage);
+              continue;
+            }
+
+            options.Completed.Add(Stamp(item, source));
+            options.CurrentIndex = Current(options);
+            await File.WriteAllLinesAsync(options.Progress + ".tmp", options.Completed);
+            File.Move(options.Progress + ".tmp", options.Progress, true);
+            break;
+          default:
             continue;
         }
 
-        if (!passed || source == null) {
-          Console.WriteLine(Strings.FixExerciseMessage);
-          continue;
-        }
-
-        options.Completed.Add(Stamp(item, source));
-        options.CurrentIndex = Current(options);
-        await File.WriteAllLinesAsync(options.Progress + ".tmp", options.Completed);
-        File.Move(options.Progress + ".tmp", options.Progress, true);
         break;
       }
 
@@ -232,8 +250,9 @@ public static class SharplingRunner {
       }
     }
 
+    _output.WriteLine(Strings.CompleteCongratulations, options.CurrentIndex, options.Exercises.Length);
     return 0;
-    
+
     async Task<string?> ReadCommand() {
       var value = await PendingKey();
       input = null;
@@ -241,27 +260,25 @@ public static class SharplingRunner {
     }
 
     Task<string?> PendingKey() {
-      return input ??= Task.Run(() => Console.IsInputRedirected
-                                  ? Console.ReadLine()
-                                  : Console.ReadKey(true).KeyChar.ToString());
+      return input ??= _readKey();
     }
   }
 
-  private static int Initialize(string templates) {
-    var destination = Path.GetFullPath("sharplings");
+  private int Initialize() {
+    var destination = Path.Combine(_workingDirectory, "sharplings");
     if (Directory.Exists(destination)) {
-      Console.Error.WriteLine(Strings.AlreadyExists, destination);
+      _error.WriteLine(Strings.AlreadyExists, destination);
       return 2;
     }
 
-    foreach (var file in Directory.EnumerateFiles(templates, "*", SearchOption.AllDirectories)) {
-      var target = Path.Combine(destination, Path.GetRelativePath(templates, file));
+    foreach (var file in Directory.EnumerateFiles(_templatesDir, "*", SearchOption.AllDirectories)) {
+      var target = Path.Combine(destination, Path.GetRelativePath(_templatesDir, file));
       Directory.CreateDirectory(Path.GetDirectoryName(target)!);
       File.Copy(file, target);
     }
 
     File.WriteAllText(Path.Combine(destination, ".gitignore"), ".sharplings/\nbin/\nobj/\n");
-    AnsiConsole.MarkupLine(Strings.GetStarted, destination);
+    _console.MarkupLine(Strings.GetStarted, destination);
     return 0;
   }
 }

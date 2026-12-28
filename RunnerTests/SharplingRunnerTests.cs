@@ -1,0 +1,345 @@
+using FluentAssertions;
+using Runner;
+using Runner.Resources;
+using Spectre.Console;
+
+namespace RunnerTests;
+
+public sealed class SharplingRunnerTests : IDisposable {
+  private readonly DirectoryInfo   _root  = Directory.CreateTempSubdirectory("sharplings-tests-");
+  private readonly StringWriter    _error = new();
+  private readonly string          _templates;
+  private readonly StringWriter    _output  = new();
+  private readonly Queue<string>   _keys    = new();
+  private readonly StubChecker     _checker = new();
+  private readonly SharplingRunner _runner;
+
+  public SharplingRunnerTests() {
+    _templates = _root.CreateSubdirectory("course").FullName;
+    File.WriteAllText(Path.Combine(_root.FullName, "sharplings.csproj"), "");
+    File.WriteAllText(Path.Combine(_templates, "course.json"), """
+                                                               [{"Path":"first.cs","Hint":"First hint","Expected":null},
+                                                                {"Path":"second.cs","Hint":"Second hint","Expected":"hello"}]
+                                                               """);
+    foreach (var file in new[] { "first.cs", "second.cs" })
+    {
+      File.WriteAllText(Path.Combine(_templates,     file), "starter");
+      File.WriteAllText(Path.Combine(_root.FullName, file), "edited");
+    }
+
+    _runner = CreateRunner(_root.FullName, ReadKey);
+  }
+
+  private SharplingRunner CreateRunner(string directory, Func<Task<string?>> readKey) {
+    var console = AnsiConsole.Create(new AnsiConsoleSettings { Out = new AnsiConsoleOutput(_output) });
+    return new SharplingRunner(console, _error, readKey, _checker, directory, _templates);
+  }
+
+  private Task<string?> ReadKey() =>
+    Task.FromResult(_keys.TryDequeue(out var key) ? key : null);
+
+  private string Progress => Path.Combine(_root.FullName, ".sharplings", "progress.txt");
+
+  [Theory]
+  [InlineData("h")]
+  [InlineData("l")]
+  [InlineData("x")]
+  [InlineData("q")]
+  public async Task Start_NonAdvanceCommand_DoesNotSaveProgress(string key) {
+    _keys.Enqueue(key);
+    _keys.Enqueue("q");
+
+    (await _runner.Start(["watch"])).Should().Be(0);
+    File.Exists(Progress).Should().BeFalse();
+    _checker.Checked.Should().ContainSingle();
+  }
+
+  [Fact]
+  public async Task Start_NextAfterPass_SavesOnlyCurrentExercise() {
+    _keys.Enqueue("n");
+    _keys.Enqueue("q");
+
+    (await _runner.Start([])).Should().Be(0);
+    (await File.ReadAllLinesAsync(Progress)).Should().ContainSingle().Which.Should().StartWith("first.cs ");
+    _checker.Checked.Should().Equal("first.cs", "second.cs");
+  }
+
+  [Fact]
+  public async Task Start_NextAfterFailure_DoesNotSaveProgress() {
+    _checker.Passes = false;
+    _keys.Enqueue("n");
+    _keys.Enqueue("q");
+
+    (await _runner.Start([])).Should().Be(0);
+    File.Exists(Progress).Should().BeFalse();
+  }
+
+  [Fact]
+  public async Task Start_ConfirmedReset_RestoresAndRechecksCurrentExercise() {
+    _keys.Enqueue("r");
+    _keys.Enqueue("y");
+    _keys.Enqueue("q");
+
+    (await _runner.Start([])).Should().Be(0);
+    (await File.ReadAllTextAsync(Path.Combine(_root.FullName, "first.cs"))).Should().Be("starter");
+    _checker.Checked.Should().Equal("first.cs", "first.cs");
+    File.Exists(Progress).Should().BeFalse();
+  }
+
+  [Theory]
+  [InlineData(true,  0)]
+  [InlineData(false, 1)]
+  public async Task Start_Run_ReturnsCheckerStatus(bool passes, int exitCode) {
+    _checker.Passes = passes;
+
+    (await _runner.Start(["run"])).Should().Be(exitCode);
+    File.Exists(Progress).Should().BeFalse();
+  }
+
+  [Theory]
+  [InlineData("--help",  0)]
+  [InlineData("-h",      0)]
+  [InlineData("unknown", 2)]
+  public async Task Start_HelpOrInvalidCommand_ShowsUsageWithoutCourse(string command, int code) {
+    File.Delete(Path.Combine(_root.FullName, "sharplings.csproj"));
+
+    (await _runner.Start([command])).Should().Be(code);
+    _output.ToString().Should().Contain(Strings.UsageHelp);
+    _checker.Checked.Should().BeEmpty();
+  }
+
+  [Fact]
+  public async Task Start_ExtraArguments_RejectsOtherwiseValidCommand() {
+    (await _runner.Start(["run", "extra"])).Should().Be(2);
+    _output.ToString().Should().Contain(Strings.UsageHelp);
+    _checker.Checked.Should().BeEmpty();
+  }
+
+  [Fact]
+  public async Task Start_EditWhileWaiting_RechecksNewSourceBeforeApplyingPendingCommand() {
+    var path  = Path.Combine(_root.FullName, "first.cs");
+    var reads = 0;
+    var watching = CreateRunner(_root.FullName, () => {
+      if (++reads == 1) File.WriteAllText(path, "updated");
+      return Task.FromResult<string?>(reads == 1 ? "n" : "q");
+    });
+
+    (await watching.Start(["watch"])).Should().Be(0);
+    _checker.Sources.Should().Equal("edited", "updated", "edited");
+    _checker.Checked.Should().Equal("first.cs", "first.cs", "second.cs");
+    (await File.ReadAllLinesAsync(Progress)).Should().ContainSingle().Which.Should().StartWith("first.cs ");
+  }
+
+  [Theory]
+  [InlineData(true)]
+  [InlineData(false)]
+  public async Task Start_FromNestedDirectory_ResolvesCourseRoot(bool solution) {
+    var nested = _root.CreateSubdirectory("nested").CreateSubdirectory("child");
+    if (solution)
+    {
+      File.Delete(Path.Combine(_root.FullName, "sharplings.csproj"));
+      await File.WriteAllTextAsync(Path.Combine(_root.FullName, "sharplings.slnx"), "");
+      var course = _root.CreateSubdirectory("sharplings");
+      await File.WriteAllTextAsync(Path.Combine(course.FullName, "first.cs"), "solution source");
+    }
+
+    var nestedRunner = CreateRunner(nested.FullName, ReadKey);
+
+    (await nestedRunner.Start(["run"])).Should().Be(0);
+    _checker.Sources.Should().ContainSingle().Which.Should().Be(solution ? "solution source" : "edited");
+  }
+
+  [Fact]
+  public async Task Start_OutsideCourse_ReportsError() {
+    File.Delete(Path.Combine(_root.FullName, "sharplings.csproj"));
+
+    (await _runner.Start(["list"])).Should().Be(2);
+    _error.ToString().Should().Contain(Strings.MissingCourseFilesError);
+  }
+
+  [Theory]
+  [InlineData(null)]
+  [InlineData("[")]
+  [InlineData("[{}]")]
+  public async Task Start_MissingOrMalformedCourse_ReportsErrorBeforeChecking(string? json) {
+    var manifest = Path.Combine(_templates, "course.json");
+    if (json is null) File.Delete(manifest);
+    else await File.WriteAllTextAsync(manifest, json);
+
+    (await _runner.Start(["check"])).Should().Be(2);
+    _error.ToString().Should().NotBeEmpty();
+    _checker.Checked.Should().BeEmpty();
+  }
+
+  [Fact]
+  public async Task Start_Init_CopiesNestedFilesAndCreatesIgnoreRules() {
+    var folder = Directory.CreateDirectory(Path.Combine(_templates, "intro"));
+    await File.WriteAllTextAsync(Path.Combine(folder.FullName, "lesson.cs"), "lesson");
+    var destination = Path.Combine(_root.FullName, "sharplings");
+
+    (await _runner.Start(["init"])).Should().Be(0);
+    (await File.ReadAllTextAsync(Path.Combine(destination, "intro", "lesson.cs"))).Should().Be("lesson");
+    (await File.ReadAllTextAsync(Path.Combine(destination, "course.json"))).Should()
+                                                                           .Be(await File.ReadAllTextAsync(Path.Combine(_templates,
+                                                                                 "course.json")));
+    (await File.ReadAllLinesAsync(Path.Combine(destination, ".gitignore"))).Should().Contain(".sharplings/");
+  }
+
+  [Fact]
+  public async Task Start_InitExistingDirectory_PreservesStudentEdits() {
+    var destination = _root.CreateSubdirectory("sharplings");
+    var path        = Path.Combine(destination.FullName, "first.cs");
+    await File.WriteAllTextAsync(path, "my work");
+
+    (await _runner.Start(["init"])).Should().Be(2);
+    (await File.ReadAllTextAsync(path)).Should().Be("my work");
+    _error.ToString().Should().NotBeEmpty();
+  }
+
+  [Fact]
+  public async Task Start_List_ShowsCourseWithoutCreatingState() {
+    (await _runner.Start(["list"])).Should().Be(0);
+    _output.ToString().Should().Contain("[>] first.cs");
+    _output.ToString().Should().Contain("[ ] second.cs");
+    _checker.Checked.Should().BeEmpty();
+    Directory.Exists(Path.GetDirectoryName(Progress)).Should().BeFalse();
+  }
+
+  [Fact]
+  public async Task Start_Check_CompilesAllExercisesInOrderWithoutSavingProgress() {
+    (await _runner.Start(["check"])).Should().Be(0);
+    _checker.Checked.Should().Equal("first.cs", "second.cs");
+    _output.ToString().Should().Contain(string.Format(Strings.AllExercisesPassed, 2));
+    File.Exists(Progress).Should().BeFalse();
+  }
+
+  [Fact]
+  public async Task Start_CheckFailure_StopsAtFirstFailure() {
+    _checker.Passes = false;
+
+    (await _runner.Start(["check"])).Should().Be(1);
+    _checker.Checked.Should().ContainSingle().Which.Should().Be("first.cs");
+    _output.ToString().Should().NotContain("second.cs");
+  }
+
+  [Theory]
+  [InlineData("check")]
+  [InlineData("run")]
+  public async Task Start_MissingSource_FailsWithoutCompiling(string command) {
+    File.Delete(Path.Combine(_root.FullName, "first.cs"));
+
+    (await _runner.Start([command])).Should().Be(1);
+    _checker.Checked.Should().BeEmpty();
+    File.Exists(Progress).Should().BeFalse();
+  }
+
+  [Theory]
+  [InlineData(" YES ", "starter")]
+  [InlineData("n",     "edited")]
+  [InlineData("",      "edited")]
+  [InlineData(null,    "edited")]
+  public async Task Start_Reset_OnlyRestoresOnConfirmation(string? response, string expected) {
+    if (response != null) _keys.Enqueue(response);
+
+    (await _runner.Start(["reset"])).Should().Be(0);
+    (await File.ReadAllTextAsync(Path.Combine(_root.FullName, "first.cs"))).Should().Be(expected);
+    _checker.Checked.Should().BeEmpty();
+    File.Exists(Progress).Should().BeFalse();
+  }
+
+  [Fact]
+  public async Task Start_ResetDeletedSource_UsesOriginalSnapshot() {
+    (await _runner.Start(["hint"])).Should().Be(0);
+    await File.WriteAllTextAsync(Path.Combine(_templates, "first.cs"), "changed template");
+    var path = Path.Combine(_root.FullName, "first.cs");
+    File.Delete(path);
+    _keys.Enqueue("y");
+
+    (await _runner.Start(["reset"])).Should().Be(0);
+    (await File.ReadAllTextAsync(path)).Should().Be("starter");
+  }
+
+  [Fact]
+  public async Task Start_EndOfInput_ExitsWithoutClaimingCompletion() {
+    (await _runner.Start(["watch"])).Should().Be(0);
+    _checker.Checked.Should().ContainSingle();
+    File.Exists(Progress).Should().BeFalse();
+    _output.ToString().Should().NotContain(string.Format(Strings.CompleteCongratulations, 2, 2));
+  }
+
+  [Fact]
+  public async Task Start_Resume_HintAndListReflectSavedProgress() {
+    _keys.Enqueue(" N ");
+    _keys.Enqueue("q");
+    (await _runner.Start([])).Should().Be(0);
+    _output.GetStringBuilder().Clear();
+    _checker.Checked.Clear();
+
+    (await _runner.Start(["hint"])).Should().Be(0);
+    _output.ToString().Should().Contain("Second hint");
+    (await _runner.Start(["list"])).Should().Be(0);
+    _output.ToString().Should().Contain("[✔] first.cs");
+    _output.ToString().Should().Contain("[>] second.cs");
+    _checker.Checked.Should().BeEmpty();
+  }
+
+  [Fact]
+  public async Task Start_CompletedCourse_ResumesWithoutRechecking() {
+    _keys.Enqueue("n");
+    _keys.Enqueue("n");
+    (await _runner.Start([])).Should().Be(0);
+    (await File.ReadAllLinesAsync(Progress)).Should().HaveCount(2);
+    File.Exists(Progress + ".tmp").Should().BeFalse();
+    _output.GetStringBuilder().Clear();
+    _checker.Checked.Clear();
+
+    (await _runner.Start([])).Should().Be(0);
+    _output.ToString().Should().Contain(string.Format(Strings.CompleteCongratulations, 2, 2));
+    _checker.Checked.Should().BeEmpty();
+  }
+
+  [Fact]
+  public async Task Start_EarlierExerciseEdited_DropsStaleCompletionsOnNextSave() {
+    _keys.Enqueue("n");
+    _keys.Enqueue("n");
+    (await _runner.Start([])).Should().Be(0);
+    var oldStamp = (await File.ReadAllLinesAsync(Progress))[0];
+    await File.WriteAllTextAsync(Path.Combine(_root.FullName, "first.cs"), "revised");
+    _checker.Checked.Clear();
+    _keys.Enqueue("n");
+    _keys.Enqueue("q");
+
+    (await _runner.Start([])).Should().Be(0);
+    _checker.Checked.Should().Equal("first.cs", "second.cs");
+    (await File.ReadAllLinesAsync(Progress)).Should().ContainSingle().Which.Should().NotBe(oldStamp);
+  }
+
+  [Fact]
+  public async Task Start_EmptyCourse_CompletesWithoutReadingInput() {
+    await File.WriteAllTextAsync(Path.Combine(_templates, "course.json"), "[]");
+    _keys.Enqueue("q");
+
+    (await _runner.Start([])).Should().Be(0);
+    _checker.Checked.Should().BeEmpty();
+    _keys.Should().ContainSingle();
+    _output.ToString().Should().Contain(string.Format(Strings.CompleteCongratulations, 0, 0));
+  }
+
+  public void Dispose() {
+    _error.Dispose();
+    _output.Dispose();
+    _root.Delete(true);
+  }
+
+  private sealed class StubChecker : IChecker {
+    public bool         Passes  { get; set; } = true;
+    public List<string> Checked { get; }      = [];
+    public List<string> Sources { get; }      = [];
+
+    public Task<bool> Compile(Exercise exercise, string path, string source) {
+      Checked.Add(exercise.Path);
+      Sources.Add(source);
+      return Task.FromResult(Passes);
+    }
+  }
+}

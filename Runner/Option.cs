@@ -6,7 +6,7 @@ namespace Runner;
 public readonly record struct Option<T> {
   private readonly T _value;
 
-  private Option(T value) {
+  public Option(T value) {
     _value = value;
     IsSome = value is not null;
   }
@@ -15,16 +15,19 @@ public readonly record struct Option<T> {
   public        bool      IsNone => !IsSome;
   public static Option<T> None   => default;
 
-  public static Option<T> Some(T value) {
-    return new Option<T>(value);
-  }
-
   public TResult Match<TResult>(Func<T, TResult> some, Func<TResult> none) {
     return IsSome ? some(_value) : none();
   }
 
+  public void Match(Action<T> some, Action none) {
+    if (IsSome)
+      some(_value);
+    else
+      none();
+  }
+
   public Option<TResult> Map<TResult>(Func<T, TResult> map) {
-    return IsSome ? Option<TResult>.Some(map(_value)) : Option<TResult>.None;
+    return IsSome ? new Option<TResult>(map(_value)) : Option<TResult>.None;
   }
 }
 
@@ -42,7 +45,7 @@ public sealed class OptionJsonConverter<T> : JsonConverter<Option<T>> {
 
     return value is null
       ? Option<T>.None
-      : Option<T>.Some(value);
+      : new Option<T>(value);
   }
 
   public override void Write(
@@ -50,10 +53,9 @@ public sealed class OptionJsonConverter<T> : JsonConverter<Option<T>> {
     Option<T>             value,
     JsonSerializerOptions options) {
 
-    var element = value.Match(
-                              some => JsonSerializer.SerializeToElement(some, options),
-                              () => JsonSerializer.SerializeToElement<object?>(null, options));
-
-    element.WriteTo(writer);
+    value.Match(
+                some => JsonSerializer.Serialize(writer, some, options),
+                writer.WriteNullValue
+               );
   }
 }

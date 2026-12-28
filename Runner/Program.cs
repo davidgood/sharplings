@@ -250,7 +250,7 @@ public static class SharplingRunner {
   private static int Initialize(string templates) {
     var destination = Path.GetFullPath("sharplings");
     if (Directory.Exists(destination)) {
-      Console.Error.WriteLine($"Already exists: {destination}");
+      Console.Error.WriteLine(Strings.AlreadyExists, destination);
       return 2;
     }
 
@@ -261,7 +261,7 @@ public static class SharplingRunner {
     }
 
     File.WriteAllText(Path.Combine(destination, ".gitignore"), ".sharplings/\nbin/\nobj/\n");
-    AnsiConsole.MarkupLineInterpolated($"Open [green]{destination}[/] in your editor. Then run cd sharplings and sharplings.");
+    AnsiConsole.MarkupLine(Strings.GetStarted, destination);
     return 0;
   }
 }

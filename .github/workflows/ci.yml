@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    name: Build and test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '11.0.x'
+
+      - name: Restore dependencies
+        run: dotnet restore sharplings.slnx
+
+      - name: Build solution
+        run: dotnet build sharplings.slnx --configuration Release --no-restore
+
+      - name: Run unit tests
+        run: dotnet test RunnerTests/RunnerTests.csproj --configuration Release --no-build

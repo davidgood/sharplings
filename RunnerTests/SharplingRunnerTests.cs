@@ -33,6 +33,8 @@ public sealed class SharplingRunnerTests : IDisposable {
   private SharplingRunner CreateRunner(string directory, Func<Task<string?>> readKey, bool interactive = false) {
     var console = AnsiConsole.Create(new AnsiConsoleSettings {
       Out = new AnsiConsoleOutput(_output),
+      // Keep CI detection from overriding the terminal mode under test.
+      Enrichment = { UseDefaultEnrichers = false },
       Ansi = interactive ? AnsiSupport.Yes : AnsiSupport.No,
       Interactive = interactive ? InteractionSupport.Yes : InteractionSupport.No
     });

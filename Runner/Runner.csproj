@@ -7,9 +7,12 @@
     <PackAsTool>true</PackAsTool>
     <ToolCommandName>sharplings</ToolCommandName>
     <PackageId>sharplings</PackageId>
-    <Version>0.2.0</Version>
-    <Description>Interactive C# exercises for CS 111</Description>
+    <Version>0.2.1</Version>
+    <Description>Interactive C# exercises in the spirit of rustlings</Description>
     <PackageReadmeFile>README.md</PackageReadmeFile>
+    <Authors>David Good</Authors>
+    <Copyright>David Good</Copyright>
+    <RepositoryUrl>https://github.com/davidgood/sharplings</RepositoryUrl>
   </PropertyGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="RunnerTests" />

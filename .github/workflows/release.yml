@@ -1,20 +1,41 @@
 name: Release
 
 on:
-  pull_request_target:
-    types: [closed]
+  push:
     branches: [main]
 
 permissions:
   contents: read
 
 jobs:
-  # Only build the merged commit on main, never the pull request head.
+  check-merge:
+    name: Check for a merged PR
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: read
+    outputs:
+      merged: ${{ steps.lookup.outputs.merged }}
+    steps:
+      - id: lookup
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # An associated PR alone isn't enough. Its merge commit must be the pushed tip.
+          merges=$(gh api --paginate "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls" \
+            --jq '.[] | select(.merged_at != null and .base.ref == "main") | .merge_commit_sha')
+          if grep -Fxq "$GITHUB_SHA" <<< "$merges"; then
+            echo "merged=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "merged=false" >> "$GITHUB_OUTPUT"
+            echo "No PR merged into main at $GITHUB_SHA. Skipping release."
+          fi
+
   verify:
-    if: github.event.pull_request.merged == true
+    needs: check-merge
+    if: needs.check-merge.outputs.merged == 'true'
     uses: ./.github/workflows/ci.yml
     with:
-      revision: ${{ github.event.pull_request.merge_commit_sha }}
+      revision: ${{ github.sha }}
 
   pack:
     needs: verify
@@ -22,7 +43,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: ${{ github.event.pull_request.merge_commit_sha }}
+          ref: ${{ github.sha }}
           persist-credentials: false
 
       - uses: actions/setup-dotnet@v5
@@ -55,7 +76,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-          MERGE_SHA: ${{ github.event.pull_request.merge_commit_sha }}
+          MERGE_SHA: ${{ github.sha }}
         run: |
           shopt -s nullglob
           packages=(packages/sharplings.*.nupkg)

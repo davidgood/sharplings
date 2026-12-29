@@ -5,11 +5,15 @@ on:
     branches-ignore:
       - main
     paths-ignore:
-      - '*.md'
+      - '**/*.yml'
+      - '**/*.yaml'
+      - '**/*.md'
   pull_request:
     branches: [main]
     paths-ignore:
-      - '*.md'
+      - '**/*.yml'
+      - '**/*.yaml'
+      - '**/*.md'
 
   workflow_call:
     inputs:

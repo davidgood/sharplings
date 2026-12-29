@@ -1,4 +1,4 @@
-[![CI](https://github.com/davidgood/sharplings/actions/workflows/ci.yml/badge.svg)](https://github.com/davidgood/sharplings/actions/workflows/ci.yml)
+[![CI](https://github.com/davidgood/sharplings/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/davidgood/sharplings/actions/workflows/ci.yml)
 
 # sharplings · CS 111
 
@@ -8,7 +8,7 @@ Some rustlings concepts, such as ownership and lifetimes, don't translate direct
 
 Sharplings is built on .Net 11 on Linux.  It should work on macOS and Windows as well.
 
-![Sharplings](images/sharplings.png)
+## [Screenshots](Screenshots.md)
 
 ## Try it from this repository
 

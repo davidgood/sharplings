@@ -6,6 +6,8 @@ namespace Runner;
 
 internal enum DashboardView { Result, Hint, Course }
 
+internal enum CourseMove { Open, Refresh, Up, Down, PageUp, PageDown, Home, End }
+
 internal interface IRunnerDisplay {
   bool Resized { get; }
   Task<int> Watch(Func<Task<int>> run);
@@ -14,6 +16,7 @@ internal interface IRunnerDisplay {
   void ConfirmReset(RunnerOptions options);
   void Complete(int count);
   void ListCourse(RunnerOptions options);
+  void ShowCourse(RunnerOptions options, CourseMove move);
   void PrintResult(Exercise item, CheckResult result);
   void Initialized(string destination);
   void Message(string message);
@@ -23,6 +26,7 @@ internal sealed class SpectreRunnerDisplay(IAnsiConsole console) : IRunnerDispla
   private readonly TextWriter              _output      = console.Profile.Out.Writer;
   private readonly DiagnosticRenderer      _diagnostics = new();
   private readonly ExerciseDashboard       _dashboard   = new(console);
+  private          int                     _firstExercise;
   private          LiveDisplayContext?     _live;
   private          (int Width, int Height) _size;
 
@@ -53,11 +57,7 @@ internal sealed class SpectreRunnerDisplay(IAnsiConsole console) : IRunnerDispla
     var item = options.Exercises[options.CurrentIndex];
     if (_live != null) {
       _size = (console.Profile.Width, console.Profile.Height);
-      var content = view switch {
-        DashboardView.Course => string.Join("\n", CourseLines(options)),
-        DashboardView.Hint   => item.Hint,
-        _                    => DescribeOutput(result)
-      };
+      var content = view == DashboardView.Hint ? item.Hint : DescribeOutput(result);
       var body = new Paragraph();
       if (view == DashboardView.Result) {
         var separator = "";
@@ -87,10 +87,6 @@ internal sealed class SpectreRunnerDisplay(IAnsiConsole console) : IRunnerDispla
     }
 
     switch (view) {
-      case DashboardView.Course:
-        _output.WriteLine();
-        ListCourse(options);
-        break;
       case DashboardView.Hint:
         console.WriteLine();
         console.MarkupLine(Strings.HintHeading);
@@ -131,15 +127,24 @@ internal sealed class SpectreRunnerDisplay(IAnsiConsole console) : IRunnerDispla
     else _live.UpdateTarget(new Panel(new Text(message)).BorderColor(Color.Green).Expand());
   }
 
-  private IEnumerable<string> CourseLines(RunnerOptions options) {
-    for (var i = 0; i < options.Exercises.Length; i++) {
-      var marker = i < options.CurrentIndex ? "✔" : i == options.CurrentIndex ? ">" : " ";
-      yield return $"[{marker}] {options.Exercises[i].Path}";
+  public void ShowCourse(RunnerOptions options, CourseMove move) {
+    if (_live == null) {
+      if (move != CourseMove.Open) return;
+      _output.WriteLine();
+      ListCourse(options);
+      console.Markup(Strings.CourseBack);
+      return;
     }
+
+    _size = (console.Profile.Width, console.Profile.Height);
+    var (frame, first) = _dashboard.ExerciseList(options, _firstExercise, move);
+    _firstExercise = first;
+    _live.UpdateTarget(frame);
   }
 
   public void ListCourse(RunnerOptions options) {
-    foreach (var line in CourseLines(options)) Message(line);
+    for (var i = 0; i < options.Exercises.Length; i++)
+      Message(_dashboard.CourseLine(options, i));
   }
 
   public void PrintResult(Exercise item, CheckResult result) {

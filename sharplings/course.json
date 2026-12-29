@@ -17,12 +17,12 @@
   {
     "Path": "01_variables/variables2.cs",
     "Hint": "Assign a value before the comparison. Try both branches.",
-    "Expected": null
+    "Expected": "x is not ten!"
   },
   {
     "Path": "01_variables/variables3.cs",
     "Hint": "Local variables must be assigned before use.",
-    "Expected": null
+    "Expected": "Number: 0"
   },
   {
     "Path": "01_variables/variables4.cs",

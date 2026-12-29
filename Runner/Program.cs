@@ -35,9 +35,15 @@ public sealed class SharplingRunner {
                                      Environment.CurrentDirectory, Path.Combine(AppContext.BaseDirectory, "course"));
     return await runner.Start(args);
 
-    Task<string?> ReadKey() => Task.Run(() => Console.IsInputRedirected
-                                          ? Console.ReadLine()
-                                          : Console.ReadKey(true).KeyChar.ToString());
+    Task<string?> ReadKey() => Task.Run(() => {
+      if (Console.IsInputRedirected) return Console.ReadLine();
+      var key = Console.ReadKey(intercept: true);
+      return key.Key switch {
+        ConsoleKey.UpArrow or ConsoleKey.DownArrow or ConsoleKey.PageUp or ConsoleKey.PageDown
+          or ConsoleKey.Home or ConsoleKey.End or ConsoleKey.Escape => key.Key.ToString(),
+        _ => key.KeyChar.ToString()
+      };
+    });
   }
 
   internal async Task<int> Start(string[] args) {
@@ -194,7 +200,10 @@ public sealed class SharplingRunner {
         }
 
         if (!pending.IsCompleted) {
-          if (_display.Resized) page = _display.Show(options, result, view, page);
+          if (_display.Resized) {
+            if (view == DashboardView.Course) _display.ShowCourse(options, CourseMove.Refresh);
+            else page = _display.Show(options, result, view, page);
+          }
           continue;
         }
 
@@ -202,13 +211,25 @@ public sealed class SharplingRunner {
         switch (key) {
           case null or "q":
             return 0;
-          case "h" or "l" or "b":
-            view = key switch {
-              "h" => DashboardView.Hint,
-              "l" => DashboardView.Course,
-              _ => DashboardView.Result
-            };
+          case "l":
+            view = DashboardView.Course;
+            _display.ShowCourse(options, CourseMove.Open);
+            continue;
+          case "h" or "b" or "escape":
+            view = key == "h" ? DashboardView.Hint : DashboardView.Result;
             page = _display.Show(options, result, view, 0);
+            continue;
+          case var _ when view == DashboardView.Course:
+            var move = key switch {
+              "uparrow" => CourseMove.Up,
+              "downarrow" => CourseMove.Down,
+              "pageup" or "-" => CourseMove.PageUp,
+              "pagedown" or "+" => CourseMove.PageDown,
+              "home" => CourseMove.Home,
+              "end" => CourseMove.End,
+              _ => (CourseMove?)null
+            };
+            if (move.HasValue) _display.ShowCourse(options, move.Value);
             continue;
           case "+" or "-":
             page = _display.Show(options, result, view, page + (key == "+" ? 1 : -1));

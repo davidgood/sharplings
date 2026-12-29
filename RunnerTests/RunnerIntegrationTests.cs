@@ -81,6 +81,45 @@ public sealed class RunnerIntegrationTests {
   }
 
   [Fact]
+  public async Task DeleteWorkingDirectory_AssemblyHandleReleasedDuringCleanup_RemovesDirectory() {
+    var directory = Directory.CreateTempSubdirectory("sharplings-lock-");
+    try {
+      Task cleanup;
+      // Windows denies the first delete while this handle is open. Unix may unlink immediately.
+      using (File.Create(Path.Combine(directory.FullName, "Student.dll"))) {
+        cleanup = new Checker().DeleteWorkingDirectory(directory);
+      }
+
+      await cleanup;
+      Directory.Exists(directory.FullName).Should().BeFalse();
+    }
+    finally {
+      if (Directory.Exists(directory.FullName)) directory.Delete(recursive: true);
+    }
+  }
+
+  [Fact]
+  public async Task Compile_OutputLimitWhileStillRunning_RemovesStudentDirectory() {
+    var root = Directory.CreateTempSubdirectory("sharplings-limit-");
+    try {
+      var marker = Path.Combine(root.FullName, "working-directory.txt");
+      var result = await Compile($$"""
+        File.WriteAllText({{JsonSerializer.Serialize(marker)}}, Directory.GetCurrentDirectory());
+        Console.Write(new string('x', 20000));
+        await Task.Delay(12000);
+        """);
+
+      result.Status.Should().Be(CheckStatus.LimitExceeded);
+      var directory = await File.ReadAllTextAsync(marker);
+      Path.GetFileName(directory).Should().StartWith("sharplings-");
+      Directory.Exists(directory).Should().BeFalse();
+    }
+    finally {
+      root.Delete(recursive: true);
+    }
+  }
+
+  [Fact]
   public async Task Compile_StudentExceedsTimeLimit_StopsExecution() {
     // A finite delay lets the test fail safely if the runner's four-second timeout breaks.
     var result = await Compile("await Task.Delay(12000);");

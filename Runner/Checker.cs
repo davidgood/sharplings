@@ -75,7 +75,28 @@ internal sealed class Checker : IChecker {
       return result with { Diagnostics = diagnostics };
     }
     finally {
-      workingDirectory.Delete(true);
+      await DeleteWorkingDirectory(workingDirectory);
+    }
+  }
+
+  internal async Task DeleteWorkingDirectory(DirectoryInfo directory) {
+    const int sharingViolation = 32;
+    const int lockViolation = 33;
+    const int directoryNotEmpty = 145;
+
+    // Windows can briefly retain the student assembly after a forced exit.
+    // Retry for at most 775 ms of backoff, then surface the original OS error.
+    for (var attempt = 0; ; attempt++) {
+      try {
+        directory.Delete(recursive: true);
+        return;
+      }
+      catch (Exception ex) when (OperatingSystem.IsWindows() && attempt < 5 &&
+                                 (ex is UnauthorizedAccessException ||
+                                  ex is IOException && (ex.HResult & 0xffff) is
+                                    sharingViolation or lockViolation or directoryNotEmpty)) {
+        await Task.Delay(25 << attempt);
+      }
     }
   }
 
@@ -103,18 +124,23 @@ internal sealed class Checker : IChecker {
     child.StandardInput.Close();
     using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(4));
 
+    var streams = Task.WhenAll(Read(child.StandardOutput, timeout), Read(child.StandardError, timeout));
     try {
-      var streams = Task.WhenAll(
-                      Read(child.StandardOutput, timeout), 
-                                 Read(child.StandardError, timeout));
       await child.WaitForExitAsync(timeout.Token);
       var output = await streams;
       timeout.Token.ThrowIfCancellationRequested();
       return ValidateOutput(child.ExitCode, output[0], expected) with { StandardError = output[1] };
     }
-    catch (OperationCanceledException) {
-      if (!child.HasExited) child.Kill(true);
+    catch (OperationCanceledException) when (timeout.IsCancellationRequested) {
+      if (!child.HasExited) child.Kill(entireProcessTree: true);
       await child.WaitForExitAsync();
+      // Cancellation can interrupt the process wait before both pipe reads finish.
+      try {
+        await streams;
+      }
+      catch (OperationCanceledException) when (streams.IsCanceled) {
+        // The same limit cancels both readers.
+      }
       return new CheckResult(CheckStatus.LimitExceeded);
     }
   }

@@ -126,11 +126,32 @@
   <data name="AlreadyExists" xml:space="preserve">
     <value>Already exists: {0}.</value>
   </data>
+  <data name="BackCommand" xml:space="preserve">
+    <value>[bold yellow](b)[/]:back / </value>
+  </data>
+  <data name="Checking" xml:space="preserve">
+    <value>Checking…</value>
+  </data>
+  <data name="CompileError" xml:space="preserve">
+    <value>Compilation failed</value>
+  </data>
   <data name="CompleteCongratulations" xml:space="preserve">
     <value>{0}/{1} complete. Congratulations!</value>
   </data>
+  <data name="CourseBack" xml:space="preserve">
+    <value>[bold yellow]Esc[/] Back   [bold yellow]Q[/] Quit</value>
+  </data>
+  <data name="CourseChapter" xml:space="preserve">
+    <value>Chapter {0} · {1}</value>
+  </data>
   <data name="CourseList" xml:space="preserve">
     <value>{0} {1}</value>
+  </data>
+  <data name="CourseNavigation" xml:space="preserve">
+    <value>[bold yellow]↑↓[/] Scroll   [bold yellow]PgUp/PgDn[/] Page   [bold yellow]Home/End[/] Jump   </value>
+  </data>
+  <data name="CourseTitle" xml:space="preserve">
+    <value>Course</value>
   </data>
   <data name="CurrentExercise" xml:space="preserve">
      <value>Current Exercise: [#00FFFF]{0}[/]</value>
@@ -138,104 +159,14 @@
   <data name="DiscardEdits" xml:space="preserve">
     <value>Discard edits to {0}? [y/N]</value>
   </data>
-  <data name="ExpectedOutput" xml:space="preserve">
-    <value>Expected output: {0}</value>
-  </data>
-  <data name="FixExerciseMessage" xml:space="preserve">
-    <value>Fix this exercise first.</value>
-  </data>
-  <data name="GetStarted" xml:space="preserve">
-    <value>Open [Green1]{0}[/] in your editor. Then run cd sharplings and sharplings.</value>
-  </data>
-  <data name="Header" xml:space="preserve">
-    <value>[#D75F00]Sharplings | CS 111[/]</value>
-  </data>
-  <data name="HintHeading" xml:space="preserve">
-    <value>[bold yellow]Hint[/]</value>
-  </data>
-  <data name="HintCommand" xml:space="preserve">
-    <value>[bold yellow](h)[/]:hint / </value>
-  </data>
-  <data name="NextCommand" xml:space="preserve">
-    <value>[bold yellow](n)[/]:next / </value>
-  </data>
-  <data name="Menu" xml:space="preserve">
-    <value>[bold yellow](l)[/]:list / [bold yellow](r)[/]:reset / [bold yellow](q)[/]:quit ? </value>
-  </data>
-  <data name="MissingCourseFilesError" xml:space="preserve">
-    <value>Open your course directory or run sharplings init first.</value>
-  </data>
-  <data name="MissingExerciseMessage" xml:space="preserve">
-    <value>Missing exercise. Press r to restore it.</value>
-  </data>
-  <data name="NoExpectedResults" xml:space="preserve">
-    <value>No expected results.</value>
-  </data>
-  <data name="PassedMessage" xml:space="preserve">
-    <value>[Green]Passed![/] Press n to continue.</value>
-  </data>
-  <data name="Progress" xml:space="preserve">
-    <value>Progress: [[[green]{0}[/][Yellow]&gt;[/][Red1]{1}[/]]] {2}/{3}</value>
-  </data>
-  <data name="RetryMessage" xml:space="preserve">
-    <value>Edit the file and save to retry.</value>
-  </data>
-  <data name="TimeoutMessage" xml:space="preserve">
-    <value>Time or output limit exceeded. Check for an infinite loop.</value>
-  </data>
-  <data name="UsageHelp" xml:space="preserve">
-    <value>Usage: sharplings [init|watch|check|list|hint|run|reset]</value>
-  </data>
-  <data name="Checking" xml:space="preserve">
-    <value>Checking…</value>
-  </data>
-  <data name="Watching" xml:space="preserve">
-    <value>Watching for changes</value>
-  </data>
-  <data name="CourseTitle" xml:space="preserve">
-    <value>Course</value>
+  <data name="ErrorLabel" xml:space="preserve">
+    <value>error</value>
   </data>
   <data name="ExerciseNumber" xml:space="preserve">
     <value>Exercise {0} of {1}</value>
   </data>
-  <data name="OutputTitle" xml:space="preserve">
-    <value>Program output</value>
-  </data>
-  <data name="NoOutput" xml:space="preserve">
-    <value>Program finished without output.</value>
-  </data>
-  <data name="CompileError" xml:space="preserve">
-    <value>Compilation failed</value>
-  </data>
-  <data name="Mismatch" xml:space="preserve">
-    <value>Output differs</value>
-  </data>
-  <data name="RuntimeError" xml:space="preserve">
-    <value>Program exited with code {0}.</value>
-  </data>
-  <data name="LimitTitle" xml:space="preserve">
-    <value>Time or output limit</value>
-  </data>
-  <data name="MissingTitle" xml:space="preserve">
-    <value>File missing</value>
-  </data>
-  <data name="BackCommand" xml:space="preserve">
-    <value>[bold yellow](b)[/]:back / </value>
-  </data>
-  <data name="PageLabel" xml:space="preserve">
-    <value>Page {0}/{1}   − / +</value>
-  </data>
-  <data name="CourseChapter" xml:space="preserve">
-    <value>Chapter {0} · {1}</value>
-  </data>
-  <data name="ErrorLabel" xml:space="preserve">
-    <value>error</value>
-  </data>
-  <data name="WarningLabel" xml:space="preserve">
-    <value>warning</value>
-  </data>
-  <data name="Guidance" xml:space="preserve">
-    <value>What to check</value>
+  <data name="ExpectedOutput" xml:space="preserve">
+    <value>Expected output: {0}</value>
   </data>
   <data name="Explain_CS0019" xml:space="preserve">
     <value>Check the types on both sides of the operator. Does that operation make sense for those two types?</value>
@@ -333,10 +264,79 @@
   <data name="Explain_CS8618" xml:space="preserve">
     <value>This non-nullable member needs a value before construction finishes. Check its initializer and each constructor.</value>
   </data>
-  <data name="CourseNavigation" xml:space="preserve">
-    <value>[bold yellow]↑↓[/] Scroll   [bold yellow]PgUp/PgDn[/] Page   [bold yellow]Home/End[/] Jump   </value>
+  <data name="FixExerciseMessage" xml:space="preserve">
+    <value>Fix this exercise first.</value>
   </data>
-  <data name="CourseBack" xml:space="preserve">
-    <value>[bold yellow]Esc[/] Back   [bold yellow]Q[/] Quit</value>
+  <data name="GetStarted" xml:space="preserve">
+    <value>Open [Green1]{0}[/] in your editor. Then run cd sharplings and sharplings.</value>
+  </data>
+  <data name="Guidance" xml:space="preserve">
+    <value>What to check</value>
+  </data>
+  <data name="Header" xml:space="preserve">
+    <value>[#D75F00]Sharplings[/]</value>
+  </data>
+  <data name="HintCommand" xml:space="preserve">
+    <value>[bold yellow](h)[/]:hint / </value>
+  </data>
+  <data name="HintHeading" xml:space="preserve">
+    <value>[bold yellow]Hint[/]</value>
+  </data>
+  <data name="LimitTitle" xml:space="preserve">
+    <value>Time or output limit</value>
+  </data>
+  <data name="Menu" xml:space="preserve">
+    <value>[bold yellow](l)[/]:list / [bold yellow](r)[/]:reset / [bold yellow](q)[/]:quit ? </value>
+  </data>
+  <data name="Mismatch" xml:space="preserve">
+    <value>Output differs</value>
+  </data>
+  <data name="MissingCourseFilesError" xml:space="preserve">
+    <value>Open your course directory or run sharplings init first.</value>
+  </data>
+  <data name="MissingExerciseMessage" xml:space="preserve">
+    <value>Missing exercise. Press r to restore it.</value>
+  </data>
+  <data name="MissingTitle" xml:space="preserve">
+    <value>File missing</value>
+  </data>
+  <data name="NextCommand" xml:space="preserve">
+    <value>[bold yellow](n)[/]:next / </value>
+  </data>
+  <data name="NoExpectedResults" xml:space="preserve">
+    <value>No expected results.</value>
+  </data>
+  <data name="NoOutput" xml:space="preserve">
+    <value>Program finished without output.</value>
+  </data>
+  <data name="OutputTitle" xml:space="preserve">
+    <value>Program output</value>
+  </data>
+  <data name="PageLabel" xml:space="preserve">
+    <value>Page {0}/{1}   − / +</value>
+  </data>
+  <data name="PassedMessage" xml:space="preserve">
+    <value>[Green]Passed![/] Press n to continue.</value>
+  </data>
+  <data name="Progress" xml:space="preserve">
+    <value>Progress: [[[green]{0}[/][Yellow]&gt;[/][Red1]{1}[/]]] {2}/{3}</value>
+  </data>
+  <data name="RetryMessage" xml:space="preserve">
+    <value>Edit the file and save to retry.</value>
+  </data>
+  <data name="RuntimeError" xml:space="preserve">
+    <value>Program exited with code {0}.</value>
+  </data>
+  <data name="TimeoutMessage" xml:space="preserve">
+    <value>Time or output limit exceeded. Check for an infinite loop.</value>
+  </data>
+  <data name="UsageHelp" xml:space="preserve">
+    <value>Usage: sharplings [init|watch|check|list|hint|run|reset]</value>
+  </data>
+  <data name="WarningLabel" xml:space="preserve">
+    <value>warning</value>
+  </data>
+  <data name="Watching" xml:space="preserve">
+    <value>Watching for changes</value>
   </data>
 </root>

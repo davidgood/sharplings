@@ -57,15 +57,57 @@ namespace Runner.Resources {
             }
         }
         
+        internal static string BackCommand {
+            get {
+                return ResourceManager.GetString("BackCommand", resourceCulture);
+            }
+        }
+        
+        internal static string Checking {
+            get {
+                return ResourceManager.GetString("Checking", resourceCulture);
+            }
+        }
+        
+        internal static string CompileError {
+            get {
+                return ResourceManager.GetString("CompileError", resourceCulture);
+            }
+        }
+        
         internal static string CompleteCongratulations {
             get {
                 return ResourceManager.GetString("CompleteCongratulations", resourceCulture);
             }
         }
         
+        internal static string CourseBack {
+            get {
+                return ResourceManager.GetString("CourseBack", resourceCulture);
+            }
+        }
+        
+        internal static string CourseChapter {
+            get {
+                return ResourceManager.GetString("CourseChapter", resourceCulture);
+            }
+        }
+        
         internal static string CourseList {
             get {
                 return ResourceManager.GetString("CourseList", resourceCulture);
+            }
+        }
+        
+        internal static string CourseNavigation {
+            get {
+                return ResourceManager.GetString("CourseNavigation", resourceCulture);
+            }
+        }
+        
+        internal static string CourseTitle {
+            get {
+                return ResourceManager.GetString("CourseTitle", resourceCulture);
             }
         }
         
@@ -81,9 +123,213 @@ namespace Runner.Resources {
             }
         }
         
+        internal static string ErrorLabel {
+            get {
+                return ResourceManager.GetString("ErrorLabel", resourceCulture);
+            }
+        }
+        
+        internal static string ExerciseNumber {
+            get {
+                return ResourceManager.GetString("ExerciseNumber", resourceCulture);
+            }
+        }
+        
         internal static string ExpectedOutput {
             get {
                 return ResourceManager.GetString("ExpectedOutput", resourceCulture);
+            }
+        }
+        
+        internal static string Explain_CS0019 {
+            get {
+                return ResourceManager.GetString("Explain_CS0019", resourceCulture);
+            }
+        }
+        
+        internal static string Explain_CS0029 {
+            get {
+                return ResourceManager.GetString("Explain_CS0029", resourceCulture);
+            }
+        }
+        
+        internal static string Explain_CS0103 {
+            get {
+                return ResourceManager.GetString("Explain_CS0103", resourceCulture);
+            }
+        }
+        
+        internal static string Explain_CS0117 {
+            get {
+                return ResourceManager.GetString("Explain_CS0117", resourceCulture);
+            }
+        }
+        
+        internal static string Explain_CS0120 {
+            get {
+                return ResourceManager.GetString("Explain_CS0120", resourceCulture);
+            }
+        }
+        
+        internal static string Explain_CS0122 {
+            get {
+                return ResourceManager.GetString("Explain_CS0122", resourceCulture);
+            }
+        }
+        
+        internal static string Explain_CS0131 {
+            get {
+                return ResourceManager.GetString("Explain_CS0131", resourceCulture);
+            }
+        }
+        
+        internal static string Explain_CS0133 {
+            get {
+                return ResourceManager.GetString("Explain_CS0133", resourceCulture);
+            }
+        }
+        
+        internal static string Explain_CS0136 {
+            get {
+                return ResourceManager.GetString("Explain_CS0136", resourceCulture);
+            }
+        }
+        
+        internal static string Explain_CS0161 {
+            get {
+                return ResourceManager.GetString("Explain_CS0161", resourceCulture);
+            }
+        }
+        
+        internal static string Explain_CS0165 {
+            get {
+                return ResourceManager.GetString("Explain_CS0165", resourceCulture);
+            }
+        }
+        
+        internal static string Explain_CS0191 {
+            get {
+                return ResourceManager.GetString("Explain_CS0191", resourceCulture);
+            }
+        }
+        
+        internal static string Explain_CS0200 {
+            get {
+                return ResourceManager.GetString("Explain_CS0200", resourceCulture);
+            }
+        }
+        
+        internal static string Explain_CS0246 {
+            get {
+                return ResourceManager.GetString("Explain_CS0246", resourceCulture);
+            }
+        }
+        
+        internal static string Explain_CS0266 {
+            get {
+                return ResourceManager.GetString("Explain_CS0266", resourceCulture);
+            }
+        }
+        
+        internal static string Explain_CS0535 {
+            get {
+                return ResourceManager.GetString("Explain_CS0535", resourceCulture);
+            }
+        }
+        
+        internal static string Explain_CS1001 {
+            get {
+                return ResourceManager.GetString("Explain_CS1001", resourceCulture);
+            }
+        }
+        
+        internal static string Explain_CS1002 {
+            get {
+                return ResourceManager.GetString("Explain_CS1002", resourceCulture);
+            }
+        }
+        
+        internal static string Explain_CS1003 {
+            get {
+                return ResourceManager.GetString("Explain_CS1003", resourceCulture);
+            }
+        }
+        
+        internal static string Explain_CS1026 {
+            get {
+                return ResourceManager.GetString("Explain_CS1026", resourceCulture);
+            }
+        }
+        
+        internal static string Explain_CS1061 {
+            get {
+                return ResourceManager.GetString("Explain_CS1061", resourceCulture);
+            }
+        }
+        
+        internal static string Explain_CS1501 {
+            get {
+                return ResourceManager.GetString("Explain_CS1501", resourceCulture);
+            }
+        }
+        
+        internal static string Explain_CS1503 {
+            get {
+                return ResourceManager.GetString("Explain_CS1503", resourceCulture);
+            }
+        }
+        
+        internal static string Explain_CS1513 {
+            get {
+                return ResourceManager.GetString("Explain_CS1513", resourceCulture);
+            }
+        }
+        
+        internal static string Explain_CS1525 {
+            get {
+                return ResourceManager.GetString("Explain_CS1525", resourceCulture);
+            }
+        }
+        
+        internal static string Explain_CS5001 {
+            get {
+                return ResourceManager.GetString("Explain_CS5001", resourceCulture);
+            }
+        }
+        
+        internal static string Explain_CS7036 {
+            get {
+                return ResourceManager.GetString("Explain_CS7036", resourceCulture);
+            }
+        }
+        
+        internal static string Explain_CS8600 {
+            get {
+                return ResourceManager.GetString("Explain_CS8600", resourceCulture);
+            }
+        }
+        
+        internal static string Explain_CS8602 {
+            get {
+                return ResourceManager.GetString("Explain_CS8602", resourceCulture);
+            }
+        }
+        
+        internal static string Explain_CS8603 {
+            get {
+                return ResourceManager.GetString("Explain_CS8603", resourceCulture);
+            }
+        }
+        
+        internal static string Explain_CS8604 {
+            get {
+                return ResourceManager.GetString("Explain_CS8604", resourceCulture);
+            }
+        }
+        
+        internal static string Explain_CS8618 {
+            get {
+                return ResourceManager.GetString("Explain_CS8618", resourceCulture);
             }
         }
         
@@ -99,147 +345,45 @@ namespace Runner.Resources {
             }
         }
         
+        internal static string Guidance {
+            get {
+                return ResourceManager.GetString("Guidance", resourceCulture);
+            }
+        }
+        
         internal static string Header {
             get {
                 return ResourceManager.GetString("Header", resourceCulture);
             }
         }
         
-        internal static string Checking {
-            get {
-                return ResourceManager.GetString("Checking", resourceCulture);
-            }
-        }
-
-        internal static string Watching {
-            get {
-                return ResourceManager.GetString("Watching", resourceCulture);
-            }
-        }
-
-        internal static string CourseTitle {
-            get {
-                return ResourceManager.GetString("CourseTitle", resourceCulture);
-            }
-        }
-
-        internal static string ExerciseNumber {
-            get {
-                return ResourceManager.GetString("ExerciseNumber", resourceCulture);
-            }
-        }
-
-        internal static string OutputTitle {
-            get {
-                return ResourceManager.GetString("OutputTitle", resourceCulture);
-            }
-        }
-
-        internal static string NoOutput {
-            get {
-                return ResourceManager.GetString("NoOutput", resourceCulture);
-            }
-        }
-
-        internal static string CompileError {
-            get {
-                return ResourceManager.GetString("CompileError", resourceCulture);
-            }
-        }
-
-        internal static string Mismatch {
-            get {
-                return ResourceManager.GetString("Mismatch", resourceCulture);
-            }
-        }
-
-        internal static string RuntimeError {
-            get {
-                return ResourceManager.GetString("RuntimeError", resourceCulture);
-            }
-        }
-
-        internal static string LimitTitle {
-            get {
-                return ResourceManager.GetString("LimitTitle", resourceCulture);
-            }
-        }
-
-        internal static string MissingTitle {
-            get {
-                return ResourceManager.GetString("MissingTitle", resourceCulture);
-            }
-        }
-
-        internal static string BackCommand {
-            get {
-                return ResourceManager.GetString("BackCommand", resourceCulture);
-            }
-        }
-
-        internal static string PageLabel {
-            get {
-                return ResourceManager.GetString("PageLabel", resourceCulture);
-            }
-        }
-
-        internal static string CourseChapter {
-            get {
-                return ResourceManager.GetString("CourseChapter", resourceCulture);
-            }
-        }
-
-        internal static string ErrorLabel {
-            get {
-                return ResourceManager.GetString("ErrorLabel", resourceCulture);
-            }
-        }
-
-        internal static string WarningLabel {
-            get {
-                return ResourceManager.GetString("WarningLabel", resourceCulture);
-            }
-        }
-
-        internal static string Guidance {
-            get {
-                return ResourceManager.GetString("Guidance", resourceCulture);
-            }
-        }
-
-        internal static string CourseNavigation {
-            get {
-                return ResourceManager.GetString("CourseNavigation", resourceCulture);
-            }
-        }
-
-        internal static string CourseBack {
-            get {
-                return ResourceManager.GetString("CourseBack", resourceCulture);
-            }
-        }
-
-        internal static string HintHeading {
-            get {
-                return ResourceManager.GetString("HintHeading", resourceCulture);
-            }
-        }
-
         internal static string HintCommand {
             get {
                 return ResourceManager.GetString("HintCommand", resourceCulture);
             }
         }
-
-        internal static string NextCommand {
+        
+        internal static string HintHeading {
             get {
-                return ResourceManager.GetString("NextCommand", resourceCulture);
+                return ResourceManager.GetString("HintHeading", resourceCulture);
             }
         }
-
+        
+        internal static string LimitTitle {
+            get {
+                return ResourceManager.GetString("LimitTitle", resourceCulture);
+            }
+        }
+        
         internal static string Menu {
             get {
                 return ResourceManager.GetString("Menu", resourceCulture);
+            }
+        }
+        
+        internal static string Mismatch {
+            get {
+                return ResourceManager.GetString("Mismatch", resourceCulture);
             }
         }
         
@@ -255,9 +399,39 @@ namespace Runner.Resources {
             }
         }
         
+        internal static string MissingTitle {
+            get {
+                return ResourceManager.GetString("MissingTitle", resourceCulture);
+            }
+        }
+        
+        internal static string NextCommand {
+            get {
+                return ResourceManager.GetString("NextCommand", resourceCulture);
+            }
+        }
+        
         internal static string NoExpectedResults {
             get {
                 return ResourceManager.GetString("NoExpectedResults", resourceCulture);
+            }
+        }
+        
+        internal static string NoOutput {
+            get {
+                return ResourceManager.GetString("NoOutput", resourceCulture);
+            }
+        }
+        
+        internal static string OutputTitle {
+            get {
+                return ResourceManager.GetString("OutputTitle", resourceCulture);
+            }
+        }
+        
+        internal static string PageLabel {
+            get {
+                return ResourceManager.GetString("PageLabel", resourceCulture);
             }
         }
         
@@ -279,6 +453,12 @@ namespace Runner.Resources {
             }
         }
         
+        internal static string RuntimeError {
+            get {
+                return ResourceManager.GetString("RuntimeError", resourceCulture);
+            }
+        }
+        
         internal static string TimeoutMessage {
             get {
                 return ResourceManager.GetString("TimeoutMessage", resourceCulture);
@@ -288,6 +468,18 @@ namespace Runner.Resources {
         internal static string UsageHelp {
             get {
                 return ResourceManager.GetString("UsageHelp", resourceCulture);
+            }
+        }
+        
+        internal static string WarningLabel {
+            get {
+                return ResourceManager.GetString("WarningLabel", resourceCulture);
+            }
+        }
+        
+        internal static string Watching {
+            get {
+                return ResourceManager.GetString("Watching", resourceCulture);
             }
         }
     }

@@ -18,12 +18,16 @@ on:
   workflow_call:
     inputs:
       revision:
-        description: Commit to verify for a release
+        description: Commit to build and test
         type: string
         required: true
+      macos_only:
+        description: Run the independent macOS check
+        type: boolean
+        default: false
 
 concurrency:
-  group: ci-${{ github.event_name }}-${{ inputs.revision || github.ref }}
+  group: ci-${{ inputs.macos_only && 'macos' || 'required' }}-${{ github.event_name }}-${{ github.event_name == 'push' && inputs.revision || github.ref }}
   cancel-in-progress: true
 
 permissions:
@@ -35,7 +39,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os: ${{ fromJSON(inputs.macos_only && '["macos-latest"]' || '["ubuntu-latest","windows-latest"]') }}
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v6

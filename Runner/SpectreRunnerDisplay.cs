@@ -20,11 +20,11 @@ internal interface IRunnerDisplay {
 }
 
 internal sealed class SpectreRunnerDisplay(IAnsiConsole console) : IRunnerDisplay {
-  private readonly TextWriter _output = console.Profile.Out.Writer;
-  private readonly DiagnosticRenderer _diagnostics = new();
-  private readonly ExerciseDashboard _dashboard = new(console);
-  private LiveDisplayContext? _live;
-  private (int Width, int Height) _size;
+  private readonly TextWriter              _output      = console.Profile.Out.Writer;
+  private readonly DiagnosticRenderer      _diagnostics = new();
+  private readonly ExerciseDashboard       _dashboard   = new(console);
+  private          LiveDisplayContext?     _live;
+  private          (int Width, int Height) _size;
 
   public bool Resized => _live != null && _size != (console.Profile.Width, console.Profile.Height);
 
@@ -55,8 +55,8 @@ internal sealed class SpectreRunnerDisplay(IAnsiConsole console) : IRunnerDispla
       _size = (console.Profile.Width, console.Profile.Height);
       var content = view switch {
         DashboardView.Course => string.Join("\n", CourseLines(options)),
-        DashboardView.Hint => item.Hint,
-        _ => DescribeOutput(result)
+        DashboardView.Hint   => item.Hint,
+        _                    => DescribeOutput(result)
       };
       var body = new Paragraph();
       if (view == DashboardView.Result) {
@@ -66,12 +66,15 @@ internal sealed class SpectreRunnerDisplay(IAnsiConsole console) : IRunnerDispla
             separator = "\n\n";
             continue;
           }
+
           body.Append(separator + text, style);
           separator = "\n";
         }
+
         if (content.Length > 0) body.Append(separator);
         if (content.Length == 0 && result.Diagnostics.Length == 0) content = Strings.NoOutput;
       }
+
       body.Append(content);
       var (frame, selectedPage) = _dashboard.Render(options, result, view, body, page, notice);
       _live.UpdateTarget(frame);
@@ -82,6 +85,7 @@ internal sealed class SpectreRunnerDisplay(IAnsiConsole console) : IRunnerDispla
       Message(notice);
       return 0;
     }
+
     switch (view) {
       case DashboardView.Course:
         _output.WriteLine();
@@ -102,6 +106,7 @@ internal sealed class SpectreRunnerDisplay(IAnsiConsole console) : IRunnerDispla
         console.WriteLine();
         break;
     }
+
     console.Write(_dashboard.Progress(options));
     console.WriteLine();
     console.MarkupLine(Strings.CurrentExercise, Markup.Escape(item.Path));
@@ -154,17 +159,19 @@ internal sealed class SpectreRunnerDisplay(IAnsiConsole console) : IRunnerDispla
       if (text.Length > 0 && text[^1] != '\n') text.AppendLine();
       text.Append(result.StandardError);
     }
+
     var detail = result.Status switch {
       CheckStatus.OutputMismatch => string.Format(Strings.ExpectedOutput, result.Expected),
-      CheckStatus.RuntimeError => string.Format(Strings.RuntimeError, result.ExitCode),
-      CheckStatus.LimitExceeded => Strings.TimeoutMessage,
-      CheckStatus.MissingFile => Strings.MissingExerciseMessage,
-      _ => null
+      CheckStatus.RuntimeError   => string.Format(Strings.RuntimeError,   result.ExitCode),
+      CheckStatus.LimitExceeded  => Strings.TimeoutMessage,
+      CheckStatus.MissingFile    => Strings.MissingExerciseMessage,
+      _                          => null
     };
     if (detail != null) {
       if (text.Length > 0 && text[^1] != '\n') text.AppendLine();
       text.AppendLine(detail);
     }
+
     return _live == null ? text.ToString() : text.ToString().TrimEnd('\r', '\n');
   }
 }

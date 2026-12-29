@@ -32,13 +32,13 @@ public sealed class SharplingRunnerTests : IDisposable {
 
   private SharplingRunner CreateRunner(string directory, Func<Task<string?>> readKey, bool interactive = false) {
     var console = AnsiConsole.Create(new AnsiConsoleSettings {
-      Out = new AnsiConsoleOutput(_output),
+      Out         = new AnsiConsoleOutput(_output),
       // Keep CI detection from overriding the terminal mode under test.
-      Enrichment = { UseDefaultEnrichers = false },
-      Ansi = interactive ? AnsiSupport.Yes : AnsiSupport.No,
+      Enrichment  = { UseDefaultEnrichers = false },
+      Ansi        = interactive ? AnsiSupport.Yes : AnsiSupport.No,
       Interactive = interactive ? InteractionSupport.Yes : InteractionSupport.No
     });
-    console.Profile.Width = 80;
+    console.Profile.Width  = 80;
     console.Profile.Height = 24;
     return new SharplingRunner(new SpectreRunnerDisplay(console), _error, readKey, _checker, directory, _templates);
   }
@@ -108,30 +108,43 @@ public sealed class SharplingRunnerTests : IDisposable {
     File.Exists(Progress).Should().BeFalse();
   }
 
-  [Fact]
-  public void Course_OpensOnCurrentExerciseAndClampsScrollingAtBothEnds() {
+  [Theory]
+  [InlineData(16)]
+  [InlineData(17)]
+  [InlineData(24)]
+  public void Course_OpensOnCurrentExerciseAndClampsScrollingAtBothEnds(int height) {
     using var output = new StringWriter();
     var console = AnsiConsole.Create(new AnsiConsoleSettings {
-      Out = new AnsiConsoleOutput(output),
+      Out        = new AnsiConsoleOutput(output),
       Enrichment = { UseDefaultEnrichers = false },
-      Ansi = AnsiSupport.No
+      Ansi       = AnsiSupport.No
     });
-    console.Profile.Width = 80;
-    console.Profile.Height = 17;
+    console.Profile.Width  = 80;
+    console.Profile.Height = height;
     var dashboard = new ExerciseDashboard(console);
     var exercises = Enumerable.Range(1, 94).Select(i => new Exercise { Path = $"item{i}.cs", Hint = "" }).ToArray();
-    var options = new RunnerOptions([], 65, exercises, "", [], "", "");
+    var options   = new RunnerOptions([], 65, exercises, "", [], "", "");
 
     var (frame, first) = dashboard.ExerciseList(options, 0, CourseMove.Open);
     console.Write(frame);
 
     first.Should().BePositive();
-    output.ToString().Should().Contain("[✔] item65.cs").And.Contain("[>] item66.cs").And.Contain("[ ] item67.cs");
+    output.ToString().Should().Contain("[>] item66.cs");
+
+    // The current exercise can occupy either edge of the opening page.
+    output.GetStringBuilder().Clear();
+    console.Write(dashboard.ExerciseList(options, first, CourseMove.Up).Frame);
+    output.ToString().Should().Contain("[✔] item65.cs");
+
+    output.GetStringBuilder().Clear();
+    console.Write(dashboard.ExerciseList(options, first, CourseMove.Down).Frame);
+    output.ToString().Should().Contain("[ ] item67.cs");
+
     var last = dashboard.ExerciseList(options, first, CourseMove.End).First;
     dashboard.ExerciseList(options, last, CourseMove.Down).First.Should().Be(last);
     dashboard.ExerciseList(options, last, CourseMove.PageDown).First.Should().Be(last);
-    dashboard.ExerciseList(options, 0, CourseMove.Up).First.Should().Be(0);
-    dashboard.ExerciseList(options, 0, CourseMove.PageUp).First.Should().Be(0);
+    dashboard.ExerciseList(options, 0,    CourseMove.Up).First.Should().Be(0);
+    dashboard.ExerciseList(options, 0,    CourseMove.PageUp).First.Should().Be(0);
   }
 
   [Fact]
@@ -147,15 +160,15 @@ public sealed class SharplingRunnerTests : IDisposable {
   [InlineData(false)]
   public async Task Start_Hint_ShowsMultilineTextAndRestoresProgressAndCommands(bool passed) {
     File.WriteAllText(Path.Combine(_templates, "course.json"), """
-      [{"Path":"first.cs","Hint":"Use [index].\n\nTry again."}]
-      """);
+                                                               [{"Path":"first.cs","Hint":"Use [index].\n\nTry again."}]
+                                                               """);
     _checker.Passes = passed;
     _keys.Enqueue("h");
     _keys.Enqueue("q");
 
     (await _runner.Start(["watch"])).Should().Be(0);
 
-    var text = _output.ToString().ReplaceLineEndings("\n");
+    var text     = _output.ToString().ReplaceLineEndings("\n");
     var sections = text.Split("Hint\n");
     sections.Should().HaveCount(2);
     var view = sections[1];
@@ -310,8 +323,10 @@ public sealed class SharplingRunnerTests : IDisposable {
     (await _runner.Start(["init"])).Should().Be(0);
     (await File.ReadAllTextAsync(Path.Combine(destination, "intro", "lesson.cs"))).Should().Be("lesson");
     (await File.ReadAllTextAsync(Path.Combine(destination, "course.json"))).Should()
-                                                                           .Be(await File.ReadAllTextAsync(Path.Combine(_templates,
-                                                                                 "course.json")));
+                                                                           .Be(await File
+                                                                                .ReadAllTextAsync(Path
+                                                                                  .Combine(_templates,
+                                                                                     "course.json")));
     (await File.ReadAllLinesAsync(Path.Combine(destination, ".gitignore"))).Should().Contain(".sharplings/");
   }
 

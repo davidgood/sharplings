@@ -7,7 +7,7 @@
     <PackAsTool>true</PackAsTool>
     <ToolCommandName>sharplings</ToolCommandName>
     <PackageId>sharplings</PackageId>
-    <Version>0.2.1</Version>
+    <Version>0.8.0</Version>
     <Description>Interactive C# exercises in the spirit of rustlings</Description>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <Authors>David Good</Authors>

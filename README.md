@@ -1,4 +1,4 @@
-[![CI](https://github.com/davidgood/sharplings/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/davidgood/sharplings/actions/workflows/ci.yml)
+[![CI](https://github.com/davidgood/sharplings/actions/workflows/ci.yml/badge.svg?event=pull_request)](https://github.com/davidgood/sharplings/actions/workflows/ci.yml)
 
 # sharplings · CS 111
 

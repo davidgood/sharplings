@@ -4,21 +4,20 @@ using System.Text;
 using System.Text.Json;
 using Runner.Resources;
 using Spectre.Console;
+
 namespace Runner;
 
 public sealed class SharplingRunner {
-  private readonly IAnsiConsole        _console;
-  private readonly TextWriter          _output;
+  private readonly IRunnerDisplay      _display;
   private readonly TextWriter          _error;
   private readonly Func<Task<string?>> _readKey;
   private readonly IChecker            _checker;
   private readonly string              _workingDirectory;
   private readonly string              _templatesDir;
 
-  internal SharplingRunner(IAnsiConsole console, TextWriter error,            Func<Task<string?>> readKey,
-                           IChecker     checker, string     workingDirectory, string              templatesDir) {
-    _console          = console;
-    _output           = console.Profile.Out.Writer;
+  internal SharplingRunner(IRunnerDisplay display, TextWriter error, Func<Task<string?>> readKey,
+                           IChecker checker, string workingDirectory, string templatesDir) {
+    _display          = display;
     _error            = error;
     _readKey          = readKey;
     _checker          = checker;
@@ -31,7 +30,8 @@ public sealed class SharplingRunner {
     Console.InputEncoding  = Encoding.UTF8;
 
     var console = AnsiConsole.Console;
-    var runner = new SharplingRunner(console, Console.Error, ReadKey, new Checker(console),
+    var display = new SpectreRunnerDisplay(console);
+    var runner = new SharplingRunner(display, Console.Error, ReadKey, new Checker(),
                                      Environment.CurrentDirectory, Path.Combine(AppContext.BaseDirectory, "course"));
     return await runner.Start(args);
 
@@ -56,7 +56,7 @@ public sealed class SharplingRunner {
     }
 
     if (args is not ([] or ["watch"] or ["check"] or ["list"] or ["hint"] or ["run"] or ["reset"])) {
-      await _output.WriteLineAsync(Strings.UsageHelp);
+      _display.Message(Strings.UsageHelp);
       return args is ["--help" or "-h"] ? 0 : 2;
     }
 
@@ -91,7 +91,7 @@ public sealed class SharplingRunner {
 
     switch (args) {
       case ["list"]:
-        ListCourse(exercises, options.CurrentIndex);
+        _display.ListCourse(options);
         return 0;
       case ["check"]:
         return await PerformCheck(exercises, root);
@@ -107,18 +107,27 @@ public sealed class SharplingRunner {
       File.Copy(Path.Combine(_templatesDir, item.Path), original);
     }
 
-    return await Run(options);
+    if (args is ["hint"] && options.CurrentIndex < exercises.Length) {
+      _display.Message(exercises[options.CurrentIndex].Hint);
+      return 0;
+    }
+
+    if (args is ["run"] or ["reset"]) return await Run(options);
+    return await _display.Watch(() => Run(options));
   }
 
   private async Task<int> PerformCheck(Exercise[] exercises, string root) {
     foreach (var item in exercises) {
-      _output.WriteLine(item.Path);
+      _display.Message(item.Path);
       var file = FileFor(item, root);
-      if (!File.Exists(file) || !await _checker.Compile(item, file, await File.ReadAllTextAsync(file)))
-        return 1;
+      var result = File.Exists(file)
+        ? await _checker.Compile(item, file, await File.ReadAllTextAsync(file))
+        : new CheckResult(CheckStatus.MissingFile);
+      _display.PrintResult(item, result);
+      if (!result.Passed) return 1;
     }
 
-    _output.WriteLine(Strings.AllExercisesPassed, exercises.Length);
+    _display.Message(string.Format(Strings.AllExercisesPassed, exercises.Length));
     return 0;
   }
 
@@ -138,110 +147,78 @@ public sealed class SharplingRunner {
   private string Starter(Exercise e, string stateDir) => 
     Path.Combine(stateDir, "original", e.Path + ".txt");
 
-  private void ListCourse(Exercise[] exercises, int currentIndex) {
-    const string checkMark     = "[Green3][[\u2714]]";
-    const string currentMarker = "[Yellow1][[>]]";
-    const string incomplete    = "[White][[ ]]";
-
-    for (var i = 0; i < exercises.Length; i++) {
-      _console.MarkupLine("{0} {1}[/]",
-                          (i  < currentIndex  ? checkMark :
-                            i == currentIndex ? currentMarker :
-                                                incomplete),
-                          exercises[i].Path);
-    }
-  }
-
   private string FileFor(Exercise e, string root) =>
     Path.GetFullPath(e.Path, root);
 
-  private void ShowProgressAndMenu(RunnerOptions options, bool passed, bool showHintCommand) {
-    var current = options.CurrentIndex;
-    var total = options.Exercises.Length;
-    var label = string.Format(Strings.Progress, "", "", current, total);
-    var width = Math.Max(0, _console.Profile.Width - Markup.Remove(label).Length - 1);
-    var complete = width * current / total;
-    _console.MarkupLine(Strings.Progress, new string('#', complete), new string('-', width - complete), current, total);
-    _console.MarkupLine(Strings.CurrentExercise, Markup.Escape(options.Exercises[current].Path));
-    _console.WriteLine();
-
-    if (showHintCommand) _console.Markup(Strings.HintCommand);
-    if (passed) _console.Markup(Strings.NextCommand);
-    _console.Markup(Strings.Menu);
-  }
-
   private async Task<int> Run(RunnerOptions options) {
-    _console.MarkupLine(Strings.Header + Environment.NewLine);
-
     Task<string?>? input = null;
     while (options.CurrentIndex < options.Exercises.Length) {
       var item = options.Exercises[options.CurrentIndex];
-      if (options.Args is ["hint"]) {
-        await _output.WriteLineAsync(item.Hint);
+      var path = FileFor(item, options.RootPath);
+      var source = Read();
+
+      if (options.Args is ["reset"]) {
+        await Reset();
         return 0;
       }
 
-      var path = FileFor(item, options.RootPath);
+      if (options.Args is not ["run"]) _display.Checking(options);
+      var result = source == null
+        ? new CheckResult(CheckStatus.MissingFile)
+        : await _checker.Compile(item, path, source);
 
-      var source = Read();
-      var passed = false;
-      if (options.Args is not ["reset"]) {
-        if (source == null) await _output.WriteLineAsync(Strings.MissingExerciseMessage);
-        else passed = await _checker.Compile(item, path, source);
-        if (options.Args is ["run"]) return passed ? 0 : 1;
-        if (source != Read()) continue;
-        _console.MarkupLine(passed ? Strings.PassedMessage : Strings.RetryMessage);
-        _console.WriteLine();
+      if (options.Args is ["run"]) {
+        _display.PrintResult(item, result);
+        return result.Passed ? 0 : 1;
+      }
+      if (source != Read()) continue;
+
+      var view = DashboardView.Result;
+      var page = 0;
+      _display.Show(options, result, view, page);
+
+      async Task Reset() {
+        _display.ConfirmReset(options);
+        if (await ReadCommand() is "y" or "yes") {
+          Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+          File.Copy(Starter(item, options.StateDir), path, true);
+        }
       }
 
-      ShowProgressAndMenu(options, passed, showHintCommand: true);
-
       while (true) {
-        string? key;
-        if (options.Args is ["reset"]) {
-          key = "r";
-        }
-        else {
-          var pending = PendingKey();
-          await Task.WhenAny(pending, Task.Delay(200));
-          if (source != Read()) {
-            await Task.Delay(100); // Let atomic editor saves settle.
-            break;
-          }
-
-          if (!pending.IsCompleted) continue;
-          key = await ReadCommand();
+        var pending = PendingKey();
+        await Task.WhenAny(pending, Task.Delay(200));
+        if (source != Read()) {
+          await Task.Delay(100); // Let atomic editor saves settle.
+          break;
         }
 
+        if (!pending.IsCompleted) {
+          if (_display.Resized) page = _display.Show(options, result, view, page);
+          continue;
+        }
+
+        var key = await ReadCommand();
         switch (key) {
           case null or "q":
             return 0;
-          case "h":
-            if (_console.Profile.Capabilities.Interactive) _console.Clear();
-            else _console.WriteLine();
-
-            _console.MarkupLine(Strings.HintHeading);
-            _console.WriteLine(item.Hint);
-            _console.WriteLine();
-            ShowProgressAndMenu(options, passed, showHintCommand: false);
+          case "h" or "l" or "b":
+            view = key switch {
+              "h" => DashboardView.Hint,
+              "l" => DashboardView.Course,
+              _ => DashboardView.Result
+            };
+            page = _display.Show(options, result, view, 0);
             continue;
-          case "l":
-            await _output.WriteLineAsync();
-            ListCourse(options.Exercises, options.CurrentIndex);
-            ShowProgressAndMenu(options, passed, showHintCommand: true);
+          case "+" or "-":
+            page = _display.Show(options, result, view, page + (key == "+" ? 1 : -1));
             continue;
           case "r":
-            _output.WriteLine(Strings.DiscardEdits, item.Path);
-            if (await ReadCommand() is "y" or "yes") {
-              Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-              File.Copy(Starter(item, options.StateDir), path, true);
-            }
-
-            if (options.Args is ["reset"]) return 0;
+            await Reset();
             break;
           case "n":
-            if (!passed || source == null) {
-              await _output.WriteLineAsync(Strings.FixExerciseMessage);
+            if (!result.Passed || source == null) {
+              _display.Show(options, result, view, page, Strings.FixExerciseMessage);
               continue;
             }
 
@@ -264,7 +241,7 @@ public sealed class SharplingRunner {
       }
     }
 
-    _output.WriteLine(Strings.CompleteCongratulations, options.CurrentIndex, options.Exercises.Length);
+    _display.Complete(options.Exercises.Length);
     return 0;
 
     async Task<string?> ReadCommand() {
@@ -292,7 +269,7 @@ public sealed class SharplingRunner {
     }
 
     File.WriteAllText(Path.Combine(destination, ".gitignore"), ".sharplings/\nbin/\nobj/\n");
-    _console.MarkupLine(Strings.GetStarted, destination);
+    _display.Initialized(destination);
     return 0;
   }
 }

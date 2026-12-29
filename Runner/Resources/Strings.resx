@@ -186,4 +186,151 @@
   <data name="UsageHelp" xml:space="preserve">
     <value>Usage: sharplings [init|watch|check|list|hint|run|reset]</value>
   </data>
+  <data name="Checking" xml:space="preserve">
+    <value>Checking…</value>
+  </data>
+  <data name="Watching" xml:space="preserve">
+    <value>Watching for changes</value>
+  </data>
+  <data name="CourseTitle" xml:space="preserve">
+    <value>Course</value>
+  </data>
+  <data name="ExerciseNumber" xml:space="preserve">
+    <value>Exercise {0} of {1}</value>
+  </data>
+  <data name="OutputTitle" xml:space="preserve">
+    <value>Program output</value>
+  </data>
+  <data name="NoOutput" xml:space="preserve">
+    <value>Program finished without output.</value>
+  </data>
+  <data name="CompileError" xml:space="preserve">
+    <value>Compilation failed</value>
+  </data>
+  <data name="Mismatch" xml:space="preserve">
+    <value>Output differs</value>
+  </data>
+  <data name="RuntimeError" xml:space="preserve">
+    <value>Program exited with code {0}.</value>
+  </data>
+  <data name="LimitTitle" xml:space="preserve">
+    <value>Time or output limit</value>
+  </data>
+  <data name="MissingTitle" xml:space="preserve">
+    <value>File missing</value>
+  </data>
+  <data name="BackCommand" xml:space="preserve">
+    <value>[bold yellow](b)[/]:back / </value>
+  </data>
+  <data name="PageLabel" xml:space="preserve">
+    <value>Page {0}/{1}   − / +</value>
+  </data>
+  <data name="CourseChapter" xml:space="preserve">
+    <value>Chapter {0} · {1}</value>
+  </data>
+  <data name="ErrorLabel" xml:space="preserve">
+    <value>error</value>
+  </data>
+  <data name="WarningLabel" xml:space="preserve">
+    <value>warning</value>
+  </data>
+  <data name="Guidance" xml:space="preserve">
+    <value>What to check</value>
+  </data>
+  <data name="Explain_CS0019" xml:space="preserve">
+    <value>Check the types on both sides of the operator. Does that operation make sense for those two types?</value>
+  </data>
+  <data name="Explain_CS0029" xml:space="preserve">
+    <value>Compare the type of the value with the type the destination expects. For example, quoted digits are text, while an integer literal is a number.</value>
+  </data>
+  <data name="Explain_CS0103" xml:space="preserve">
+    <value>C# cannot find this name here. Check spelling, capitalization, and whether the declaration is inside a different block.</value>
+  </data>
+  <data name="Explain_CS0117" xml:space="preserve">
+    <value>The type has no member with that name. Check capitalization and whether you meant to use a different type.</value>
+  </data>
+  <data name="Explain_CS0120" xml:space="preserve">
+    <value>This member belongs to an individual object. Check whether you have an instance to call it on.</value>
+  </data>
+  <data name="Explain_CS0122" xml:space="preserve">
+    <value>This name is not accessible here. Fix earlier declaration errors first, then check which type declares the member and who can use it.</value>
+  </data>
+  <data name="Explain_CS0131" xml:space="preserve">
+    <value>The left side of an assignment must be a place to store a value. Check whether you meant to compare two values instead.</value>
+  </data>
+  <data name="Explain_CS0133" xml:space="preserve">
+    <value>A constant needs a value the compiler can determine before the program runs. Check whether your expression depends on runtime data.</value>
+  </data>
+  <data name="Explain_CS0136" xml:space="preserve">
+    <value>Another local or parameter already uses this name in an enclosing scope. Choose distinct names for the two values.</value>
+  </data>
+  <data name="Explain_CS0161" xml:space="preserve">
+    <value>Trace each branch of this method. Every path that reaches the end must return a value of the declared type.</value>
+  </data>
+  <data name="Explain_CS0165" xml:space="preserve">
+    <value>Declaring a local variable gives it a name and type. Make sure every path assigns a value before you read it.</value>
+  </data>
+  <data name="Explain_CS0191" xml:space="preserve">
+    <value>A readonly field can only be assigned in its declaration or an appropriate constructor. Check where this assignment happens.</value>
+  </data>
+  <data name="Explain_CS0200" xml:space="preserve">
+    <value>This property or indexer has no setter you can use here. Check how the object allows its value to change.</value>
+  </data>
+  <data name="Explain_CS0246" xml:space="preserve">
+    <value>Check the type name and capitalization, then check whether its namespace is in scope.</value>
+  </data>
+  <data name="Explain_CS0266" xml:space="preserve">
+    <value>This conversion needs an explicit choice. Check whether changing the type or converting the value could lose information.</value>
+  </data>
+  <data name="Explain_CS0535" xml:space="preserve">
+    <value>Compare your class with the interface. Check each required member’s name, return type, parameters, and accessibility.</value>
+  </data>
+  <data name="Explain_CS1001" xml:space="preserve">
+    <value>The compiler expected a name here. Check the declaration just before the marker. A constant needs both a type and a name after const.</value>
+  </data>
+  <data name="Explain_CS1002" xml:space="preserve">
+    <value>Look at the end of this statement. A missing semicolon can make the compiler point to the next line.</value>
+  </data>
+  <data name="Explain_CS1003" xml:space="preserve">
+    <value>A separator or other symbol is missing. Check the symbol named in the message and the expression just before it.</value>
+  </data>
+  <data name="Explain_CS1026" xml:space="preserve">
+    <value>Find the opening parenthesis for this call or condition and check where it should close.</value>
+  </data>
+  <data name="Explain_CS1061" xml:space="preserve">
+    <value>Check the type of the value before the dot. Does that type have this member, or is an extension method missing from scope?</value>
+  </data>
+  <data name="Explain_CS1501" xml:space="preserve">
+    <value>Count the arguments in the call and compare them with the available method signatures.</value>
+  </data>
+  <data name="Explain_CS1503" xml:space="preserve">
+    <value>Match the numbered argument to the corresponding parameter. Compare their types and check the argument order.</value>
+  </data>
+  <data name="Explain_CS1513" xml:space="preserve">
+    <value>Match each opening brace with a closing brace. Start with the innermost block.</value>
+  </data>
+  <data name="Explain_CS1525" xml:space="preserve">
+    <value>C# expected a value or expression here. Check both sides of the nearest operator and look for stray punctuation.</value>
+  </data>
+  <data name="Explain_CS5001" xml:space="preserve">
+    <value>C# could not find an entry point. Check the spelling and signature of Main or add a top-level statement.</value>
+  </data>
+  <data name="Explain_CS7036" xml:space="preserve">
+    <value>A required argument is missing. Compare the call with the parameter list in the method declaration.</value>
+  </data>
+  <data name="Explain_CS8600" xml:space="preserve">
+    <value>This value might be null. Decide whether the destination should allow null or whether you should handle that case first.</value>
+  </data>
+  <data name="Explain_CS8602" xml:space="preserve">
+    <value>This reference might be null when you use it. Check for null before accessing a member and decide what should happen when no value exists.</value>
+  </data>
+  <data name="Explain_CS8603" xml:space="preserve">
+    <value>The method promises a non-null result. Trace the return paths and check which value could be null.</value>
+  </data>
+  <data name="Explain_CS8604" xml:space="preserve">
+    <value>This argument might be null, but the parameter expects a value. Handle the missing case before calling the method.</value>
+  </data>
+  <data name="Explain_CS8618" xml:space="preserve">
+    <value>This non-nullable member needs a value before construction finishes. Check its initializer and each constructor.</value>
+  </data>
 </root>

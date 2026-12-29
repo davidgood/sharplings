@@ -1,17 +1,14 @@
 using System.Diagnostics;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
-using Microsoft.CodeAnalysis.CSharp.Syntax;
-using Runner.Resources;
-using Spectre.Console;
 
 namespace Runner;
 
 internal interface IChecker {
-  Task<bool> Compile(Exercise exercise, string path, string source);
+  Task<CheckResult> Compile(Exercise exercise, string path, string source);
 }
 
-internal sealed class Checker(IAnsiConsole console) : IChecker {
+internal sealed class Checker : IChecker {
   // Match the console SDK's implicit imports without modifying exercise line numbers.
   private static readonly SyntaxTree Imports = CSharpSyntaxTree.ParseText("""
                                                                           global using System;
@@ -31,28 +28,31 @@ internal sealed class Checker(IAnsiConsole console) : IChecker {
                                                                    .Select(p => MetadataReference.CreateFromFile(p))
   ];
 
-  public async Task<bool> Compile(Exercise exercise, string path, string source) {
+  public async Task<CheckResult> Compile(Exercise exercise, string path, string source) {
     var compilationOptions = new CSharpCompilationOptions(OutputKind.ConsoleApplication,
                                                           nullableContextOptions: NullableContextOptions.Enable,
                                                           generalDiagnosticOption: exercise.Path.StartsWith("22_")
                                                             ? ReportDiagnostic.Error
                                                             : ReportDiagnostic.Default);
 
-    var compilation = CSharpCompilation.Create("Student",
-                                               [Imports, CSharpSyntaxTree.ParseText(source, path: path)],
-                                               References, compilationOptions);
+    var student = CSharpSyntaxTree.ParseText(source, path: path);
+    var compilation = CSharpCompilation.Create("Student", [Imports, student], References, compilationOptions);
 
     var workingDirectory = Directory.CreateTempSubdirectory("sharplings-");
 
     try {
       var compilationResult = compilation.Emit(Path.Combine(workingDirectory.FullName, "Student.dll"));
 
-      // Collect any compilation errors
-      foreach (var diagnostic in compilationResult.Diagnostics.Where(d => d.Severity >= DiagnosticSeverity.Warning)
-                                                  .Take(8))
-        console.MarkupLineInterpolated($"[Red1]{diagnostic}[/]");
-      
-      if (!compilationResult.Success) return false;
+      var diagnostics = compilationResult.Diagnostics
+        .Where(d => d.Severity >= DiagnosticSeverity.Warning)
+        .OrderByDescending(d => d.Severity)
+        .Take(8)
+        .Select(d => new ExerciseDiagnostic(d.Id, d.GetMessage(), d.Severity == DiagnosticSeverity.Error,
+                                             Excerpt(student, d.Location)))
+        .ToArray();
+
+      if (!compilationResult.Success)
+        return new CheckResult(CheckStatus.CompilationFailed) { Diagnostics = diagnostics };
 
       //
       //  Code compiled successfully, try to run it
@@ -71,14 +71,28 @@ internal sealed class Checker(IAnsiConsole console) : IChecker {
       await File.WriteAllTextAsync(Path.Combine(workingDirectory.FullName, "Student.runtimeconfig.json"),
                                    runtimeConfig);
 
-      return await Run(workingDirectory.FullName, exercise.Expected);
+      var result = await Run(workingDirectory.FullName, exercise.Expected);
+      return result with { Diagnostics = diagnostics };
     }
     finally {
       workingDirectory.Delete(true);
     }
   }
 
-  private async Task<bool> Run(string directory, Option<string> expected) {
+  private SourceExcerpt? Excerpt(SyntaxTree student, Location location) {
+    if (location.SourceTree != student) return null;
+
+    var span = location.SourceSpan;
+    var lines = student.GetText().Lines;
+    var line = lines.GetLineFromPosition(span.Start);
+    var index = line.LineNumber;
+    return new SourceExcerpt(index + 1, span.Start - line.Start + 1,
+                             Math.Min(span.Length, line.End - span.Start), line.ToString(),
+                             index > 0 ? lines[index - 1].ToString() : null,
+                             index + 1 < lines.Count ? lines[index + 1].ToString() : null);
+  }
+
+  private async Task<CheckResult> Run(string directory, Option<string> expected) {
     using var child = Process.Start(new ProcessStartInfo("dotnet", "Student.dll") {
       WorkingDirectory       = directory,
       RedirectStandardInput  = true,
@@ -96,27 +110,24 @@ internal sealed class Checker(IAnsiConsole console) : IChecker {
       await child.WaitForExitAsync(timeout.Token);
       var output = await streams;
       timeout.Token.ThrowIfCancellationRequested();
-      console.Profile.Out.Writer.Write(output[0]);
-      console.Profile.Out.Writer.Write(output[1]);
-      return ValidateOutput(child.ExitCode, output[0], expected);
+      return ValidateOutput(child.ExitCode, output[0], expected) with { StandardError = output[1] };
     }
     catch (OperationCanceledException) {
       if (!child.HasExited) child.Kill(true);
       await child.WaitForExitAsync();
-      console.Profile.Out.Writer.WriteLine(Strings.TimeoutMessage);
-      return false;
+      return new CheckResult(CheckStatus.LimitExceeded);
     }
   }
-  
-  internal bool ValidateOutput(int exitCode, string actual, Option<string> expected) {
-    if (exitCode != 0) return false;
+
+  internal CheckResult ValidateOutput(int exitCode, string actual, Option<string> expected) {
+    if (exitCode != 0)
+      return new CheckResult(CheckStatus.RuntimeError, actual) { ExitCode = exitCode };
+
     return expected.Match(
-      some: value => {
-        if (actual.ReplaceLineEndings("\n").TrimEnd('\n') == value) return true;
-        console.Profile.Out.Writer.WriteLine(Strings.ExpectedOutput, value);
-        return false;
-      },
-      none: () => true);
+      some: value => actual.ReplaceLineEndings("\n").TrimEnd('\n') == value
+        ? new CheckResult(CheckStatus.Passed, actual)
+        : new CheckResult(CheckStatus.OutputMismatch, actual) { Expected = value },
+      none: () => new CheckResult(CheckStatus.Passed, actual));
   }
 
   private async Task<string> Read(StreamReader stream, CancellationTokenSource timeout) {

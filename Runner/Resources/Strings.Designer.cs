@@ -105,6 +105,108 @@ namespace Runner.Resources {
             }
         }
         
+        internal static string Checking {
+            get {
+                return ResourceManager.GetString("Checking", resourceCulture);
+            }
+        }
+
+        internal static string Watching {
+            get {
+                return ResourceManager.GetString("Watching", resourceCulture);
+            }
+        }
+
+        internal static string CourseTitle {
+            get {
+                return ResourceManager.GetString("CourseTitle", resourceCulture);
+            }
+        }
+
+        internal static string ExerciseNumber {
+            get {
+                return ResourceManager.GetString("ExerciseNumber", resourceCulture);
+            }
+        }
+
+        internal static string OutputTitle {
+            get {
+                return ResourceManager.GetString("OutputTitle", resourceCulture);
+            }
+        }
+
+        internal static string NoOutput {
+            get {
+                return ResourceManager.GetString("NoOutput", resourceCulture);
+            }
+        }
+
+        internal static string CompileError {
+            get {
+                return ResourceManager.GetString("CompileError", resourceCulture);
+            }
+        }
+
+        internal static string Mismatch {
+            get {
+                return ResourceManager.GetString("Mismatch", resourceCulture);
+            }
+        }
+
+        internal static string RuntimeError {
+            get {
+                return ResourceManager.GetString("RuntimeError", resourceCulture);
+            }
+        }
+
+        internal static string LimitTitle {
+            get {
+                return ResourceManager.GetString("LimitTitle", resourceCulture);
+            }
+        }
+
+        internal static string MissingTitle {
+            get {
+                return ResourceManager.GetString("MissingTitle", resourceCulture);
+            }
+        }
+
+        internal static string BackCommand {
+            get {
+                return ResourceManager.GetString("BackCommand", resourceCulture);
+            }
+        }
+
+        internal static string PageLabel {
+            get {
+                return ResourceManager.GetString("PageLabel", resourceCulture);
+            }
+        }
+
+        internal static string CourseChapter {
+            get {
+                return ResourceManager.GetString("CourseChapter", resourceCulture);
+            }
+        }
+
+        internal static string ErrorLabel {
+            get {
+                return ResourceManager.GetString("ErrorLabel", resourceCulture);
+            }
+        }
+
+        internal static string WarningLabel {
+            get {
+                return ResourceManager.GetString("WarningLabel", resourceCulture);
+            }
+        }
+
+        internal static string Guidance {
+            get {
+                return ResourceManager.GetString("Guidance", resourceCulture);
+            }
+        }
+
         internal static string HintHeading {
             get {
                 return ResourceManager.GetString("HintHeading", resourceCulture);

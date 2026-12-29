@@ -30,20 +30,60 @@ public sealed class SharplingRunnerTests : IDisposable {
     _runner = CreateRunner(_root.FullName, ReadKey);
   }
 
-  private SharplingRunner CreateRunner(string directory, Func<Task<string?>> readKey) {
+  private SharplingRunner CreateRunner(string directory, Func<Task<string?>> readKey, bool interactive = false) {
     var console = AnsiConsole.Create(new AnsiConsoleSettings {
       Out = new AnsiConsoleOutput(_output),
-      Ansi = AnsiSupport.No,
-      Interactive = InteractionSupport.No
+      Ansi = interactive ? AnsiSupport.Yes : AnsiSupport.No,
+      Interactive = interactive ? InteractionSupport.Yes : InteractionSupport.No
     });
     console.Profile.Width = 80;
-    return new SharplingRunner(console, _error, readKey, _checker, directory, _templates);
+    console.Profile.Height = 24;
+    return new SharplingRunner(new SpectreRunnerDisplay(console), _error, readKey, _checker, directory, _templates);
   }
 
   private Task<string?> ReadKey() =>
     Task.FromResult(_keys.TryDequeue(out var key) ? key : null);
 
   private string Progress => Path.Combine(_root.FullName, ".sharplings", "progress.txt");
+
+  [Fact]
+  public async Task Start_LiveViews_ReturnToResultWithoutRechecking() {
+    var runner = CreateRunner(_root.FullName, ReadKey, interactive: true);
+    foreach (var key in new[] { "h", "l", "b", "q" }) _keys.Enqueue(key);
+
+    (await runner.Start(["watch"])).Should().Be(0);
+
+    var text = _output.ToString();
+    text.Should().Contain("Exercise 1 of 2").And.Contain("First hint").And.Contain("second.cs");
+    text.LastIndexOf(Strings.OutputTitle, StringComparison.Ordinal).Should()
+        .BeGreaterThan(text.LastIndexOf("second.cs", StringComparison.Ordinal));
+    _checker.Checked.Should().ContainSingle();
+    File.Exists(Progress).Should().BeFalse();
+  }
+
+  [Fact]
+  public async Task Start_LiveCourse_PagesThroughAllPaths() {
+    var course = Enumerable.Range(1, 22).Select(i => new { Path = $"lesson{i}.cs", Hint = "" });
+    File.WriteAllText(Path.Combine(_templates, "course.json"), System.Text.Json.JsonSerializer.Serialize(course));
+    foreach (var item in course) File.WriteAllText(Path.Combine(_templates, item.Path), "");
+    var runner = CreateRunner(_root.FullName, ReadKey, interactive: true);
+    foreach (var key in new[] { "l", "-", "+", "+", "q" }) _keys.Enqueue(key);
+
+    (await runner.Start([])).Should().Be(0);
+
+    var text = _output.ToString();
+    foreach (var item in course) text.Should().Contain(item.Path);
+    text.Should().Contain(Strings.MissingExerciseMessage);
+    _checker.Checked.Should().BeEmpty();
+  }
+
+  [Fact]
+  public async Task Start_RedirectedWatch_PrintsPlainTextWithoutLiveUpdates() {
+    _keys.Enqueue("q");
+    (await _runner.Start([])).Should().Be(0);
+
+    _output.ToString().Should().Contain("first.cs").And.NotContain("\u001b").And.NotContain(Strings.Checking);
+  }
 
   [Theory]
   [InlineData(true)]
@@ -369,10 +409,10 @@ public sealed class SharplingRunnerTests : IDisposable {
     public List<string> Checked { get; }      = [];
     public List<string> Sources { get; }      = [];
 
-    public Task<bool> Compile(Exercise exercise, string path, string source) {
+    public Task<CheckResult> Compile(Exercise exercise, string path, string source) {
       Checked.Add(exercise.Path);
       Sources.Add(source);
-      return Task.FromResult(Passes);
+      return Task.FromResult(new CheckResult(Passes ? CheckStatus.Passed : CheckStatus.CompilationFailed));
     }
   }
 }

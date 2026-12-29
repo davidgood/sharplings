@@ -207,6 +207,18 @@ namespace Runner.Resources {
             }
         }
 
+        internal static string CourseNavigation {
+            get {
+                return ResourceManager.GetString("CourseNavigation", resourceCulture);
+            }
+        }
+
+        internal static string CourseBack {
+            get {
+                return ResourceManager.GetString("CourseBack", resourceCulture);
+            }
+        }
+
         internal static string HintHeading {
             get {
                 return ResourceManager.GetString("HintHeading", resourceCulture);

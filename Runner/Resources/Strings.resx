@@ -333,4 +333,10 @@
   <data name="Explain_CS8618" xml:space="preserve">
     <value>This non-nullable member needs a value before construction finishes. Check its initializer and each constructor.</value>
   </data>
+  <data name="CourseNavigation" xml:space="preserve">
+    <value>[bold yellow]↑↓[/] Scroll   [bold yellow]PgUp/PgDn[/] Page   [bold yellow]Home/End[/] Jump   </value>
+  </data>
+  <data name="CourseBack" xml:space="preserve">
+    <value>[bold yellow]Esc[/] Back   [bold yellow]Q[/] Quit</value>
+  </data>
 </root>

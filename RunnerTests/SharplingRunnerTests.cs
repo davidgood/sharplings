@@ -32,13 +32,13 @@ public sealed class SharplingRunnerTests : IDisposable {
 
   private SharplingRunner CreateRunner(string directory, Func<Task<string?>> readKey, bool interactive = false) {
     var console = AnsiConsole.Create(new AnsiConsoleSettings {
-      Out = new AnsiConsoleOutput(_output),
+      Out         = new AnsiConsoleOutput(_output),
       // Keep CI detection from overriding the terminal mode under test.
-      Enrichment = { UseDefaultEnrichers = false },
-      Ansi = interactive ? AnsiSupport.Yes : AnsiSupport.No,
+      Enrichment  = { UseDefaultEnrichers = false },
+      Ansi        = interactive ? AnsiSupport.Yes : AnsiSupport.No,
       Interactive = interactive ? InteractionSupport.Yes : InteractionSupport.No
     });
-    console.Profile.Width = 80;
+    console.Profile.Width  = 80;
     console.Profile.Height = 24;
     return new SharplingRunner(new SpectreRunnerDisplay(console), _error, readKey, _checker, directory, _templates);
   }
@@ -80,6 +80,74 @@ public sealed class SharplingRunnerTests : IDisposable {
   }
 
   [Fact]
+  public async Task Start_CourseKeys_ScrollWithoutAdvancingAndEscapeReturnsToResults() {
+    var course = Enumerable.Range(1, 50).Select(i => new { Path = $"lesson{i}.cs", Hint = "" });
+    File.WriteAllText(Path.Combine(_templates, "course.json"), System.Text.Json.JsonSerializer.Serialize(course));
+    foreach (var item in course) File.WriteAllText(Path.Combine(_templates, item.Path), "");
+    File.WriteAllText(Path.Combine(_root.FullName, "lesson1.cs"), "edited");
+    var screens = new List<string>();
+    foreach (var key in new[] { "l", "DownArrow", "UpArrow", "PageDown", "PageUp", "End", "Home", "Escape", "q" })
+      _keys.Enqueue(key);
+    var runner = CreateRunner(_root.FullName, () => {
+      screens.Add(_output.ToString());
+      _output.GetStringBuilder().Clear();
+      return ReadKey();
+    }, interactive: true);
+
+    (await runner.Start([])).Should().Be(0);
+
+    screens[1].Should().Contain("PgUp/PgDn").And.Contain("Home/End").And.Contain("Esc");
+    screens[2].Should().Contain("Course   2–").And.NotContain("[>] lesson1.cs");
+    screens[3].Should().Contain("Course   1–");
+    screens[4].Should().NotContain("Course   1–").And.NotContain("Course   2–");
+    screens[5].Should().Contain("Course   1–");
+    screens[6].Should().Contain("lesson50.cs");
+    screens[7].Should().Contain("[>] lesson1.cs");
+    screens[8].Should().Contain(Strings.OutputTitle);
+    _checker.Checked.Should().ContainSingle();
+    File.Exists(Progress).Should().BeFalse();
+  }
+
+  [Theory]
+  [InlineData(16)]
+  [InlineData(17)]
+  [InlineData(24)]
+  public void Course_OpensOnCurrentExerciseAndClampsScrollingAtBothEnds(int height) {
+    using var output = new StringWriter();
+    var console = AnsiConsole.Create(new AnsiConsoleSettings {
+      Out        = new AnsiConsoleOutput(output),
+      Enrichment = { UseDefaultEnrichers = false },
+      Ansi       = AnsiSupport.No
+    });
+    console.Profile.Width  = 80;
+    console.Profile.Height = height;
+    var dashboard = new ExerciseDashboard(console);
+    var exercises = Enumerable.Range(1, 94).Select(i => new Exercise { Path = $"item{i}.cs", Hint = "" }).ToArray();
+    var options   = new RunnerOptions([], 65, exercises, "", [], "", "");
+
+    var (frame, first) = dashboard.ExerciseList(options, 0, CourseMove.Open);
+    console.Write(frame);
+
+    first.Should().BePositive();
+    output.ToString().Should().Contain("[>] item66.cs");
+
+    // The current exercise can occupy either edge of the opening page.
+    output.GetStringBuilder().Clear();
+    console.Write(dashboard.ExerciseList(options, first, CourseMove.Up).Frame);
+    output.ToString().Should().Contain("[✔] item65.cs");
+
+    output.GetStringBuilder().Clear();
+    console.Write(dashboard.ExerciseList(options, first, CourseMove.Down).Frame);
+    output.ToString().Should().Contain("[ ] item67.cs");
+
+    var last = dashboard.ExerciseList(options, first, CourseMove.End).First;
+    dashboard.ExerciseList(options, last, CourseMove.Down).First.Should().Be(last);
+    dashboard.ExerciseList(options, last, CourseMove.PageDown).First.Should().Be(last);
+    dashboard.ExerciseList(options, 0,    CourseMove.Up).First.Should().Be(0);
+    dashboard.ExerciseList(options, 0,    CourseMove.PageUp).First.Should().Be(0);
+  }
+
+  [Fact]
   public async Task Start_RedirectedWatch_PrintsPlainTextWithoutLiveUpdates() {
     _keys.Enqueue("q");
     (await _runner.Start([])).Should().Be(0);
@@ -92,15 +160,15 @@ public sealed class SharplingRunnerTests : IDisposable {
   [InlineData(false)]
   public async Task Start_Hint_ShowsMultilineTextAndRestoresProgressAndCommands(bool passed) {
     File.WriteAllText(Path.Combine(_templates, "course.json"), """
-      [{"Path":"first.cs","Hint":"Use [index].\n\nTry again."}]
-      """);
+                                                               [{"Path":"first.cs","Hint":"Use [index].\n\nTry again."}]
+                                                               """);
     _checker.Passes = passed;
     _keys.Enqueue("h");
     _keys.Enqueue("q");
 
     (await _runner.Start(["watch"])).Should().Be(0);
 
-    var text = _output.ToString().ReplaceLineEndings("\n");
+    var text     = _output.ToString().ReplaceLineEndings("\n");
     var sections = text.Split("Hint\n");
     sections.Should().HaveCount(2);
     var view = sections[1];
@@ -255,8 +323,10 @@ public sealed class SharplingRunnerTests : IDisposable {
     (await _runner.Start(["init"])).Should().Be(0);
     (await File.ReadAllTextAsync(Path.Combine(destination, "intro", "lesson.cs"))).Should().Be("lesson");
     (await File.ReadAllTextAsync(Path.Combine(destination, "course.json"))).Should()
-                                                                           .Be(await File.ReadAllTextAsync(Path.Combine(_templates,
-                                                                                 "course.json")));
+                                                                           .Be(await File
+                                                                                .ReadAllTextAsync(Path
+                                                                                  .Combine(_templates,
+                                                                                     "course.json")));
     (await File.ReadAllLinesAsync(Path.Combine(destination, ".gitignore"))).Should().Contain(".sharplings/");
   }
 

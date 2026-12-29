@@ -8,6 +8,8 @@ Some rustlings concepts, such as ownership and lifetimes, don't translate direct
 
 Sharplings is built on .Net 11 on Linux.  It should work on macOS and Windows as well.
 
+![Sharplings](images/sharplings.png)
+
 ## Try it from this repository
 
 Install the .NET 11 SDK. From the solution directory run:

@@ -1,0 +1,54 @@
+# Methods and arguments
+
+A volunteer updates the score after every basket. We'd like to give that operation a name so we can read the game as a series of calls. A function declared in a class is called a *method*.
+
+Here is the explicit entry point you'll see in the exercises. Start reading inside `Main` even though another method appears first.
+
+```csharp
+class Board
+{
+    static int AddBasket(int score, int points)
+    {
+        return score + points;
+    }
+
+    public static void Main()
+    {
+        int home = AddBasket(0, 2);
+        home = AddBasket(home, 3);
+        Console.WriteLine(home);
+    }
+}
+```
+
+**Output**
+
+```text
+5
+```
+
+## Follow the second call
+
+The *arguments* are the values we supply. At the second call, they're 2 and 3. The method gives them temporary names, the *parameters* `score` and `points`. Each has a type. The `int` before `AddBasket` describes the result.
+
+`return` sends 5 back to the call site and ends this invocation. The caller stores that result in `home`. Replace the second assignment with `AddBasket(home, 3);`. The arithmetic still happens. Where does the result go?
+
+## Results and effects
+
+`Main` returns `void`, meaning the caller receives no value. Printing to the terminal is an observable effect. A method can print 5 and still give its caller nothing to add to the next basket.
+
+`class Board` groups related members. `static` lets us use these methods without creating a particular board object. `public` makes a member accessible to code that can see its containing type.
+
+For a one-expression method, `static int Double(int n) => n * 2;` is shorthand for a body that returns the expression. For repetition, `for (int i = 0; i < 3; i++)` starts a counter at zero, checks it before each pass and increases it after each pass. Put the repeated statements inside braces. Trace the last value for which the comparison is true.
+
+## Practice with Sharplings
+
+- `02_functions/functions1.cs` — Identify the action the caller requests.
+- `02_functions/functions2.cs` — Trace the counter against its limit.
+- `02_functions/functions3.cs` — Count parameters and arguments.
+- `02_functions/functions4.cs` — Compare the results from both paths.
+- `02_functions/functions5.cs` — Check what reaches the caller.
+
+## Take stock
+
+A method's signature tells you how to call it. How would you change the program to print both intermediate scores without putting any printing inside `AddBasket`?

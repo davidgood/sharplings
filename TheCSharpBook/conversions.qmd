@@ -1,0 +1,54 @@
+# Conversions and representation
+
+A player made seven shots in ten attempts. The statistics page reports a success rate of zero. The counts are correct. The trouble is the type of arithmetic we asked for.
+
+```csharp
+int made = 7;
+int attempts = 10;
+Console.WriteLine((double)(made / attempts));
+double rate = (double)made / attempts;
+Console.WriteLine($"{rate * 100}%");
+
+string name = "José";
+Console.WriteLine(name.Length);
+Console.WriteLine(System.Text.Encoding.UTF8.GetByteCount(name));
+```
+
+**Output**
+
+```text
+0
+70%
+4
+5
+```
+
+## Convert before information disappears
+
+Dividing two integers drops the fractional part toward zero. The first cast converts an already truncated result. In the second calculation a `double` participates in the division, so we keep the fraction. Decide how to report a game with no attempts before dividing.
+
+Widening from a `byte` to an `int` preserves every possible input. In the other direction, check that the number is between 0 and 255. A `checked` cast throws on overflow, while an unchecked narrowing conversion can discard high bits.
+
+## Parse a record
+
+Casting changes a value's representation. Parsing interprets text according to a format. For a simple comma-separated pair, `text.Split(',')` gives you fields. Check the field count before indexing, then validate each field. `byte.TryParse` checks both integer syntax and the byte range.
+
+A user-defined `implicit operator` supplies a conversion the compiler can apply during assignment. Make failure behavior predictable. If invalid input needs to be distinguished from a real value, a named parsing method with a success flag or nullable result makes that decision visible.
+
+## Count what the destination needs
+
+The final two lines measure the same string. `Length` counts UTF-16 code units. The precomposed é occupies one such unit but two UTF-8 bytes. `EnumerateRunes()` from `System.Text` visits Unicode scalar values. A single visible symbol can contain several scalars. For example, an e followed by a combining accent looks like é but has two scalars.
+
+A span can let several overloads share a validation routine without copying an array. For a generic calculation, the constraint `where T : System.Numerics.INumber<T>` makes arithmetic operations available on `T`. Use `ref` only when the caller's variable itself should be updated.
+
+## Practice with Sharplings
+
+- `23_conversions/using_as.cs` — Locate the first operation that loses a fraction.
+- `23_conversions/from_into.cs` — Separate valid fields from fallback behavior.
+- `23_conversions/from_str.cs` — Try too few and too many fields.
+- `23_conversions/try_from_into.cs` — Test both endpoints and their nearest invalid neighbors.
+- `23_conversions/as_ref_mut.cs` — Compare byte counts, scalar counts and numeric constraints.
+
+## Take stock
+
+Conversions have consequences for precision, range and units. Which quantity would you use to reserve space in a UTF-8 file? What would the scoreboard show for one make in three attempts?

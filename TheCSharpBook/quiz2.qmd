@@ -1,0 +1,9 @@
+# Quiz 2 — A command processor {.unnumbered}
+
+Imagine a print queue with three tickets. The first requests a label, the next requests two copies of a different label, and the last requests the original label again. If you group tickets by label, what information might you lose?
+
+The quiz gives you an ordered list of instructions. Make a table with columns for input text, command, count and expected result. Trace the supplied examples. For each row, distinguish the number of times an operation runs from the number of output entries it creates.
+
+Try a row with a repeat count of zero. Check the [string lesson](strings.qmd) if an operation runs but the text stays the same. If your output has too many entries, mark every place where the result list grows.
+
+Open `quizzes/quiz2.cs`. Read the checks in `Main` before editing. Keep them intact. When the runner passes, explain one input the supplied checks skip and what you expect it to produce.

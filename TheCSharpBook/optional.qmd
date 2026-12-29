@@ -1,0 +1,46 @@
+# Optional values
+
+A team that hasn't played yet has no final score. A team that played and scored zero has a very real result. If we store zero for both, how will a spectator tell the difference?
+
+```csharp
+static string Display(int? score)
+{
+    if (score is int points)
+    {
+        return $"{points} points";
+    }
+    return "Waiting for result";
+}
+
+Console.WriteLine(Display(null));
+Console.WriteLine(Display(0));
+```
+
+**Output**
+
+```text
+Waiting for result
+0 points
+```
+
+## Give absence a representation
+
+An `int?` holds either an integer or `null`, which represents absence. The pattern `score is int points` does two jobs. It checks for a value and names that value `points` inside the successful branch. There, `points` is an ordinary integer.
+
+The expression `score ?? 0` supplies a fallback when the score is absent. Try using it to print both inputs. The two lines now tell the same story. A fallback is a decision about what missing information means.
+
+## Other ways to signal absence
+
+For reference types, `string?` tells the compiler to expect a possible null reference. The empty string `""` is a real string with length zero. `name is string text` accepts that empty string and rejects null.
+
+A stack stores items with the most recent on top. `stack.TryPop(out var item)` removes the top item if available. Its Boolean result tells us whether there was an item. A `while` loop repeats as long as its condition succeeds. Together these let you process a stack until it empties.
+
+## Practice with Sharplings
+
+- `12_options/options1.cs` — Separate invalid input from a valid zero.
+- `12_options/options2.cs` — Check each operation before using its result.
+- `12_options/options3.cs` — Identify the type inside the successful branch.
+
+## Take stock
+
+Absence deserves a distinct representation when zero has meaning. If the scoreboard shows a dash for a missing value, where should the dash enter the program?

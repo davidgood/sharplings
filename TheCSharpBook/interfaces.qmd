@@ -1,0 +1,56 @@
+# Interfaces and capabilities
+
+We want to announce either a score or a timeout. The announcer shouldn't have to inspect every kind of object. What if each object could supply its own description?
+
+```csharp
+static void Announce(IAnnouncement item)
+{
+    Console.WriteLine(item.Describe());
+}
+
+Announce(new TimeoutCall("Owls"));
+Announce(new Buzzer());
+
+interface IAnnouncement
+{
+    string Describe() => "Time is up";
+}
+
+record TimeoutCall(string Team) : IAnnouncement
+{
+    public string Describe() => $"Timeout for {Team}";
+}
+
+record Buzzer : IAnnouncement;
+```
+
+**Output**
+
+```text
+Timeout for Owls
+Time is up
+```
+
+## Call through a contract
+
+An *interface* names operations a type promises to support. `Announce` can accept either record because both declare that they implement `IAnnouncement`. Inside the method the compiler knows about `Describe`. It can't assume every announcement has a `Team`.
+
+The timeout provides a public instance method with the required name, arguments and result. The buzzer relies on the default body in the interface. To call that default directly, give the variable the interface type, as in `IAnnouncement end = new Buzzer();` followed by `end.Describe()`. The default member is available through the interface.
+
+## Make a generic requirement explicit
+
+A generic method accepting an arbitrary `T` can't assume it can call `Describe`. After the parameter list, `where T : IAnnouncement` makes that promise explicit. Multiple interface names separated by commas require all their capabilities.
+
+Use a plain interface parameter when you only need its operations. Preserve `T` when it matters that two values have the same concrete type, or when you want to return an object with its original type.
+
+## Practice with Sharplings
+
+- `15_interfaces/interfaces1.cs` — Follow the returned text through a call.
+- `15_interfaces/interfaces2.cs` — Compare the implementation signature with the contract.
+- `15_interfaces/interfaces3.cs` — Find where the default behavior lives.
+- `15_interfaces/interfaces4.cs` — Look for the capability shared by both arguments.
+- `15_interfaces/interfaces5.cs` — List all operations the generic body needs.
+
+## Take stock
+
+An interface lets callers ask for behavior. Add a substitution announcement with player names. Which existing method can stay exactly as it is?

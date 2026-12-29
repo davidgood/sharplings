@@ -1,0 +1,51 @@
+# Lists and loops
+
+We know there are four regulation quarters. We can't predict how many baskets a team will make. A `List<int>` lets us add one entry per shot as the game unfolds.
+
+Let's turn individual shots into the running totals a spectator would have seen.
+
+```csharp
+List<int> shots = [2, 3];
+shots.Add(1);
+List<int> history = [];
+int total = 0;
+foreach (int shot in shots)
+{
+    total += shot;
+    history.Add(total);
+}
+Console.WriteLine(string.Join(", ", history));
+```
+
+**Output**
+
+```text
+2, 5, 6
+```
+
+## Trace the loop
+
+`foreach` takes one element at a time, in list order. The braces enclose the work repeated for each element. `total += shot` adds the shot to the existing total. `Add` appends a new element. `string.Join` places the separator between adjacent results.
+
+| Pass | Shot | Total before | History after |
+|---:|---:|---:|:---|
+| 1 | 2 | 0 | 2 |
+| 2 | 3 | 2 | 2, 5 |
+| 3 | 1 | 5 | 2, 5, 6 |
+
+Move `int total = 0;` inside the loop. You still get three numbers. Why did the last two change?
+
+## One independent result per input
+
+If we wanted to label each shot independently, `shots.Select(s => $"Worth {s}").ToList()` would produce a list of strings. The little function `s => $"Worth {s}"` takes one number and returns a label such as `"Worth 2"`. This kind of function is called a *lambda*. The running total needs information from previous passes, which the loop makes explicit.
+
+Use `shots.Count` to find the current number of items. With an existing array called `values`, `new List<int>(values)` starts a list with those elements. Appending to the collection you're currently enumerating can invalidate the loop. Keep the input and output separate.
+
+## Practice with Sharplings
+
+- `05_lists/lists1.cs` — Identify the starting sequence.
+- `05_lists/lists2.cs` — Compare a loop with a projection, element by element.
+
+## Take stock
+
+A list can grow, and each loop pass can remember earlier work through a variable outside the loop. What does the program print for an empty list?

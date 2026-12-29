@@ -1,0 +1,17 @@
+# Preface {.unnumbered}
+
+There are six seconds left on the clock. The home team trails by two. A player sinks a three-pointer, the crowd jumps up, and the scoreboard still says they're losing.
+
+Where would you look first? Did the program record the shot? Did it add the right number of points? Did it show the new score?
+
+This is a book about learning to answer questions like those. We'll build small C# programs for a basketball game, from the first line on the display to a season's worth of results. You can start here even if you've never written a program.
+
+## How to read with Sharplings
+
+Keep a terminal and an editor open beside the book. Before you run a program, cover the output and predict it. Change one thing, run it again, and explain the difference. A wrong prediction tells you exactly where to investigate.
+
+Each **Practice with Sharplings** section gives you files in course order. The paths start inside the student folder. Sometimes a file won't compile. Sometimes it runs and gives the wrong answer. Learning to tell those apart is your first debugging skill.
+
+The three quizzes give you a chance to combine ideas. If you need a reminder while working, the [field guide](references.qmd) collects the runner keys, operators and diagnostic codes.
+
+Start with [your first program](intro.qmd).

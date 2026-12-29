@@ -1,0 +1,84 @@
+# Field guide
+
+## Sharplings at the terminal
+
+Run `sharplings` in the installed student folder or `dotnet run --project Runner` from the source repository root. Inside the interactive runner, use these keys.
+
+| Key | Action |
+|:---|:---|
+| `n` | Advance after the current exercise passes |
+| `h` | Read a hint |
+| `l` | List exercises and progress |
+| `r` | Reset the current file after confirmation. Save any work you want to keep first. |
+| `q` | Quit and resume later |
+
+With the installed tool, `sharplings run` makes one attempt and `sharplings check` checks the course in order until the first failure. From the repository use `dotnet run --project Runner -- check`. Changes to previously completed files can bring you back to them on restart.
+
+## Keywords by question
+
+| Question | Look for |
+|:---|:---|
+| What does the value hold? | `int`, `double`, `bool`, `char`, `string` |
+| How is its type chosen? | `var` infers a type from the initializer |
+| Can I change this binding? | `const` fixes a compile-time value |
+| Which path runs? | `if`, `else`, `switch`, `case`, `default` |
+| How does repetition stop? | `for`, `foreach`, `while`, `break` |
+| How does control leave a method? | `return`, `throw` |
+| How is data grouped? | `class`, `struct`, `record`, `enum` |
+| Who can call this? | `public`, `private`, `internal` |
+| What can this type do? | `interface`, `where` |
+| Who supplies the variable? | `ref`, `out` |
+| Where does execution wait for a task? | `await` |
+
+## Operators worth a second look
+
+- `=` stores a value. `==` compares two values. `!=` tests inequality.
+- `+`, `-`, `*` and `/` perform arithmetic on numbers. `%` gives the remainder. Integer division truncates toward zero.
+- `<`, `<=`, `>` and `>=` compare ordered values. Check equality at a boundary.
+- `&&` requires both conditions. `||` requires at least one. `!` negates a Boolean.
+- `??` supplies a fallback for null. `?.` skips member access on a null receiver.
+- `=>` separates a lambda's inputs from its body and also introduces an expression body or a switch arm.
+- `..` separates range bounds. `^1` counts one position back from the end.
+
+## First moves for common compiler messages
+
+| Code | First question |
+|:---|:---|
+| `CS1002` | Is a semicolon missing at the end of this statement? |
+| `CS0103` | Is the name spelled correctly and in scope? |
+| `CS0165` | Does every path assign the local before this read? |
+| `CS0029` | What type does the expression produce and what type is expected? |
+| `CS0122` | Is the member accessible from the calling type? |
+| `CS0161` | Does every reachable path through this method return a result or throw? |
+| `CS8602` | Could this reference be null when the member is read? |
+| `CS8629` | Has the nullable value been checked before accessing `Value`? |
+
+## Glossary
+
+**Argument**  
+A value supplied by the caller. A *parameter* is the receiving name in the declaration.
+
+**Compiler**  
+The part of the toolchain that checks source code and translates it into compiled instructions.
+
+**Exception**  
+An interruption of normal execution that can be handled by a matching `catch`.
+
+**Expression**  
+Code that can be evaluated, such as `home + 3`. A *statement* describes a step in a program.
+
+**Instance**  
+A particular example of a type. Two instances can have equal values while having separate identities.
+
+**Mutation**  
+A change to existing data. Reassigning a reference can leave the original object unchanged.
+
+**Scope**  
+The region of source code in which a name is available.
+
+**Type**  
+A description of the values and operations permitted for a piece of data.
+
+## Further reading
+
+The [Sharplings student guide](https://github.com/davidgood/sharplings/tree/HEAD/sharplings) accompanies the exercises. The [C# language reference](https://learn.microsoft.com/dotnet/csharp/language-reference/) is useful when a particular operator or keyword is unfamiliar. The teaching approach draws inspiration from [The Rust Programming Language](https://doc.rust-lang.org/book/).

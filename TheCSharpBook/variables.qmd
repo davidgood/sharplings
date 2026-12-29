@@ -1,0 +1,53 @@
+# Variables
+
+At tipoff both teams have zero points. We'll need to remember two numbers, even though they happen to be equal. A *variable* gives each value a name.
+
+Read the first line aloud as “declare a whole number called home and start it at zero.” That's a declaration with an initial value. Find the line where the score changes.
+
+```csharp
+int home = 0;
+int away = 0;
+const int longShot = 3;
+
+home = home + longShot;
+Console.WriteLine($"Home {home}, Away {away}");
+```
+
+**Output**
+
+```text
+Home 3, Away 0
+```
+
+## Read the right side first
+
+Break `int home = 0;` into pieces. The type is `int`, the name is `home`, and the initial value is `0`. The semicolon tells the compiler where the declaration ends. Names are case-sensitive, so `Home` and `home` would identify different things.
+
+In algebra, `home = home + 3` would be a puzzle. In C#, `=` means assignment. First read the old value of `home`, add three, then store the result back in `home`. The old value of `away` never enters that calculation.
+
+The `$` before the opening quote lets us insert the values of expressions between braces. This is *string interpolation*. Print the same line before the assignment. Why does it show a different score?
+
+## What can change?
+
+The type `int` tells the compiler what kind of value the variable holds. Replace `int away = 0;` with `var away = 0;`. The compiler infers `int` from the initial value. An assignment like `away = "two";` still fails. Type inference saves typing while keeping the type fixed.
+
+A local variable declared as `int away;` has a name and a type. Try reading it before giving it a value. You'll get `CS0165`. Even if you expect zero, the compiler needs proof that every path to that read assigned a value.
+
+A `const` declaration fixes a value at compile time. The points for a long shot stay fixed while the score changes. Try assigning a different value to `longShot` and read the diagnostic.
+
+## When names collide
+
+A variable inside a method is a *local*. A variable declared directly inside a class is a *field*. If a local hides a static field called `home` on a class called `Board`, `Board.home` still identifies the field. Use the qualified name even on earlier lines in the same block. Declaring a second local with the same name in that block is an error.
+
+## Practice with Sharplings
+
+- `01_variables/variables1.cs` — Find the first use of an unknown name.
+- `01_variables/variables2.cs` — Trace the comparison with two initial values.
+- `01_variables/variables3.cs` — Identify every read before assignment.
+- `01_variables/variables4.cs` — Decide which value must change.
+- `01_variables/variables5.cs` — Distinguish the class field from the local.
+- `01_variables/variables6.cs` — Identify the type of the fixed value.
+
+## Take stock
+
+Assignment replaces the value held by a variable. Add two more shots. What happens if you accidentally write `home = longShot` each time?

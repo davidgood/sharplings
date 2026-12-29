@@ -1,0 +1,50 @@
+# Copies and references
+
+The coach wants to experiment with a scoring correction without changing the official record. Is giving the list a second name enough?
+
+Draw one box for each list created below. Draw an arrow from each variable to the box it refers to.
+
+```csharp
+List<int> official = [2, 3];
+var draft = official;
+var backup = new List<int>(official);
+draft.Add(1);
+Console.WriteLine(official.Count);
+Console.WriteLine(backup.Count);
+draft = [];
+Console.WriteLine(official.Count);
+```
+
+**Output**
+
+```text
+3
+2
+3
+```
+
+## What did assignment copy?
+
+A list is an object. The value in `official` is a *reference* to that object. Assignment copies the reference. After the second line, two arrows point to one list. These names are *aliases*. Calling `Add` changes the object both arrows reach.
+
+The constructor creates another list and copies the elements. Because the elements here are integers, the backup has its own independent numbers. If the elements were lists, the inner lists would still be shared. This is called a *shallow copy*.
+
+The final assignment moves just the `draft` arrow to a new empty list. It leaves the original three entries in place.
+
+## What can a method change?
+
+Ordinary parameters receive a copy of an argument's value, including when that value is a reference. A method taking `List<int> log` can call `log.Add(1)`. Assigning `log = [];` only replaces its local copy.
+
+A parameter declared `ref List<int> log` gives the method access to the caller's variable itself. The caller must agree by writing `Reset(ref official)`. A parameter of type `IReadOnlyList<int>` exposes reading and indexing without an `Add` operation. Other aliases can still mutate the list.
+
+## Practice with Sharplings
+
+- `06_move_semantics/move_semantics1.cs` — Inspect the operations exposed by the parameter type.
+- `06_move_semantics/move_semantics2.cs` — Draw the two lists you want to end up with.
+- `06_move_semantics/move_semantics3.cs` — Mark where a caller variable must be replaced.
+- `06_move_semantics/move_semantics4.cs` — Count objects as well as names.
+- `06_move_semantics/move_semantics5.cs` — Compare each call with its declaration.
+
+## Take stock
+
+Every ordinary assignment copies a value. For a list, that value is a reference. Which line would you change to keep the coach's correction private?

@@ -1,0 +1,48 @@
+# Primitive types, arrays and tuples
+
+The announcer wants the score at halftime. We recorded how many points the home team scored in each quarter. Which numbers belong in the calculation?
+
+An *array* holds a fixed number of elements of one type. A *tuple* groups a fixed set of values that can have different types. We'll use both to prepare the announcement.
+
+```csharp
+int[] quarters = [12, 9, 15, 8];
+int[] firstHalf = quarters[0..2];
+char court = 'B';
+bool final = false;
+var report = (court, firstHalf[0] + firstHalf[1], final);
+var (location, points, finished) = report;
+Console.WriteLine($"Court {location}: {points}");
+Console.WriteLine($"Final? {finished}");
+```
+
+**Output**
+
+```text
+Court B: 21
+Final? False
+```
+
+## Count the gaps
+
+Imagine a fence post before each number and one after the last. Number the posts from zero. The range `0..2` takes everything between posts 0 and 2. It includes indices 0 and 1. Slicing an array this way copies the selected elements to a new array.
+
+`quarters.Length` is 4. The last element is `quarters[3]`, also written `quarters[^1]`. Try index 4. This time the compiler accepts the program, but execution stops with `IndexOutOfRangeException`. The error occurs when the running program attempts an impossible access.
+
+`new int[4]` allocates four slots initially containing zero. Assign to an individual slot with `quarters[0] = 14;`.
+
+## Unpack a result
+
+The `char` literal `'B'` represents one UTF-16 code unit. Double quotes would give us a string. The `bool` records a yes or no. Deconstruction gives the tuple's three parts local names in order. Tuple positions have a surprising convention. `report.Item1` is the first field, while `quarters[0]` is the first quarter.
+
+## Practice with Sharplings
+
+- `04_primitive_types/primitive_types1.cs` — Decide which condition should hold.
+- `04_primitive_types/primitive_types2.cs` — Compare character and string literals.
+- `04_primitive_types/primitive_types3.cs` — Check the allocated length.
+- `04_primitive_types/primitive_types4.cs` — Mark both boundaries on paper.
+- `04_primitive_types/primitive_types5.cs` — Give each tuple position a name.
+- `04_primitive_types/primitive_types6.cs` — Compare tuple and array numbering.
+
+## Take stock
+
+Arrays use zero-based indices and ranges exclude their end. Which range gives you just the second half? How would you represent a court with a two-letter name?

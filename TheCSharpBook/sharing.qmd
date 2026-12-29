@@ -1,0 +1,47 @@
+# Shared objects and identity
+
+Two tickets list the same venue. Are they referring to one venue object or two objects with matching details? A change of address makes that distinction important.
+
+```csharp
+var gym = new Venue("East");
+var first = new Ticket(1, gym);
+var second = new Ticket(2, gym);
+var other = new Venue("East");
+Console.WriteLine(first.Site == other);
+Console.WriteLine(ReferenceEquals(first.Site, other));
+Console.WriteLine(ReferenceEquals(first.Site, second.Site));
+
+record Venue(string Name);
+record Ticket(int Seat, Venue Site);
+```
+
+**Output**
+
+```text
+True
+False
+True
+```
+
+## Count constructions
+
+There are two calls to `new Venue`. Records compare their stored data for equality, so the matching names satisfy `==`. `ReferenceEquals` asks whether two references identify the very same object. Only the first two tickets share the venue constructed on line one.
+
+A count of tickets pointing to the gym tells us something about our collection. It doesn't tell us how many references exist elsewhere. The garbage collector determines reachability independently.
+
+## Connect objects into a chain
+
+In `record Play(int Points, Play? Previous);`, each play can refer to an earlier one. Use null to mark the beginning. The object holds a reference of fixed size. A struct containing another entire copy of itself as a field would need endless space.
+
+Sharing works well when everyone reads stable data. If a method must correct an array while preserving the original, it can first ask `values.Any(n => n < 0)`. If no correction is required, reuse the input. Otherwise allocate a corrected copy. This copy-on-write strategy needs an agreement that callers won't later mutate the shared result unexpectedly.
+
+## Practice with Sharplings
+
+- `19_smart_pointers/box1.cs` — Draw the end of the recursive chain.
+- `19_smart_pointers/rc1.cs` — Count references to one specific object.
+- `19_smart_pointers/arc1.cs` — Identify which object each job reads.
+- `19_smart_pointers/cow1.cs` — Compare identity both with and without corrections.
+
+## Take stock
+
+Equal records can still be separate objects. What would change if each ticket constructed its own venue with the same name?

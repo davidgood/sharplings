@@ -1,0 +1,55 @@
+# Choosing a path
+
+The scoreboard has room for one message. If we only ask whether the home team leads, a tie can look like an away win. Let's give the tie its own path.
+
+```csharp
+static string Leader(int home, int away)
+{
+    if (home > away)
+    {
+        return "Home leads";
+    }
+    else if (home == away)
+    {
+        return "Tied";
+    }
+    else
+    {
+        return "Away leads";
+    }
+}
+
+Console.WriteLine(Leader(8, 6));
+Console.WriteLine(Leader(8, 8));
+Console.WriteLine(Leader(8, 9));
+```
+
+**Output**
+
+```text
+Home leads
+Tied
+Away leads
+```
+
+## Trace a tie
+
+An `if` condition must produce a `bool`, either `true` or `false`. With 8 and 8, the first comparison is false. The second comparison, `==`, asks whether the scores are equal. It succeeds and `return` ends the call. The final `else` covers everything that remains.
+
+Try changing `>` to `>=`. The program still compiles. Which line of output changes? The first matching branch wins, so the order of overlapping conditions matters.
+
+## Combine questions
+
+Use `&&` when both conditions must hold and `||` when either is enough. For example, `seconds == 0 && home == away` describes a tie at the buzzer. The right side is skipped when the left side already determines the result. A leading `!` reverses a Boolean.
+
+For a choice among individual values, a switch expression can be easier to scan. In `points switch { 1 => "free throw", 2 => "basket", _ => "other" }`, the underscore catches remaining values. Every arm produces a string. In a switch statement, `default:` introduces the fallback group of statements.
+
+## Practice with Sharplings
+
+- `03_if/if1.cs` — Test greater, smaller and equal inputs.
+- `03_if/if2.cs` — Check the return type on every path.
+- `03_if/if3.cs` — Choose an input outside the listed cases.
+
+## Take stock
+
+A conditional selects a path based on a Boolean. How many calls would you need to visit every return in `Leader`? Which call would expose an accidental `>=`?

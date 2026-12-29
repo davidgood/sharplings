@@ -1,0 +1,53 @@
+# Enums and messages
+
+The control desk has two buttons, one for each team. A button identifies a side, but recording a basket also requires a point value. Ending the period requires neither. How can one log hold both kinds of event?
+
+```csharp
+Play[] log = [new Basket(Side.Home, 3), new Horn()];
+foreach (Play play in log)
+{
+    switch (play)
+    {
+        case Basket shot:
+            Console.WriteLine($"{shot.Team} +{shot.Points}");
+            break;
+        case Horn:
+            Console.WriteLine("End of period");
+            break;
+    }
+}
+
+enum Side { Home, Away }
+abstract record Play;
+record Basket(Side Team, int Points) : Play;
+record Horn : Play;
+```
+
+**Output**
+
+```text
+Home +3
+End of period
+```
+
+## Two kinds of choice
+
+An `enum` gives names to a group of numeric constants. Typing the team as `Side` helps the compiler catch a mix-up such as passing a string in its place. An enum member has no space for a different score on each basket.
+
+A `record` here is a reference type with value-based equality. The colon after `Basket(...)` says a basket is a kind of `Play`. `abstract` prevents us from constructing a plain `Play`. We can still use `Play` as the element type because both records derive from it.
+
+## Open one message at a time
+
+The type pattern `case Basket shot:` asks whether this play is a basket. On success, it gives us a variable named `shot` with access to the basket properties. `break` leaves the switch and the loop advances.
+
+Add another kind of play to the array and omit its case. A switch statement can silently skip an unhandled value. A `default` case that reports an unexpected play makes omissions easier to spot.
+
+## Practice with Sharplings
+
+- `08_enums/enums1.cs` — Find the set of named choices.
+- `08_enums/enums2.cs` — Identify what data travels with each message.
+- `08_enums/enums3.cs` — Track which state changes after each case.
+
+## Take stock
+
+An enum names choices and derived records can attach different data to each choice. What information would you put in a timeout message?

@@ -1,0 +1,61 @@
+project:
+  type: book
+
+book:
+  output-file: The-CSharp-Book
+  title: "The C# Book"
+  author: "David Good"
+  date: "12/29/2026"
+  chapters:
+    - index.qmd
+    - part: "Getting started"
+      chapters:
+        - intro.qmd
+    - part: "Programming fundamentals"
+      chapters:
+        - variables.qmd
+        - functions.qmd
+        - conditionals.qmd
+        - quiz1.qmd
+    - part: "Working with data"
+      chapters:
+        - types.qmd
+        - lists.qmd
+        - copies.qmd
+        - structs.qmd
+        - enums.qmd
+        - strings.qmd
+        - namespaces.qmd
+        - dictionaries.qmd
+        - quiz2.qmd
+    - part: "Writing flexible code"
+      chapters:
+        - optional.qmd
+        - errors.qmd
+        - generics.qmd
+        - interfaces.qmd
+        - quiz3.qmd
+    - part: "Beyond the fundamentals"
+      chapters:
+        - lifetimes.qmd
+        - tests.qmd
+        - iterators.qmd
+        - sharing.qmd
+        - tasks.qmd
+    - part: "Writing better C#"
+      chapters:
+        - calls.qmd
+        - diagnostics.qmd
+        - conversions.qmd
+        - summary.qmd
+  appendices:
+    - references.qmd
+
+format:
+  html:
+    theme:
+      - darkly
+      - brand
+    code-copy: true
+  typst:
+    toc-depth: 1

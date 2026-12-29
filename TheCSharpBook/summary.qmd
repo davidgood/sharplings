@@ -1,0 +1,87 @@
+# Project — Six seconds left
+
+Return to the game in the preface. The Falcons trail the Owls 58 to 60. A three-pointer should put the Falcons ahead. The operator confirms the shot, but the screen still shows the Owls leading.
+
+Let's separate recording a play from displaying the score. That gives us two places to look when the two disagree.
+
+## Design the replay
+
+Start with a paper trace. Keep the score immediately before the shot so that a reviewer can undo a mistake. Each new shot should produce a new score. Decide which team changes, how many points to add, and what to reject.
+
+| Event | Home | Away | Leader |
+|:---|---:|---:|:---|
+| Start | 58 | 60 | Away |
+| Home scores 3 | 61 | 60 | Home |
+| Away scores 1 | 61 | 61 | Tie |
+
+Before reading on, implement the first two rows in your scratch project. Use a record struct for the score and a method that returns the updated value. If you get stuck, revisit [snapshots](structs.qmd) and [messages](enums.qmd).
+
+## Run the replay
+
+```csharp
+var start = new Score(58, 60);
+var current = start;
+Shot[] plays = [new(Team.Home, 3), new(Team.Away, 1)];
+
+Show(current);
+foreach (var shot in plays)
+{
+    current = current.Apply(shot);
+    Show(current);
+}
+
+if (start != new Score(58, 60))
+    throw new Exception("Original score changed");
+if (current != new Score(61, 61))
+    throw new Exception("Replay mismatch");
+
+static void Show(Score board)
+{
+    string leader = board.Home == board.Away ? "Tie"
+        : board.Home > board.Away ? "Home" : "Away";
+    Console.WriteLine($"{board.Home}-{board.Away} {leader}");
+}
+
+enum Team { Home, Away }
+readonly record struct Shot(Team Side, int Points);
+readonly record struct Score(int Home, int Away)
+{
+    public Score Apply(Shot shot)
+    {
+        if (shot.Points < 1 || shot.Points > 3)
+            throw new ArgumentOutOfRangeException(nameof(shot));
+
+        return shot.Side switch
+        {
+            Team.Home => this with { Home = Home + shot.Points },
+            Team.Away => this with { Away = Away + shot.Points },
+            _ => throw new ArgumentException("Unknown team")
+        };
+    }
+}
+```
+
+**Output**
+
+```text
+58-60 Away
+61-60 Home
+61-61 Tie
+```
+
+Inside `Apply`, `this` refers to the score that received the call. Each `with` expression builds a new value. In `Show`, the expression `condition ? first : second` selects its first result when the condition is true and its second otherwise. The tie check gets the first chance.
+
+## Reproduce the bug
+
+Change just the call inside the loop from `Show(current)` to `Show(start)`. The display sticks at 58 to 60, yet both checks still pass. They verify the stored scores. Neither one examines the displayed text.
+
+Restore the display call. Now replace `current = current.Apply(shot);` with `current.Apply(shot);`. The screen looks just as broken. This time the replay check fails because the new value was discarded. The same symptom had two causes, and one small test told them apart.
+
+## Finish the game
+
+1. Extract a method that returns the display string. Check its result immediately after the three-pointer. A test of the final tie alone can't tell you whether the lead ever changed.
+2. Reject a four-point entry and verify that the last good score remains available. Test a zero-point entry separately.
+3. Keep a list of snapshots and add undo. After one undo you should see `61-60 Home`. Decide what another undo at the beginning should do.
+4. Give a classmate a fresh sequence of plays. Compare their paper trace against your program, one line at a time.
+
+You started with two lines of text. Now you can follow a play from its input through a state change to the screen, and tell which step needs fixing when the crowd sees the wrong score.

@@ -1,0 +1,70 @@
+# Handling errors
+
+Someone types a jersey number into a form. The text might be unreadable as an integer, or it could represent an integer the league won't accept. Telling a player which happened saves a second guess.
+
+```csharp
+static string CheckJersey(string text)
+{
+    if (!int.TryParse(text, out int number))
+        return "Enter a whole number";
+    if (number < 0 || number > 99)
+        return "Choose a number from 0 to 99";
+    return $"Jersey {number}";
+}
+
+foreach (string entry in new[] { "ten", "100", "0" })
+    Console.WriteLine(CheckJersey(entry));
+```
+
+**Output**
+
+```text
+Enter a whole number
+Choose a number from 0 to 99
+Jersey 0
+```
+
+## Decide who can recover
+
+`TryParse` answers a question about representation. Can this text be read as an `int`? When it fails, the early return stops us interpreting the output value. The next check answers a question about our league. A hundred is a perfectly good integer.
+
+If callers need to react differently, return data they can inspect. A tuple such as `(int? Number, string? Error)` can hold a result or an explanation. Decide what combinations are legal. An enum can name a small set of failures without forcing the caller to compare English sentences.
+
+## When a method throws
+
+`int.Parse("ten")` throws a `FormatException`. A number too large for `int` can cause an `OverflowException`. An exception interrupts normal execution and travels back through callers until a matching handler catches it.
+
+The following separate program shows what runs after a failed parse.
+
+```csharp
+try
+{
+    Console.WriteLine(int.Parse("ten"));
+    Console.WriteLine("Saved");
+}
+catch (FormatException)
+{
+    Console.WriteLine("Check the digits");
+}
+```
+
+**Output**
+
+```text
+Check the digits
+```
+
+Catch a specific exception you can handle. A catch for a shared base type also accepts its derived exceptions. A very broad catch can hide an unrelated bug.
+
+## Practice with Sharplings
+
+- `13_error_handling/errors1.cs` — List the allowed success and error combinations.
+- `13_error_handling/errors2.cs` — Check whether parsing succeeded.
+- `13_error_handling/errors3.cs` — Identify the exception for malformed text.
+- `13_error_handling/errors4.cs` — Separate two different invalid inputs.
+- `13_error_handling/errors5.cs` — Trace the common exception type.
+- `13_error_handling/errors6.cs` — Test malformed, negative and zero inputs independently.
+
+## Take stock
+
+Check representation before applying business rules. Which branch handles a string of fifty nines? Would shortening it to three digits change the explanation?

@@ -1,0 +1,45 @@
+# Threads and tasks
+
+Two entrance gates count spectators. During a rush, two volunteers read 41 from the same counter, each adds one, and each writes 42. We've lost a spectator. Waiting until both finish won't bring that increment back.
+
+```csharp
+int spectators = 0;
+void Admit(int arrivals)
+{
+    for (int i = 0; i < arrivals; i++)
+        Interlocked.Increment(ref spectators);
+}
+
+Task east = Task.Run(() => Admit(30));
+Task west = Task.Run(() => Admit(12));
+await Task.WhenAll(east, west);
+Console.WriteLine(spectators);
+```
+
+**Output**
+
+```text
+42
+```
+
+## Separate two problems
+
+A thread executes instructions. A `Task` represents work that may finish later. `Task.Run` schedules our function on the thread pool. The empty parentheses in `() => Admit(30)` give the scheduler a function it can call without arguments. Both calls reach the same captured variable.
+
+`Interlocked.Increment` performs each update as one atomic operation. No other increment can slip between its read and write. `await Task.WhenAll` lets the program continue past that line only after both jobs finish successfully. Without the wait we might print a partial count. Without atomic updates we might lose arrivals even after both jobs finish.
+
+## Avoid shared writes when you can
+
+Each gate could instead return its own subtotal as a `Task<int>`. Awaiting that task gives the integer. Reading `Result` can block the current thread until completion. `Task.WaitAll` also blocks, which you'll see in synchronous `Main` methods.
+
+If several producers must submit individual tickets, a shared `ConcurrentQueue<int>` supports concurrent `Enqueue` calls. The order between producers can vary. Check the contents after all producers finish.
+
+## Practice with Sharplings
+
+- `20_threads/threads1.cs` — Distinguish starting a job from getting its answer.
+- `20_threads/threads2.cs` — Locate the shared read and write.
+- `20_threads/threads3.cs` — Follow each batch to its destination.
+
+## Take stock
+
+Completion and atomicity solve different problems. Would a single successful run of a non-atomic version prove it correct?

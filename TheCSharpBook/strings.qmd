@@ -1,0 +1,43 @@
+# Strings and views
+
+The display receives a team name with two extra spaces at either end. The announcer needs the original entry for an audit and a tidy version for the screen. Can we keep both?
+
+```csharp
+string raw = "  Owls  ";
+string clean = raw.Trim();
+Console.WriteLine($"[{raw}]");
+Console.WriteLine(clean.ToUpperInvariant());
+ReadOnlySpan<char> abbreviation = clean.AsSpan(0, 3);
+Console.WriteLine(abbreviation.ToString());
+```
+
+**Output**
+
+```text
+[  Owls  ]
+OWLS
+Owl
+```
+
+## Follow the returned text
+
+Strings are immutable. `Trim` returns the text without leading and trailing whitespace. The brackets expose the spaces still present in `raw`. `ToUpperInvariant` produces uppercase text using culture-independent rules. It leaves `clean` unchanged, which explains the lowercase letters on the last line.
+
+Try replacing the second line with `raw.Trim(); string clean = raw;`. Ignoring the method's return value is legal. Look at what the abbreviation now contains.
+
+## Borrow a window
+
+`AsSpan(0, 3)` views three UTF-16 code units starting at index zero. The second argument is a **length**. Compare `clean.AsSpan(1, 2)` with `clean[1..2]`. The first covers two positions and the second covers one.
+
+A `ReadOnlySpan<char>` can refer to existing storage without copying the characters. Calling `ToString()` on this view gives us a string we can keep. To build a string from a `char[]` called `letters`, use `new string(letters)`. Check lengths before taking a fixed-size view of unpredictable input.
+
+## Practice with Sharplings
+
+- `09_strings/strings1.cs` — Identify the element type in the input array.
+- `09_strings/strings2.cs` — Count positions from zero.
+- `09_strings/strings3.cs` — Trace each method's returned string.
+- `09_strings/strings4.cs` — Distinguish a view from an owned string.
+
+## Take stock
+
+Strings keep their contents. A span describes a region. What happens when a team name has only two letters?

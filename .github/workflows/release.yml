@@ -1,0 +1,74 @@
+name: Release
+
+on:
+  pull_request_target:
+    types: [closed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  # Only build the merged commit on main, never the pull request head.
+  verify:
+    if: github.event.pull_request.merged == true
+    uses: ./.github/workflows/ci.yml
+    with:
+      revision: ${{ github.event.pull_request.merge_commit_sha }}
+
+  pack:
+    needs: verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.merge_commit_sha }}
+          persist-credentials: false
+
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '11.0.x'
+
+      - name: Pack the .NET tool
+        run: dotnet pack Runner/Runner.csproj --configuration Release --output packages
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sharplings-nuget
+          path: packages/sharplings.*.nupkg
+          if-no-files-found: error
+          retention-days: 1
+
+  release:
+    name: Publish GitHub Release
+    needs: pack
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          name: sharplings-nuget
+          path: packages
+
+      - name: Release the packaged version if unpublished
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          MERGE_SHA: ${{ github.event.pull_request.merge_commit_sha }}
+        run: |
+          shopt -s nullglob
+          packages=(packages/sharplings.*.nupkg)
+          if [[ ${#packages[@]} != 1 ]]; then
+            echo "::error::Expected exactly one Sharplings package."
+            exit 1
+          fi
+          version=${packages[0]#packages/sharplings.}
+          tag="v${version%.nupkg}"
+          tags=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases" --jq '.[].tag_name')
+          if grep -Fxq "$tag" <<< "$tags"; then
+            echo "Release $tag already exists. Skipping."
+            exit 0
+          fi
+          gh release create "$tag" "${packages[0]}" --target "$MERGE_SHA" \
+            --title "Sharplings $tag" --generate-notes

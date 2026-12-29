@@ -2,16 +2,24 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches-ignore:
+      - main
     paths-ignore:
       - '*.md'
   pull_request:
-    branches: [ main ]
+    branches: [main]
     paths-ignore:
       - '*.md'
 
+  workflow_call:
+    inputs:
+      revision:
+        description: Commit to verify for a release
+        type: string
+        required: true
+
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ci-${{ github.event_name }}-${{ inputs.revision || github.ref }}
   cancel-in-progress: true
 
 permissions:
@@ -27,6 +35,9 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v6
+        with:
+          ref: ${{ inputs.revision }}
+          persist-credentials: false
 
       - uses: actions/setup-dotnet@v5
         with:

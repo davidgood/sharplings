@@ -12,10 +12,9 @@ public class if2
 
     public static void Main()
     {
-
-
         // Keep these checks intact.
-        if (!(FooIfFizz("fizz") == "foo" && FooIfFizz("fuzz") == "bar" && FooIfFizz("other") == "baz"))
-            throw new Exception("Check failed: FooIfFizz(\"fizz\") == \"foo\" && FooIfFizz(\"fuzz\") == \"bar\" && FooIfFizz(\"other\") == \"baz\"");
+        Check.Equal("foo", FooIfFizz("fizz"));
+        Check.Equal("bar", FooIfFizz("fuzz"));
+        Check.Equal("baz", FooIfFizz("other"));
     }
 }

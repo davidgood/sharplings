@@ -1,6 +1,6 @@
-# Functions
+# Methods
 
-C# calls functions defined inside classes methods. Each parameter needs a type, and a method that produces a value must return it. Read the call site before changing the signature.
+C# puts its functions inside classes and calls them methods. Each parameter needs a type, and a method that produces a value must return it. Read the call before you change the method.
 
 ## Exercise order
 

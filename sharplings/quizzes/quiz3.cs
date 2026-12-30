@@ -10,12 +10,8 @@ public class quiz3
 
     public static void Main()
     {
-
-
         // Keep these checks intact.
-        if (!(new ReportCard<int>(5, "Tom", 12).Print() == "Tom (12) - achieved a grade of 5"))
-            throw new Exception("Check failed: new ReportCard<int>(5, \"Tom\", 12).Print() == \"Tom (12) - achieved a grade of 5\"");
-        if (!(new ReportCard<string>("A+", "Gary", 11).Print() == "Gary (11) - achieved a grade of A+"))
-            throw new Exception("Check failed: new ReportCard<string>(\"A+\", \"Gary\", 11).Print() == \"Gary (11) - achieved a grade of A+\"");
+        Check.Equal("Tom (12) - achieved a grade of 5", new ReportCard<int>(5, "Tom", 12).Print());
+        Check.Equal("Gary (11) - achieved a grade of A+", new ReportCard<string>("A+", "Gary", 11).Print());
     }
 }

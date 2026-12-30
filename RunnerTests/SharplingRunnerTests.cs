@@ -11,7 +11,7 @@ public sealed class SharplingRunnerTests : IDisposable {
   private readonly string          _templates;
   private readonly StringWriter    _output  = new();
   private readonly Queue<string>   _keys    = new();
-  private readonly StubChecker     _checker = new();
+  private readonly StubCompiler     _compiler = new();
   private readonly SharplingRunner _runner;
 
   public SharplingRunnerTests() {
@@ -40,7 +40,7 @@ public sealed class SharplingRunnerTests : IDisposable {
     });
     console.Profile.Width  = 80;
     console.Profile.Height = 24;
-    return new SharplingRunner(new SpectreRunnerDisplay(console), _error, readKey, _checker, directory, _templates);
+    return new SharplingRunner(new SpectreRunnerDisplay(console), _error, readKey, _compiler, directory, _templates);
   }
 
   private Task<string?> ReadKey() =>
@@ -59,7 +59,7 @@ public sealed class SharplingRunnerTests : IDisposable {
     text.Should().Contain("Exercise 1 of 2").And.Contain("First hint").And.Contain("second.cs");
     text.LastIndexOf(Strings.OutputTitle, StringComparison.Ordinal).Should()
         .BeGreaterThan(text.LastIndexOf("second.cs", StringComparison.Ordinal));
-    _checker.Checked.Should().ContainSingle();
+    _compiler.Checked.Should().ContainSingle();
     File.Exists(Progress).Should().BeFalse();
   }
 
@@ -76,7 +76,7 @@ public sealed class SharplingRunnerTests : IDisposable {
     var text = _output.ToString();
     foreach (var item in course) text.Should().Contain(item.Path);
     text.Should().Contain(Strings.MissingExerciseMessage);
-    _checker.Checked.Should().BeEmpty();
+    _compiler.Checked.Should().BeEmpty();
   }
 
   [Fact]
@@ -104,7 +104,7 @@ public sealed class SharplingRunnerTests : IDisposable {
     screens[6].Should().Contain("lesson50.cs");
     screens[7].Should().Contain("[>] lesson1.cs");
     screens[8].Should().Contain(Strings.OutputTitle);
-    _checker.Checked.Should().ContainSingle();
+    _compiler.Checked.Should().ContainSingle();
     File.Exists(Progress).Should().BeFalse();
   }
 
@@ -162,7 +162,7 @@ public sealed class SharplingRunnerTests : IDisposable {
     File.WriteAllText(Path.Combine(_templates, "course.json"), """
                                                                [{"Path":"first.cs","Hint":"Use [index].\n\nTry again."}]
                                                                """);
-    _checker.Passes = passed;
+    _compiler.Passes = passed;
     _keys.Enqueue("h");
     _keys.Enqueue("q");
 
@@ -179,7 +179,7 @@ public sealed class SharplingRunnerTests : IDisposable {
     var next = Markup.Remove(Strings.NextCommand);
     if (passed) view.Should().Contain(next);
     else view.Should().NotContain(next);
-    _checker.Checked.Should().ContainSingle();
+    _compiler.Checked.Should().ContainSingle();
     File.Exists(Progress).Should().BeFalse();
   }
 
@@ -194,7 +194,7 @@ public sealed class SharplingRunnerTests : IDisposable {
 
     (await _runner.Start(["watch"])).Should().Be(0);
     File.Exists(Progress).Should().BeFalse();
-    _checker.Checked.Should().ContainSingle();
+    _compiler.Checked.Should().ContainSingle();
   }
 
   [Fact]
@@ -204,12 +204,12 @@ public sealed class SharplingRunnerTests : IDisposable {
 
     (await _runner.Start([])).Should().Be(0);
     (await File.ReadAllLinesAsync(Progress)).Should().ContainSingle().Which.Should().StartWith("first.cs ");
-    _checker.Checked.Should().Equal("first.cs", "second.cs");
+    _compiler.Checked.Should().Equal("first.cs", "second.cs");
   }
 
   [Fact]
   public async Task Start_NextAfterFailure_DoesNotSaveProgress() {
-    _checker.Passes = false;
+    _compiler.Passes = false;
     _keys.Enqueue("n");
     _keys.Enqueue("q");
 
@@ -225,7 +225,7 @@ public sealed class SharplingRunnerTests : IDisposable {
 
     (await _runner.Start([])).Should().Be(0);
     (await File.ReadAllTextAsync(Path.Combine(_root.FullName, "first.cs"))).Should().Be("starter");
-    _checker.Checked.Should().Equal("first.cs", "first.cs");
+    _compiler.Checked.Should().Equal("first.cs", "first.cs");
     File.Exists(Progress).Should().BeFalse();
   }
 
@@ -233,7 +233,7 @@ public sealed class SharplingRunnerTests : IDisposable {
   [InlineData(true,  0)]
   [InlineData(false, 1)]
   public async Task Start_Run_ReturnsCheckerStatus(bool passes, int exitCode) {
-    _checker.Passes = passes;
+    _compiler.Passes = passes;
 
     (await _runner.Start(["run"])).Should().Be(exitCode);
     File.Exists(Progress).Should().BeFalse();
@@ -248,14 +248,14 @@ public sealed class SharplingRunnerTests : IDisposable {
 
     (await _runner.Start([command])).Should().Be(code);
     _output.ToString().Should().Contain(Strings.UsageHelp);
-    _checker.Checked.Should().BeEmpty();
+    _compiler.Checked.Should().BeEmpty();
   }
 
   [Fact]
   public async Task Start_ExtraArguments_RejectsOtherwiseValidCommand() {
     (await _runner.Start(["run", "extra"])).Should().Be(2);
     _output.ToString().Should().Contain(Strings.UsageHelp);
-    _checker.Checked.Should().BeEmpty();
+    _compiler.Checked.Should().BeEmpty();
   }
 
   [Fact]
@@ -268,8 +268,8 @@ public sealed class SharplingRunnerTests : IDisposable {
     });
 
     (await watching.Start(["watch"])).Should().Be(0);
-    _checker.Sources.Should().Equal("edited", "updated", "edited");
-    _checker.Checked.Should().Equal("first.cs", "first.cs", "second.cs");
+    _compiler.Sources.Should().Equal("edited", "updated", "edited");
+    _compiler.Checked.Should().Equal("first.cs", "first.cs", "second.cs");
     (await File.ReadAllLinesAsync(Progress)).Should().ContainSingle().Which.Should().StartWith("first.cs ");
   }
 
@@ -289,7 +289,7 @@ public sealed class SharplingRunnerTests : IDisposable {
     var nestedRunner = CreateRunner(nested.FullName, ReadKey);
 
     (await nestedRunner.Start(["run"])).Should().Be(0);
-    _checker.Sources.Should().ContainSingle().Which.Should().Be(solution ? "solution source" : "edited");
+    _compiler.Sources.Should().ContainSingle().Which.Should().Be(solution ? "solution source" : "edited");
   }
 
   [Fact]
@@ -311,7 +311,7 @@ public sealed class SharplingRunnerTests : IDisposable {
 
     (await _runner.Start(["check"])).Should().Be(2);
     _error.ToString().Should().NotBeEmpty();
-    _checker.Checked.Should().BeEmpty();
+    _compiler.Checked.Should().BeEmpty();
   }
 
   [Fact]
@@ -346,24 +346,24 @@ public sealed class SharplingRunnerTests : IDisposable {
     (await _runner.Start(["list"])).Should().Be(0);
     _output.ToString().Should().Contain("[>] first.cs");
     _output.ToString().Should().Contain("[ ] second.cs");
-    _checker.Checked.Should().BeEmpty();
+    _compiler.Checked.Should().BeEmpty();
     Directory.Exists(Path.GetDirectoryName(Progress)).Should().BeFalse();
   }
 
   [Fact]
   public async Task Start_Check_CompilesAllExercisesInOrderWithoutSavingProgress() {
     (await _runner.Start(["check"])).Should().Be(0);
-    _checker.Checked.Should().Equal("first.cs", "second.cs");
+    _compiler.Checked.Should().Equal("first.cs", "second.cs");
     _output.ToString().Should().Contain(string.Format(Strings.AllExercisesPassed, 2));
     File.Exists(Progress).Should().BeFalse();
   }
 
   [Fact]
   public async Task Start_CheckFailure_StopsAtFirstFailure() {
-    _checker.Passes = false;
+    _compiler.Passes = false;
 
     (await _runner.Start(["check"])).Should().Be(1);
-    _checker.Checked.Should().ContainSingle().Which.Should().Be("first.cs");
+    _compiler.Checked.Should().ContainSingle().Which.Should().Be("first.cs");
     _output.ToString().Should().NotContain("second.cs");
   }
 
@@ -374,7 +374,7 @@ public sealed class SharplingRunnerTests : IDisposable {
     File.Delete(Path.Combine(_root.FullName, "first.cs"));
 
     (await _runner.Start([command])).Should().Be(1);
-    _checker.Checked.Should().BeEmpty();
+    _compiler.Checked.Should().BeEmpty();
     File.Exists(Progress).Should().BeFalse();
   }
 
@@ -388,7 +388,7 @@ public sealed class SharplingRunnerTests : IDisposable {
 
     (await _runner.Start(["reset"])).Should().Be(0);
     (await File.ReadAllTextAsync(Path.Combine(_root.FullName, "first.cs"))).Should().Be(expected);
-    _checker.Checked.Should().BeEmpty();
+    _compiler.Checked.Should().BeEmpty();
     File.Exists(Progress).Should().BeFalse();
   }
 
@@ -407,7 +407,7 @@ public sealed class SharplingRunnerTests : IDisposable {
   [Fact]
   public async Task Start_EndOfInput_ExitsWithoutClaimingCompletion() {
     (await _runner.Start(["watch"])).Should().Be(0);
-    _checker.Checked.Should().ContainSingle();
+    _compiler.Checked.Should().ContainSingle();
     File.Exists(Progress).Should().BeFalse();
     _output.ToString().Should().NotContain(string.Format(Strings.CompleteCongratulations, 2, 2));
   }
@@ -418,14 +418,14 @@ public sealed class SharplingRunnerTests : IDisposable {
     _keys.Enqueue("q");
     (await _runner.Start([])).Should().Be(0);
     _output.GetStringBuilder().Clear();
-    _checker.Checked.Clear();
+    _compiler.Checked.Clear();
 
     (await _runner.Start(["hint"])).Should().Be(0);
     _output.ToString().Should().Contain("Second hint");
     (await _runner.Start(["list"])).Should().Be(0);
     _output.ToString().Should().Contain("[✔] first.cs");
     _output.ToString().Should().Contain("[>] second.cs");
-    _checker.Checked.Should().BeEmpty();
+    _compiler.Checked.Should().BeEmpty();
   }
 
   [Fact]
@@ -436,11 +436,11 @@ public sealed class SharplingRunnerTests : IDisposable {
     (await File.ReadAllLinesAsync(Progress)).Should().HaveCount(2);
     File.Exists(Progress + ".tmp").Should().BeFalse();
     _output.GetStringBuilder().Clear();
-    _checker.Checked.Clear();
+    _compiler.Checked.Clear();
 
     (await _runner.Start([])).Should().Be(0);
     _output.ToString().Should().Contain(string.Format(Strings.CompleteCongratulations, 2, 2));
-    _checker.Checked.Should().BeEmpty();
+    _compiler.Checked.Should().BeEmpty();
   }
 
   [Fact]
@@ -450,12 +450,12 @@ public sealed class SharplingRunnerTests : IDisposable {
     (await _runner.Start([])).Should().Be(0);
     var oldStamp = (await File.ReadAllLinesAsync(Progress))[0];
     await File.WriteAllTextAsync(Path.Combine(_root.FullName, "first.cs"), "revised");
-    _checker.Checked.Clear();
+    _compiler.Checked.Clear();
     _keys.Enqueue("n");
     _keys.Enqueue("q");
 
     (await _runner.Start([])).Should().Be(0);
-    _checker.Checked.Should().Equal("first.cs", "second.cs");
+    _compiler.Checked.Should().Equal("first.cs", "second.cs");
     (await File.ReadAllLinesAsync(Progress)).Should().ContainSingle().Which.Should().NotBe(oldStamp);
   }
 
@@ -465,7 +465,7 @@ public sealed class SharplingRunnerTests : IDisposable {
     _keys.Enqueue("q");
 
     (await _runner.Start([])).Should().Be(0);
-    _checker.Checked.Should().BeEmpty();
+    _compiler.Checked.Should().BeEmpty();
     _keys.Should().ContainSingle();
     _output.ToString().Should().Contain(string.Format(Strings.CompleteCongratulations, 0, 0));
   }
@@ -476,7 +476,7 @@ public sealed class SharplingRunnerTests : IDisposable {
     _root.Delete(true);
   }
 
-  private sealed class StubChecker : IChecker {
+  private sealed class StubCompiler : ICompiler {
     public bool         Passes  { get; set; } = true;
     public List<string> Checked { get; }      = [];
     public List<string> Sources { get; }      = [];

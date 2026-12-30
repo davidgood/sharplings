@@ -1,6 +1,6 @@
 # Variables
 
-C# locals can be reassigned unless declared const. Give a local a value before reading it. A local may hide a field, but you cannot redeclare a local in the same scope. Qualify a static field with its class name when both names are in scope.
+Declare a variable before you use it, and give it a value before you read it. Variables can be reassigned unless they are declared const. A variable exists only inside the braces where it was declared.
 
 ## Exercise order
 
@@ -10,3 +10,4 @@ C# locals can be reassigned unless declared const. Give a local a value before r
 4. `variables4.cs`
 5. `variables5.cs`
 6. `variables6.cs`
+7. `variables7.cs`

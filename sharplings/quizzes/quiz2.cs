@@ -21,7 +21,6 @@ public class quiz2
             ("foo", Command.Append, 1), ("bar", Command.Append, 5)]);
 
         // Keep these checks intact.
-        if (!(output.SequenceEqual(["HELLO", "rome", "foobar", "barbarbarbarbarbar"])))
-            throw new Exception("Check failed: output.SequenceEqual([\"HELLO\", \"rome\", \"foobar\", \"barbarbarbarbarbar\"])");
+        Check.Sequence(["HELLO", "rome", "foobar", "barbarbarbarbarbar"], output);
     }
 }

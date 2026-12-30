@@ -9,7 +9,6 @@ public class primitive_types6
         int second = numbers.Item1;
 
         // Keep these checks intact.
-        if (!(second == 2))
-            throw new Exception("Check failed: second == 2");
+        Check.Equal(2, second);
     }
 }

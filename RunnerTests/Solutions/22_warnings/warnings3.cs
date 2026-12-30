@@ -1,0 +1,18 @@
+namespace sharplings._22_warnings;
+
+public class warnings3
+{
+    public static void Main()
+    {
+        int? value = null;
+        if (value is not null) Console.WriteLine(value.Value);
+        int[] numbers = [-1, -2, -3, -4, -5, -6];
+        int a = 45, b = 66;
+        (a, b) = (b, a);
+
+        // Keep these checks intact.
+        Check.Equal(6, numbers.Length);
+        Check.Equal(66, a);
+        Check.Equal(45, b);
+    }
+}

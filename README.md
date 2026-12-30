@@ -1,4 +1,7 @@
-[![CI](https://github.com/davidgood/sharplings/actions/workflows/ci.yml/badge.svg?event=pull_request)](https://github.com/davidgood/sharplings/actions/workflows/ci.yml)
+[![CI](https://github.com/davidgood/sharplings/actions/workflows/ci.yml/badge.svg?event=pull_request)](https://github.com/davidgood/sharplings/actions/workflows/ci.yml)&nbsp;&nbsp;&nbsp;![GitHub License](https://img.shields.io/github/license/davidgood/sharplings)&nbsp;&nbsp;&nbsp;![GitHub Closed Pull Requests](https://img.shields.io/github/issues-pr-closed/davidgood/sharplings)&nbsp;&nbsp;&nbsp;![GitHub Issues](https://img.shields.io/github/issues/davidgood/sharplings)&nbsp;&nbsp;&nbsp;![GitHub Release](https://img.shields.io/github/v/release/davidgood/sharplings)
+
+
+
 
 # sharplings
 

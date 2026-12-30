@@ -60,9 +60,40 @@ jobs:
           if-no-files-found: error
           retention-days: 1
 
+  book:
+    name: Build the companion book
+    needs: verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: '1.11.10'
+
+      - name: Render the website and PDF
+        run: quarto render TheCSharpBook
+
+      - name: Collect the release files
+        run: |
+          mkdir book
+          mv TheCSharpBook/_book/The-CSharp-Book.pdf book/
+          cd TheCSharpBook/_book
+          zip -qr "$GITHUB_WORKSPACE/book/The-CSharp-Book-html.zip" .
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: companion-book
+          path: book/
+          if-no-files-found: error
+          retention-days: 1
+
   release:
     name: Publish GitHub Release
-    needs: pack
+    needs: [pack, book]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -71,6 +102,11 @@ jobs:
         with:
           name: sharplings-nuget
           path: packages
+
+      - uses: actions/download-artifact@v5
+        with:
+          name: companion-book
+          path: book
 
       - name: Release the packaged version if unpublished
         env:
@@ -84,6 +120,13 @@ jobs:
             echo "::error::Expected exactly one Sharplings package."
             exit 1
           fi
+          book=(book/The-CSharp-Book.pdf book/The-CSharp-Book-html.zip)
+          for file in "${book[@]}"; do
+            if [[ ! -f $file ]]; then
+              echo "::error::Missing $file."
+              exit 1
+            fi
+          done
           version=${packages[0]#packages/sharplings.}
           tag="v${version%.nupkg}"
           tags=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases" --jq '.[].tag_name')
@@ -91,5 +134,5 @@ jobs:
             echo "Release $tag already exists. Skipping."
             exit 0
           fi
-          gh release create "$tag" "${packages[0]}" --target "$MERGE_SHA" \
+          gh release create "$tag" "${packages[0]}" "${book[@]}" --target "$MERGE_SHA" \
             --title "Sharplings $tag" --generate-notes

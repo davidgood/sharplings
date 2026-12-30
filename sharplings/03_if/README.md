@@ -1,6 +1,6 @@
 # Conditionals
 
-An if condition must produce a bool. Trace ties and fallback cases. The checks at the end of each file give examples of the expected results.
+An if condition must produce a bool. Think about ties and about values that match none of the cases. The checks at the end of each file show the expected results.
 
 ## Exercise order
 

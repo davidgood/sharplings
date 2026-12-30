@@ -7,10 +7,10 @@ public class quiz1
 
     public static void Main()
     {
-
-
         // Keep these checks intact.
-        if (!(Price(35) == 70 && Price(40) == 80 && Price(41) == 41 && Price(65) == 65))
-            throw new Exception("Check failed: Price(35) == 70 && Price(40) == 80 && Price(41) == 41 && Price(65) == 65");
+        Check.Equal(70, Price(35));
+        Check.Equal(80, Price(40));
+        Check.Equal(41, Price(41));
+        Check.Equal(65, Price(65));
     }
 }

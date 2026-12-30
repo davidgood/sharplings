@@ -11,16 +11,16 @@ public sealed class SharplingRunner {
   private readonly IRunnerDisplay      _display;
   private readonly TextWriter          _error;
   private readonly Func<Task<string?>> _readKey;
-  private readonly IChecker            _checker;
+  private readonly ICompiler            _compiler;
   private readonly string              _workingDirectory;
   private readonly string              _templatesDir;
 
   internal SharplingRunner(IRunnerDisplay display, TextWriter error, Func<Task<string?>> readKey,
-                           IChecker checker, string workingDirectory, string templatesDir) {
+                           ICompiler compiler, string workingDirectory, string templatesDir) {
     _display          = display;
     _error            = error;
     _readKey          = readKey;
-    _checker          = checker;
+    _compiler          = compiler;
     _workingDirectory = workingDirectory;
     _templatesDir     = templatesDir;
   }
@@ -31,7 +31,7 @@ public sealed class SharplingRunner {
 
     var console = AnsiConsole.Console;
     var display = new SpectreRunnerDisplay(console);
-    var runner = new SharplingRunner(display, Console.Error, ReadKey, new Checker(),
+    var runner = new SharplingRunner(display, Console.Error, ReadKey, new Compiler(),
                                      Environment.CurrentDirectory, Path.Combine(AppContext.BaseDirectory, "course"));
     return await runner.Start(args);
 
@@ -127,7 +127,7 @@ public sealed class SharplingRunner {
       _display.Message(item.Path);
       var file = FileFor(item, root);
       var result = File.Exists(file)
-        ? await _checker.Compile(item, file, await File.ReadAllTextAsync(file))
+        ? await _compiler.Compile(item, file, await File.ReadAllTextAsync(file))
         : new CheckResult(CheckStatus.MissingFile);
       _display.PrintResult(item, result);
       if (!result.Passed) return 1;
@@ -171,7 +171,7 @@ public sealed class SharplingRunner {
       if (options.Args is not ["run"]) _display.Checking(options);
       var result = source == null
         ? new CheckResult(CheckStatus.MissingFile)
-        : await _checker.Compile(item, path, source);
+        : await _compiler.Compile(item, path, source);
 
       if (options.Args is ["run"]) {
         _display.PrintResult(item, result);

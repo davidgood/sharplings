@@ -8,7 +8,6 @@ public class primitive_types3
         int[] a = [];
 
         // Keep these checks intact.
-        if (!(a.Length >= 100))
-            throw new Exception("Check failed: a.Length >= 100");
+        Check.True(a.Length >= 100);
     }
 }

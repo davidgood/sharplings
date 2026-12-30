@@ -9,7 +9,6 @@ public class primitive_types4
         var slice = a[..];
 
         // Keep these checks intact.
-        if (!(slice.SequenceEqual([2, 3, 4])))
-            throw new Exception("Check failed: slice.SequenceEqual([2, 3, 4])");
+        Check.Sequence([2, 3, 4], slice);
     }
 }

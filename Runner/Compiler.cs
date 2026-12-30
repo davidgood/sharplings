@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
+using Runner.Resources;
 
 namespace Runner;
 
@@ -128,7 +129,13 @@ internal sealed class Compiler : ICompiler {
       RedirectStandardInput  = true,
       RedirectStandardOutput = true,
       RedirectStandardError  = true,
-      UseShellExecute        = false
+      UseShellExecute        = false,
+      // Check.cs runs inside the student's program, which has no access to localized strings, so 
+      // pass them as environment variables.
+      Environment = {
+        ["SHARPLINGS_CHECK_FAILED"]       = Strings.CheckFailed,
+        ["SHARPLINGS_CHECK_NO_EXCEPTION"] = Strings.CheckNoException
+      }
     })!;
     child.StandardInput.Close();
     using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(4));

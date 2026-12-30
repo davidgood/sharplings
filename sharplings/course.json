@@ -1,37 +1,37 @@
 [
   {
     "Path": "00_intro/intro1.cs",
-    "Hint": "Press n after reading the welcome message.",
+    "Hint": "There is nothing to fix in this one. Read the welcome message, open the file in your editor to see the code that printed it, then press n to move on.",
     "Expected": null
   },
   {
     "Path": "00_intro/intro2.cs",
-    "Hint": "See how intro1.cs prints a line.",
+    "Hint": "Console.WriteLine prints whatever text you put between its double quotes. intro1.cs has plenty of examples.\n\nThe output is compared exactly, so check your spelling, capital letters and punctuation.",
     "Expected": "Hello world!"
   },
   {
     "Path": "01_variables/variables1.cs",
-    "Hint": "Declare the local with its type or let C# infer it.",
+    "Hint": "C# needs to be told that x is a new variable before you can assign to it.\n\nYou can name the type, as in int count = 1;, or write var count = 1; and let the compiler work out the type from the value.",
     "Expected": "x has the value 5"
   },
   {
     "Path": "01_variables/variables2.cs",
-    "Hint": "Assign a value before the comparison. Try both branches.",
-    "Expected": "x is not ten!"
+    "Hint": "int x; declares a variable, but doesn't give it a value. C# won't let you read a local variable until it definitely has one.\n\nYou can declare and assign on one line: int count = 1;\n\nAny whole number works here. What happens if you pick 10? What if you pick something else?",
+    "Expected": null
   },
   {
     "Path": "01_variables/variables3.cs",
-    "Hint": "Local variables must be assigned before use.",
-    "Expected": "Number: 0"
+    "Hint": "This is the same rule as the previous exercise: a local variable must be assigned before it is read.\n\nUnlike a field in a class, a local never gets a default value of 0. You have to choose the value yourself, and any whole number will do.",
+    "Expected": null
   },
   {
     "Path": "01_variables/variables4.cs",
-    "Hint": "Which modifier prevents reassignment?",
+    "Hint": "The compiler complains about the line that assigns 5, but you were asked not to change that one. Look at how x is declared instead.\n\nconst means the value can never change. An ordinary variable can be reassigned as often as you like.",
     "Expected": "Number 3\nNumber 5"
   },
   {
     "Path": "01_variables/variables5.cs",
-    "Hint": "The qualified field stays a string. Declare a local integer with the same name.",
+    "Hint": "number is a static field holding a string, so you can't store the integer 3 in it. You need a second variable with its own type.\n\nA local variable is allowed to have the same name as a field. Inside the method, the local hides the field. That is why the first line of Main writes variables5.number: the class name makes it clear that the field is meant.\n\nWhat would you add to the start of number = 3; to turn it into a declaration?",
     "Expected": "Spell a number: T-H-R-E-E\nNumber plus two is: 5"
   },
   {
@@ -40,433 +40,513 @@
     "Expected": "Number: 3"
   },
   {
+    "Path": "01_variables/variables7.cs",
+    "Hint": "A variable only exists inside the braces where it was declared. longer is declared in the inner block, so it's gone by the time the last line tries to print it.\n\nWhich block contains both lines that use it? Move the declaration there, above the inner braces.",
+    "Expected": "9\nlong text"
+  },
+  {
     "Path": "02_functions/functions1.cs",
-    "Hint": "Use a static void method.",
+    "Hint": "Main calls a method named CallMe, but nobody has written it yet.\n\nA method that takes nothing and returns nothing looks like this:\n\nstatic void SayHi()\n{\n    Console.WriteLine(\"Hi!\");\n}\n\nIt has to be static because Main is static and calls it without creating an object. What the body does is up to you. It can even be empty.",
     "Expected": null
   },
   {
     "Path": "02_functions/functions2.cs",
-    "Hint": "The loop compares an integer to num.",
-    "Expected": null
+    "Hint": "Every parameter in C# needs a type, written before its name: static void Greet(string name).\n\nLook at how num is used. The loop compares it with i, and Main passes 3. Which type fits?",
+    "Expected": "Ring! Call number 1\nRing! Call number 2\nRing! Call number 3"
   },
   {
     "Path": "02_functions/functions3.cs",
-    "Hint": "Supply the argument at the call site.",
+    "Hint": "The method is fine this time. The problem is where it gets called.\n\nCallMe declares one int parameter, so every call must supply one int between the parentheses. The TODO tells you which number to use.",
     "Expected": "Ring! Call number 1\nRing! Call number 2\nRing! Call number 3\nRing! Call number 4\nRing! Call number 5\nRing! Call number 6\nRing! Call number 7\nRing! Call number 8"
   },
   {
     "Path": "02_functions/functions4.cs",
-    "Hint": "Both branches return whole numbers.",
+    "Hint": "The word before a method's name is the type of value it returns. void means it returns nothing, yet SalePrice has two return statements that each hand back a value.\n\nWhat type do you get from price - 10 when price is an int? IsEven shows what a method that returns a value looks like.",
     "Expected": "Your sale price is 48"
   },
   {
     "Path": "02_functions/functions5.cs",
-    "Hint": "Send the result back to the caller.",
+    "Hint": "Square promises to return an int, but it only stores the answer in a local variable and then ends.\n\nA method that promises a value has to hand it back with a return statement: return total;",
     "Expected": "The square of 3 is 9"
   },
   {
     "Path": "03_if/if1.cs",
-    "Hint": "Consider both outcomes of a comparison.",
+    "Hint": "Replace the throw with an if and an else that each return one of the parameters:\n\nif (condition) return something;\nreturn somethingElse;\n\nWhen both numbers are equal it doesn't matter which one you return.\n\nOnce it passes, try writing it as a single expression with the conditional operator: condition ? a : b",
     "Expected": null
   },
   {
     "Path": "03_if/if2.cs",
-    "Hint": "Each path must return a string.",
+    "Hint": "There are two problems here.\n\nFirst, the method promises a string, so every return must supply one. return 1; can't compile.\n\nSecond, compiling isn't enough. Read the check in Main to see which word belongs with \"fizz\", with \"fuzz\" and with anything else.",
     "Expected": null
   },
   {
     "Path": "03_if/if3.cs",
-    "Hint": "Use a default case for any other animal.",
+    "Hint": "The code compiles, so this is a logic error. Compare each arm of the switch expression with the checks in Main.\n\nEach arm reads pattern => result. The underscore at the end matches every value that no earlier arm matched, so it decides what happens to the dinosaur.\n\nAre the snake and the crab living in the right places?",
     "Expected": null
   },
   {
     "Path": "quizzes/quiz1.cs",
-    "Hint": "Test both sides of the cutoff.",
+    "Hint": "Start with the question the price depends on: are there more than 40 apples?\n\nThe cheaper price applies to every apple in a big order, not just the ones after the 40th. That is why 41 apples cost 41, less than 40 apples do.\n\nExactly 40 apples is the tricky case. Should you compare with > or >=?",
     "Expected": null
   },
   {
     "Path": "04_primitive_types/primitive_types1.cs",
-    "Hint": "Choose a Boolean value.",
+    "Hint": "isEvening is used in an if, so it must be a bool. Declare it the same way isMorning is declared.\n\nA bool can only be true or false. Try both and see how the output changes.",
     "Expected": null
   },
   {
     "Path": "04_primitive_types/primitive_types2.cs",
-    "Hint": "Single quotes delimit a char.",
+    "Hint": "Declare yourCharacter the same way example is declared, before the line that uses it.\n\nSingle quotes make a char, which holds one character: 'A'. Double quotes make a string: \"A\". The two types are not interchangeable.\n\nTry a letter, a digit and a symbol. Which one makes char.IsDigit return True? An emoji such as '🌱' won't compile. A char is one UTF-16 code unit, and most emoji need two.",
     "Expected": null
   },
   {
     "Path": "04_primitive_types/primitive_types3.cs",
-    "Hint": "Specify a length between brackets.",
+    "Hint": "You could type out 100 numbers, but there is a shorter way. new string[20] creates an array with room for 20 strings.\n\nEvery element starts at the default for its type, which is 0 for int.\n\nAn array's length is fixed when you create it.",
     "Expected": null
   },
   {
     "Path": "04_primitive_types/primitive_types4.cs",
-    "Hint": "The end of a range is exclusive.",
+    "Hint": "A range such as a[start..end] takes the elements from index start up to, but not including, index end.\n\nIndices start at 0, so the value 1 is at index 0. Where is the value 2? Which index comes just after the value 4?\n\nYou can also count from the end with ^. For example, ^1 is the index of the last element.",
     "Expected": null
   },
   {
     "Path": "04_primitive_types/primitive_types5.cs",
-    "Hint": "Put the variable names in parentheses.",
+    "Hint": "You can unpack a tuple into separate variables in one statement. This is called deconstruction:\n\nvar (x, y) = point;\n\nThe variables are filled in order. Which names does the WriteLine line expect, and which comes first in cat?",
     "Expected": null
   },
   {
     "Path": "04_primitive_types/primitive_types6.cs",
-    "Hint": "Tuple fields start at Item1.",
+    "Hint": "Tuple items without names of their own are called Item1, Item2, Item3 and so on.\n\nWatch out for the difference: tuple items start at 1, but the indices of arrays and lists start at 0.",
     "Expected": null
   },
   {
-    "Path": "05_lists/lists1.cs",
-    "Hint": "A list constructor can accept a sequence.",
+    "Path": "04_primitive_types/primitive_types7.cs",
+    "Hint": "Dividing an int by an int gives an int, and the fractional part is thrown away. 3 / 2 is 1. The conversion to double happens only afterwards, when it's too late.\n\nConvert one of the two numbers before dividing. A cast is written with the type in parentheses in front of the value: (long)count. If either side is a double, the whole division is done with doubles.\n\nDon't put the cast around the finished division. That has the same problem.",
     "Expected": null
   },
   {
-    "Path": "05_lists/lists2.cs",
-    "Hint": "Use Add in the loop and Select in the query.",
+    "Path": "04_primitive_types/primitive_types8.cs",
+    "Hint": "A double can't store most decimal fractions exactly. As doubles, 0.1 + 0.2 gives 0.30000000000000004. That is fine for measurements, but not for money.\n\ndecimal stores decimal fractions exactly. A decimal number needs an m at the end, as in decimal tax = 1.5m;\n\nChange the type and the value of both variables.",
     "Expected": null
   },
   {
-    "Path": "06_move_semantics/move_semantics1.cs",
-    "Hint": "IReadOnlyList exposes no Add method.",
+    "Path": "05_loops/loops1.cs",
+    "Hint": "A for loop has three parts: where to start, when to keep going, and what to do after each round.\n\nThere are two mistakes. First, follow the loop for n = 1. Does the body ever run? Should the condition use < or <=?\n\nSecond, total = i; throws away the sum so far. Which operator adds to a variable instead of replacing its value?",
     "Expected": null
   },
   {
-    "Path": "06_move_semantics/move_semantics2.cs",
-    "Hint": "Assignment shares a list. Construct a separate copy.",
+    "Path": "05_loops/loops2.cs",
+    "Hint": "A while loop repeats for as long as its condition is true. Nothing inside this loop changes n, so if n > 1 is true once, it stays true forever. The runner stops the program after a few seconds.\n\nSomething in the body has to bring n closer to 1. How do you store half of n back in n?",
     "Expected": null
   },
   {
-    "Path": "06_move_semantics/move_semantics3.cs",
-    "Hint": "Pass the variable by reference in both places.",
+    "Path": "05_loops/loops3.cs",
+    "Hint": "foreach visits every item in a collection, one after another. You don't need an index:\n\nforeach (string name in names)\n{\n    Console.WriteLine(name);\n}\n\nInside the loop, use an if to decide whether to add 1 to passed. A score of exactly 50 counts.",
     "Expected": null
   },
   {
-    "Path": "06_move_semantics/move_semantics4.cs",
-    "Hint": "Both names refer to the same list.",
+    "Path": "05_loops/loops4.cs",
+    "Hint": "Two keywords change how a loop runs:\n\n- continue skips the rest of this round and moves on to the next item.\n- break leaves the loop at once.\n\nPut each one in its own if, before the line that adds to total. Which keyword belongs with negative numbers, and which with zero?",
     "Expected": null
   },
   {
-    "Path": "06_move_semantics/move_semantics5.cs",
-    "Hint": "Match each call to the method signature.",
+    "Path": "06_lists/lists1.cs",
+    "Hint": "v starts out empty. You could loop over a and call v.Add for each number, but there are shorter ways to copy a whole sequence:\n\n- Pass the array to the constructor: new List<string>(names)\n- Call ToList() on the array\n- Spread it inside a collection expression: [.. names]\n\nThose examples use strings. Pick one and adapt it to a.",
     "Expected": null
   },
   {
-    "Path": "07_structs/structs1.cs",
-    "Hint": "RGB uses red, green and blue in that order.",
+    "Path": "06_lists/lists2.cs",
+    "Hint": "Both methods must produce a list in which every number is doubled.\n\nLoop builds the list one step at a time. What should you pass to Add instead of n?\n\nMap uses Select, which applies a small function to every element. The part after => is the result for one element. At the moment it adds 1.\n\nWhich of the two versions do you find easier to read?",
     "Expected": null
   },
   {
-    "Path": "07_structs/structs2.cs",
-    "Hint": "Record structs support non-destructive updates.",
+    "Path": "07_references/references1.cs",
+    "Hint": "IReadOnlyList<int> lets a method look at a list but not change it, so it has no Add method.\n\nFill does need to change the list. Which type does it return, and what type is original in Main? Use that type for the parameter too.\n\nIn C#, the parameter's type decides what you may do with it.",
     "Expected": null
   },
   {
-    "Path": "07_structs/structs3.cs",
-    "Hint": "One method compares strings. The other multiplies integers.",
+    "Path": "07_references/references2.cs",
+    "Hint": "List<int> filled = original; doesn't copy the list. It gives the same list a second name, so adding through filled also changes original.\n\nYou need a new list with the same contents. You did this in lists1. new List<T>(...), ToList() and [.. ] all create one.",
     "Expected": null
   },
   {
-    "Path": "08_enums/enums1.cs",
-    "Hint": "Read the member names in Main.",
+    "Path": "07_references/references3.cs",
+    "Hint": "xs is a separate variable that starts out referring to the caller's list. Assigning a new list to xs changes only that variable, and original never notices.\n\nThe ref keyword makes a parameter stand for the caller's own variable. It has to be written in two places, on the parameter and on the argument:\n\nstatic void Reset(ref int n) => n = 0;\nReset(ref score);\n\nKeep the assignment as it is. The goal here is to see what ref does.",
     "Expected": null
   },
   {
-    "Path": "08_enums/enums2.cs",
-    "Hint": "Unlike enum members, derived records can carry different data.",
+    "Path": "07_references/references4.cs",
+    "Hint": "x and y are two names for one list, so both Add calls append to the same place. The order of the elements is the order in which the calls run.\n\nThe compiler won't warn you when two variables share a list. Keeping track of who changes it is up to you.",
     "Expected": null
   },
   {
-    "Path": "08_enums/enums3.cs",
-    "Hint": "Pattern match the derived records and update the corresponding state.",
+    "Path": "07_references/references5.cs",
+    "Hint": "Compare each call in Main with the method it calls. If a parameter is declared ref, the argument must be marked ref too. If it isn't, the argument must not be.\n\nLast only reads the string. Upper replaces it. The method signatures are already right, so only the two calls need to change.",
     "Expected": null
   },
   {
-    "Path": "09_strings/strings1.cs",
-    "Hint": "Construct a string from the character array.",
+    "Path": "07_references/references6.cs",
+    "Hint": "new List<int>() runs once per round of the loop, so each player gets a separate list, and none of them is the one stored in scoreboard.\n\nIn references2 sharing a list was the problem. Here it is what you want. What can you assign to players[i] instead of a new list?",
     "Expected": null
   },
   {
-    "Path": "09_strings/strings2.cs",
-    "Hint": "AsSpan accepts a starting index.",
+    "Path": "08_classes/classes1.cs",
+    "Hint": "A class describes what its objects look like. Dog dog; only declares a variable that could refer to a Dog. No dog exists yet.\n\nUse new to create an object:\n\nCar car = new Car();\n\nThen use a dot to reach something inside it: car.Color = \"red\";",
     "Expected": null
   },
   {
-    "Path": "09_strings/strings3.cs",
-    "Hint": "String methods return new values.",
+    "Path": "08_classes/classes2.cs",
+    "Hint": "A constructor is a special method that runs when you write new. It has the same name as the class and no return type, not even void:\n\nclass Car\n{\n    public string Color;\n\n    public Car(string color)\n    {\n        Color = color;\n    }\n}\n\nBook needs two parameters. Look at the call in Main for their types and order.\n\nColor with a capital is the field, and color is the parameter. C# treats them as different names.",
     "Expected": null
   },
   {
-    "Path": "09_strings/strings4.cs",
-    "Hint": "AsSpan returns a view. ToString creates a string.",
+    "Path": "08_classes/classes3.cs",
+    "Hint": "A property looks like a field from the outside, but it runs code when it is read or written. { get; set; } is the short form that simply stores a value.\n\nA property can also calculate its answer each time it is read:\n\npublic string FullName => $\"{First} {Last}\";\n\nIt has no parentheses after its name. That is what makes it a property and not a method.\n\nDon't store the area in a variable. It has to change when Width changes.\n\nThe braces after new Rectangle in Main are an object initializer. They set properties right after the object is created.",
     "Expected": null
   },
   {
-    "Path": "10_modules/modules1.cs",
-    "Hint": "The method is private to the nested type.",
+    "Path": "08_classes/classes4.cs",
+    "Hint": "balance is private, so only code inside BankAccount can touch it. This lets the class protect its own rules: nobody can set a negative balance from outside.\n\nLeave the field private. Add a public property that only returns it. You wrote a property like this in classes3.\n\nIn Withdraw, check the amount before you subtract anything. Taking out the exact balance should still work.",
     "Expected": null
   },
   {
-    "Path": "10_modules/modules2.cs",
-    "Hint": "Use namespace-level using aliases with fully qualified type names.",
+    "Path": "08_classes/classes5.cs",
+    "Hint": "Every object gets its own copy of an ordinary field. Each ticket has a sold counter that starts at 0, so every ticket is number 1.\n\nOne keyword makes a member belong to the class itself, so there is only one of it, no matter how many objects exist. You've seen it in front of Main in every exercise.",
     "Expected": null
   },
   {
-    "Path": "10_modules/modules3.cs",
-    "Hint": "A using static directive imports static properties.",
+    "Path": "08_classes/classes6.cs",
+    "Hint": "class Cat : Animal means that a Cat is an Animal and inherits its methods.\n\nvirtual in Animal gives derived classes permission to replace Sound. The derived class has to say that it is doing so. Without that, it only adds a second method that happens to have the same name, and code that sees an Animal never finds it.\n\nThe compiler warning names two possible keywords. new keeps the methods separate. Which one replaces the inherited method?",
     "Expected": null
   },
   {
-    "Path": "11_hashmaps/hashmaps1.cs",
-    "Hint": "Map fruit names to counts.",
+    "Path": "08_classes/classes7.cs",
+    "Hint": "Every class inherits a ToString method. The default version returns only the name of the type, which isn't much use to a reader.\n\nToString is virtual, so you can override it the way you overrode Sound in classes6. It is public, returns a string and takes no parameters.\n\nString interpolation and Console.WriteLine call ToString for you, so both checks are fixed at once.",
     "Expected": null
   },
   {
-    "Path": "11_hashmaps/hashmaps2.cs",
-    "Hint": "TryAdd keeps existing entries.",
+    "Path": "09_records/records1.cs",
+    "Hint": "Two objects of a class are equal only if they are the very same object. a and b were created separately, so they are different, even though their contents match.\n\nA record is a class made for holding data. It compares the values inside it, and it comes with a readable ToString. The parameters in parentheses become properties.\n\nWhich keyword would you replace with record?",
     "Expected": null
   },
   {
-    "Path": "11_hashmaps/hashmaps3.cs",
-    "Hint": "Look up each previous tuple with GetValueOrDefault.",
+    "Path": "09_records/records2.cs",
+    "Hint": "There are three things to fix.\n\ngreen: call the constructor with new Color(...). Each number is the strength of one color from 0 to 255, in the order red, green, blue. Pure green has none of the other two.\n\ntuple: put the same three values in parentheses.\n\nmarker: a struct is a value type, so it can't be null. Create one with new Marker(). It has no fields, but it is still a value.",
+    "Expected": null
+  },
+  {
+    "Path": "09_records/records3.cs",
+    "Hint": "A with expression copies a value and changes only the properties you list:\n\nvar later = meeting with { Hour = 15, Room = \"B2\" };\n\nEverything you leave out keeps its old value, and the original isn't modified.\n\nCompare the expected order in the check with template. Which two properties are different?",
+    "Expected": null
+  },
+  {
+    "Path": "09_records/records4.cs",
+    "Hint": "Both methods calculate a value and are declared void, so they aren't allowed to return it.\n\nWhat type does a comparison like From != To produce? What type do you get from multiplying two ints?",
+    "Expected": null
+  },
+  {
+    "Path": "10_enums/enums1.cs",
+    "Hint": "An enum lists every name its values can have, separated by commas:\n\nenum Size { Small, Medium, Large }\n\nMain uses five members of Message, but only Resize has been declared. The names must match exactly.",
+    "Expected": "Resize\nMove\nEcho\nChangeColor\nQuit"
+  },
+  {
+    "Path": "10_enums/enums2.cs",
+    "Hint": "An enum member is only a name. It can't carry data of its own. When every kind of message needs different data, use a base record with one derived record for each kind.\n\nAdd a parameter list after the record's name and before the colon:\n\nrecord Login(string User, int Attempts) : Event;\n\nLook at the array in Main to see how many values each message is given, and of what type. Quit takes none, so it can stay as it is.",
+    "Expected": null
+  },
+  {
+    "Path": "10_enums/enums3.cs",
+    "Hint": "Add one case for each remaining message type. case Resize size: matches when the message is a Resize and gives you a variable, size, for reading its properties. Follow the same shape for the others.\n\nCopy the data into the variables declared above the loop: x and y, text, and color. Quit carries no data, so case Quit: only has to set quit to true.\n\nEnd every case with break;. Unlike C, C# doesn't let one case fall through into the next.",
+    "Expected": null
+  },
+  {
+    "Path": "11_strings/strings1.cs",
+    "Hint": "A char[] and a string both hold characters, but they are different types and C# won't convert one to the other for you.\n\nThe string class has a constructor that takes a character array: new string(...)\n\nWhy not letters.ToString()? For an array, ToString returns the name of the type, System.Char[], not its contents.",
+    "Expected": null
+  },
+  {
+    "Path": "11_strings/strings2.cs",
+    "Hint": "Each method needs one small change.\n\nTrimMe: strings have a method that removes whitespace from both ends.\nComposeMe: join strings with + or with interpolation, $\"{s} ...\". Don't forget the space.\nReplaceMe: strings have a method that takes the old text and the new text. It replaces every occurrence, not just the first.\n\nStrings can't be modified in C#. These methods return a new string, so make sure you return that result.",
+    "Expected": null
+  },
+  {
+    "Path": "11_strings/strings3.cs",
+    "Hint": "Split cuts a string into an array wherever it finds a separator:\n\nstring[] parts = \"10:45\".Split(':');\n\nThat gives \"10\" and \"45\". For CountWords, split on a space and ask the array for its Length.\n\nstring.Join does the opposite and puts the separator between the parts. That line is already right, but parts still contains the whole list as one piece.",
+    "Expected": null
+  },
+  {
+    "Path": "12_namespaces/namespaces1.cs",
+    "Hint": "private means that only code inside Kitchen can use MakeSausage. Main is outside Kitchen, so it isn't allowed in.\n\nWhich access modifier lets other classes call the method? internal works too. It allows access from anywhere in the same project.\n\nIf you remove the modifier completely, you get the same error. Members of a class are private by default.",
+    "Expected": "Sausage!"
+  },
+  {
+    "Path": "12_namespaces/namespaces2.cs",
+    "Hint": "A using alias gives a type another name:\n\nusing Text = System.String;\n\nAdd one alias for Fruit and one for Vegetable. Put them below the namespace line and above public class namespaces2.\n\nPear and Cucumber are nested inside the namespaces2 class, so their names must include it, as in namespaces2.Pear.",
+    "Expected": "Pear and Cucumber"
+  },
+  {
+    "Path": "12_namespaces/namespaces3.cs",
+    "Hint": "UtcNow and UnixEpoch are static properties and fields that belong to DateTimeOffset. Normally you'd write DateTimeOffset.UtcNow.\n\nusing static makes the static members of one type available without the type's name:\n\nusing static System.Math;\n\nAfter that line you can write Sqrt(2). Add the equivalent for DateTimeOffset above the class, below the namespace line.",
+    "Expected": null
+  },
+  {
+    "Path": "13_dictionaries/dictionaries1.cs",
+    "Hint": "new() only works when the compiler already knows which type you want, and var doesn't tell it.\n\nDictionary<TKey, TValue> needs a key type and a value type. The line that adds the apples uses text as the key and a whole number as the value. For example, a dictionary from dates to temperatures would be new Dictionary<DateTime, double>().\n\nThen add at least two more kinds of fruit, with at least five pieces in total.",
+    "Expected": null
+  },
+  {
+    "Path": "13_dictionaries/dictionaries2.cs",
+    "Hint": "basket[fruit] = 1 adds the key if it's missing, but overwrites the value if it's already there. That destroys the original quantities.\n\nDictionary has a method that adds a key only when it isn't present: TryAdd(key, value). It leaves an existing entry alone.\n\nYou could also test with ContainsKey first. TryAdd does both steps in one call.",
+    "Expected": null
+  },
+  {
+    "Path": "13_dictionaries/dictionaries3.cs",
+    "Hint": "Each match updates two entries, one for each team. For every team, read the old totals, add the new goals and store the result.\n\nA team isn't in the dictionary the first time you see it. scores.GetValueOrDefault(a) returns (0, 0) in that case instead of throwing. You can then use its Scored and Conceded fields.\n\nTo store the new totals, assign a tuple: scores[a] = (..., ...);\n\nTeam a scored x and conceded y. What about team b?",
     "Expected": null
   },
   {
     "Path": "quizzes/quiz2.cs",
-    "Hint": "Switch on the command and add one result per input.",
+    "Hint": "Use a switch on action and add exactly one string to results for each input.\n\nUppercase: look for a string method that starts with ToUpper.\nTrim: you used this in strings2.\nAppend: the result is text followed by \"bar\", count times. A small loop will do it. So will string.Concat(Enumerable.Repeat(value, times)).\n\nLook at the last example: \"bar\" with \"bar\" appended five times contains \"bar\" six times.",
     "Expected": null
   },
   {
-    "Path": "12_options/options1.cs",
-    "Hint": "Use a nullable integer for invalid hours.",
+    "Path": "14_null_safety/null_safety1.cs",
+    "Hint": "int? is a nullable int. It holds either a number or null, and null means there is no value. You can return a plain number or null directly.\n\nThere are three outcomes. Deal with the invalid hours first, and don't forget that a negative hour is invalid too. After that, one comparison with 22 is enough.\n\nNotice that 0 and null mean different things: \"no ice cream left\" and \"there is no such hour\".",
     "Expected": null
   },
   {
-    "Path": "12_options/options2.cs",
-    "Hint": "Match a non-null string and use TryPop with an out variable.",
-    "Expected": null
-  },
-  {
-    "Path": "12_options/options3.cs",
-    "Hint": "A type pattern checks for a value and unwraps it.",
+    "Path": "14_null_safety/null_safety2.cs",
+    "Hint": "is not null tells you that there is a point, but it doesn't create p.\n\nA type pattern does both. count is int n is true when the int? named count has a value, and n is then an ordinary int.\n\nUse the same pattern with Point.",
     "Expected": "4\nPoint { X = 4, Y = 8 }"
   },
   {
-    "Path": "13_error_handling/errors1.cs",
-    "Hint": "Use a tuple of nullable strings.",
+    "Path": "14_null_safety/null_safety3.cs",
+    "Hint": "string? means that the text may be null. In an interpolated string, null turns into nothing at all, which gives \"Hello, !\".\n\nThe ?? operator supplies a replacement for null:\n\nstring color = favorite ?? \"blue\";\n\nIf the left side has a value, you get that. Otherwise you get the right side. You can use it inside the braces.",
     "Expected": null
   },
   {
-    "Path": "13_error_handling/errors2.cs",
-    "Hint": "TryParse reports success separately from the value.",
+    "Path": "14_null_safety/null_safety4.cs",
+    "Hint": "Bob's Address is null, and reading a property of null throws a NullReferenceException. The compiler warned you about that line before the program ran.\n\nThe ?. operator reads a member only if the object on its left exists. Otherwise the result is null:\n\nint? length = text?.Length;\n\nThat turns the crash into a null. Which operator from null_safety3 turns the null into \"unknown\"?",
     "Expected": null
   },
   {
-    "Path": "13_error_handling/errors3.cs",
-    "Hint": "Catch the exception thrown by int.Parse.",
+    "Path": "14_null_safety/null_safety5.cs",
+    "Hint": "For the string, a type pattern checks for null and gives you a non-null variable in one step:\n\nif (input is string line) Console.WriteLine(line);\n\nFor the stack, Pop returns an int, which can't be a loop condition. It also throws when the stack is empty. TryPop returns true or false and hands you the number through an out variable:\n\nwhile (queue.TryDequeue(out int next)) { ... }\n\nThat example uses a queue. Which names do the bodies of your if and while expect?",
+    "Expected": "hello"
+  },
+  {
+    "Path": "15_exceptions/exceptions1.cs",
+    "Hint": "int.Parse throws a FormatException for \"many\". Nothing catches it, so the program crashes.\n\nPut the call in Main inside a try block and handle the failure in a catch:\n\ntry { ... }\ncatch (FormatException) { ... }\n\nCatch the specific exception you expect. A plain catch would also hide mistakes you didn't know about.\n\nThe message must match the TODO exactly, with no punctuation at the end.",
     "Expected": "Invalid quantity"
   },
   {
-    "Path": "13_error_handling/errors4.cs",
-    "Hint": "Use two different error values.",
+    "Path": "15_exceptions/exceptions2.cs",
+    "Hint": "int.Parse throws an exception when the text isn't a number. int.TryParse returns false instead, and passes the number back through an out parameter:\n\nif (!double.TryParse(text, out double d)) return null;\n\nAfter that line, d is safe to use. Do the same with int and quantity.",
     "Expected": null
   },
   {
-    "Path": "13_error_handling/errors5.cs",
-    "Hint": "Both exceptions derive from the same base class.",
+    "Path": "15_exceptions/exceptions3.cs",
+    "Hint": "When a method is given a value it can't sensibly use, it should refuse instead of returning a wrong answer. Check the argument at the top of the method:\n\nif (name == \"\") throw new ArgumentException(\"A name is required.\");\n\nthrow ends the method at once, so no else is needed.\n\nArgumentOutOfRangeException takes the name of the parameter. nameof(age) gives you that name as a string.\n\nCheck.Throws runs the code you give it and passes only if that exception is thrown.",
     "Expected": null
   },
   {
-    "Path": "13_error_handling/errors6.cs",
-    "Hint": "Check the result of TryParse before checking the sign.",
+    "Path": "15_exceptions/exceptions4.cs",
+    "Hint": "catch (Exception) catches everything, so you can't tell the problems apart. A try can have several catch blocks, one for each type of exception:\n\ntry { ... }\ncatch (FileNotFoundException) { ... }\ncatch (UnauthorizedAccessException) { ... }\n\nYou met FormatException in exceptions1. When a number doesn't fit in an int, int.Parse throws an OverflowException.",
     "Expected": null
   },
   {
-    "Path": "14_generics/generics1.cs",
-    "Hint": "Check the value passed to Add.",
+    "Path": "15_exceptions/exceptions5.cs",
+    "Hint": "Walk throws, so the line after it never runs and the door stays open.\n\nFiles, network connections and other things that need closing have a Dispose method. A using block calls it for you when the block ends, even if an exception ends it:\n\nusing (file)\n{\n    // Work with the file.\n}\n\nYou could also put Dispose in the finally part of a try. using is a shorter way to write the same thing.\n\nDon't catch the exception. The caller still needs to know about it.",
     "Expected": null
   },
   {
-    "Path": "14_generics/generics2.cs",
-    "Hint": "Introduce a type parameter on the record.",
+    "Path": "15_exceptions/exceptions6.cs",
+    "Hint": "Only objects that inherit from Exception can be thrown. You used the colon for inheritance in classes6.\n\nThe class also needs a constructor that takes the message. Exception already knows how to store one, so pass it along with base:\n\nclass TooSlowException : Exception\n{\n    public TooSlowException(string message) : base(message) { }\n}\n\nCreate your own exception type when callers need to catch that one problem. Otherwise a built-in exception is enough.",
     "Expected": null
   },
   {
-    "Path": "15_interfaces/interfaces1.cs",
-    "Hint": "Concatenate the suffix and return the new string.",
+    "Path": "16_generics/generics1.cs",
+    "Hint": "List needs to know what kind of values it will hold. The type goes in angle brackets: new List<string>() is a list of strings.\n\nLook at the value passed to Add. What type is it?",
     "Expected": null
   },
   {
-    "Path": "15_interfaces/interfaces2.cs",
-    "Hint": "A public instance method must match the signature.",
+    "Path": "16_generics/generics2.cs",
+    "Hint": "Wrapper can only hold an int. Main wants to use it with a string too.\n\nA type parameter is a placeholder for a type that the caller chooses. Declare it in angle brackets after the name and then use it like any other type:\n\nrecord Pair<T>(T First, T Second);\n\nWhich part of Wrapper should become T?",
     "Expected": null
   },
   {
-    "Path": "15_interfaces/interfaces3.cs",
-    "Hint": "Interface members can have method bodies.",
+    "Path": "17_interfaces/interfaces1.cs",
+    "Hint": "An interface is a list of things a class promises to do. class Square : IShape makes that promise, so Square must provide everything that IShape lists.\n\nWrite a method in Square with the same name, parameters and return type as in the interface. It must also be public.\n\nWhat is the area of a square?",
     "Expected": null
   },
   {
-    "Path": "15_interfaces/interfaces4.cs",
-    "Hint": "Use the interface for both parameters.",
+    "Path": "17_interfaces/interfaces2.cs",
+    "Hint": "MemoryLogger has to provide a public Log method that matches the one in ILogger. It receives a message and adds it to the Messages list.\n\nNotice that Checkout only knows about ILogger. You could write another logger that prints to the console or saves to a file, and Checkout would work with it unchanged. This is the main reason to use interfaces.",
     "Expected": null
   },
   {
-    "Path": "15_interfaces/interfaces5.cs",
-    "Hint": "Separate constraints with a comma.",
+    "Path": "17_interfaces/interfaces3.cs",
+    "Hint": "App and Tool are both empty, and you shouldn't have to write License twice.\n\nAn interface method can have a body. Classes that don't provide their own version then use that one:\n\ninterface IGreeter { string Greet() => \"Hello\"; }\n\nThe check in Main shows which text License should return.\n\nNotice that a and b are declared as ILicensed. A default method can only be called through the interface type.",
+    "Expected": null
+  },
+  {
+    "Path": "17_interfaces/interfaces4.cs",
+    "Hint": "Same accepts two App objects, but Main passes an App and a Tool.\n\nWhat do the two classes have in common? An interface can be used as a parameter type, and the method then accepts any class that implements it.\n\nThis also fixes the calls to License. It is a default interface method, so it isn't available on a variable of type App.",
+    "Expected": null
+  },
+  {
+    "Path": "17_interfaces/interfaces5.cs",
+    "Hint": "where T : IFirst promises the compiler that T has a First method, but nothing says that it has Second.\n\nA type parameter can have several constraints, separated by commas:\n\nwhere T : IComparable, IDisposable",
     "Expected": null
   },
   {
     "Path": "quizzes/quiz3.cs",
-    "Hint": "Parameterize the grade type.",
+    "Hint": "You did something similar in generics2. The grade is sometimes a number and sometimes text, so its type should be a type parameter.\n\nAdd <T> after ReportCard and use T for the property that varies. Name and Age stay as they are.\n\nYou don't need to change Print. String interpolation works with any type.",
     "Expected": null
   },
   {
-    "Path": "16_lifetimes/lifetimes1.cs",
-    "Hint": "A scoped parameter cannot escape the method.",
+    "Path": "18_tests/tests1.cs",
+    "Hint": "Assert throws when it is given false, so each test must pass it something that is true.\n\nCall IsEven with a number and hand the result to Assert. For an odd number IsEven returns false, so use ! to turn that around.\n\nTry each of the three cases from the TODO: a positive even number, a negative even number and an odd number.",
     "Expected": null
   },
   {
-    "Path": "16_lifetimes/lifetimes2.cs",
-    "Hint": "A name declared inside braces is local to that block.",
-    "Expected": "9\nlong text"
+    "Path": "18_tests/tests2.cs",
+    "Hint": "Equal takes the expected value first and the actual value second. Power(n) calculates 2 to the power of n, so work out the answers yourself and replace the zeros.\n\nDon't be tempted to write Equal(Power(2), Power(2)). That test would pass even if Power were wrong.\n\n1 << n shifts the 1 to the left n times. Each shift doubles the value.",
+    "Expected": null
   },
   {
-    "Path": "16_lifetimes/lifetimes3.cs",
-    "Hint": "Use a stack-only struct.",
+    "Path": "18_tests/tests3.cs",
+    "Hint": "if (true) always throws. Replace true with a condition that is only true when the size is wrong. rect has Width and Height properties, and there are two ways for it to be wrong.\n\nExpectFailure passes only if Rectangle rejects the arguments, and 10 by 10 is perfectly valid. Make the width negative in one call and the height negative in the other. If both were negative at once, you couldn't tell which one was being checked.",
+    "Expected": null
+  },
+  {
+    "Path": "19_delegates/delegates1.cs",
+    "Hint": "announce is a variable that holds a method. A variable like this is called a delegate, and Action is the type for a method that takes nothing and returns nothing.\n\nWriting its name refers to the method, but doesn't run it. You call it the way you call any other method. What comes after the name in Console.WriteLine()?",
+    "Expected": "Hello!"
+  },
+  {
+    "Path": "19_delegates/delegates2.cs",
+    "Hint": "A lambda is a short method without a name. The parameter is on the left of => and the result is on the right:\n\nFunc<string, int> length = text => text.Length;\n\nIn Func<string, int>, the last type is the type of the result, and the ones before it are the parameters.\n\nYou saw the test for even numbers in tests1: a number is even if n % 2 is 0.",
+    "Expected": null
+  },
+  {
+    "Path": "19_delegates/delegates3.cs",
+    "Hint": "change is a parameter that holds a function, so you can call it like any method. Give it one number and store what it returns.\n\nThe caller decides what happens to each number, and Apply only takes care of the loop. LINQ's Select works the same way.\n\nThe second check passes Square without parentheses. That hands over the method itself instead of calling it.",
+    "Expected": null
+  },
+  {
+    "Path": "19_delegates/delegates4.cs",
+    "Hint": "A lambda can use the variables around it, and it keeps them alive even after the method has returned. This is called a closure.\n\nThe lambda returns count but never changes it. ++count adds 1 and gives you the new value. count++ also adds 1, but gives you the old value. Which one makes the first call return 1?\n\nEach call to MakeCounter creates a new count, so the two counters don't affect each other.",
+    "Expected": null
+  },
+  {
+    "Path": "20_linq/linq1.cs",
+    "Hint": "A list isn't an iterator, but it can give you one. Every collection that works with foreach has a GetEnumerator method.\n\nMoveNext steps to the next item and returns false when there are none left. Current is the item you're standing on. An enumerator starts before the first item, which is why MoveNext is called first.\n\nThen replace each \"?\" with the fruit at that position in the list.",
+    "Expected": null
+  },
+  {
+    "Path": "20_linq/linq2.cs",
+    "Hint": "LINQ methods form a chain, and each one passes its results to the next.\n\nWhere keeps only the items for which its lambda returns true:\n\npeople.Where(p => p.Age >= 18 && p.HasTicket)\n\nPut it before Select. After Select only the names are left, and a name has no price.\n\nA product that costs exactly the budget is still affordable.",
+    "Expected": null
+  },
+  {
+    "Path": "20_linq/linq3.cs",
+    "Hint": "Work through the methods in order, because each one can use the one before it.\n\nCapitalize: s[0] is the first character and s[1..] is everything after it. char.ToUpperInvariant converts a single character. An empty string has no first character, so deal with that case before indexing.\n\nMap: use Select to call Capitalize on every word, then ToArray.\n\nJoin: call Map and glue the results together with string.Concat, which adds nothing in between.",
+    "Expected": null
+  },
+  {
+    "Path": "20_linq/linq4.cs",
+    "Hint": "Sum adds the numbers, but a factorial multiplies them. Aggregate lets you combine a sequence any way you like. It takes a starting value and a function that merges the running result with the next item:\n\nwords.Aggregate(\"\", (soFar, word) => soFar + word)\n\nWhich starting value has no effect on a multiplication? For Factorial(0) the sequence is empty, so the starting value is the answer.",
+    "Expected": null
+  },
+  {
+    "Path": "20_linq/linq5.cs",
+    "Hint": "Count: a dictionary's Values property is the sequence of its values. LINQ's Count method can take a condition and count only the items that match it: numbers.Count(n => n > 10)\n\nTotal: each item in maps is a dictionary that your Count method can already handle. LINQ's Sum method can take a function that produces the number to add for each item.",
+    "Expected": null
+  },
+  {
+    "Path": "20_linq/linq6.cs",
+    "Hint": "Sort: OrderBy takes a lambda that picks what to sort by. ThenBy decides the order of items that are still tied. Finish with ToArray.\n\npeople.OrderBy(p => p.LastName).ThenBy(p => p.FirstName)\n\nCountByLetter: GroupBy collects the items that share a key. Each group has a Key and can be counted. ToDictionary takes two lambdas, one for the key and one for the value:\n\npeople.GroupBy(p => p.City).ToDictionary(g => g.Key, g => g.Count())\n\nWhat is the key for a word here? w[0] is its first character.",
+    "Expected": null
+  },
+  {
+    "Path": "21_async/async1.cs",
+    "Hint": "FetchScore returns a Task<int>. That isn't a number yet, but a promise that a number will arrive later.\n\nOne keyword in front of the call waits for the task to finish and gives you its result. It is already used inside FetchScore.\n\nWhile your code waits, the program is free to do other work. You may only use this keyword in a method marked async, which Main already is.",
+    "Expected": null
+  },
+  {
+    "Path": "21_async/async2.cs",
+    "Hint": "The loop waits for each download before starting the next one, so five downloads take five times as long.\n\nA task starts running as soon as you call the method. If you call Download five times without await, all five run at the same time. Task.WhenAll then waits for the whole group and returns the results in the original order:\n\nstring[] pages = await Task.WhenAll(urls.Select(Load));\n\nYou can replace the loop completely.",
+    "Expected": null
+  },
+  {
+    "Path": "21_async/async3.cs",
+    "Hint": "The catch looks right, but it never runs. LoadPage hands back the unfinished task and leaves the try block at once. The exception happens later, and only appears where somebody awaits the task.\n\nAwait the download inside the try block. For that, LoadPage must be marked async.\n\nAn async method wraps its result in a task for you, so you can return the plain string \"offline\".",
+    "Expected": null
+  },
+  {
+    "Path": "21_async/async4.cs",
+    "Hint": "jobsDone++ looks like one step but is really three: read, add and write. Two threads can read the same old value, and then one of the updates is lost. Try it a few times and see what the check says.\n\nInterlocked.Increment does all three as one operation that can't be interrupted. It changes your variable directly, so pass it by ref.",
+    "Expected": null
+  },
+  {
+    "Path": "21_async/async5.cs",
+    "Hint": "Compare the two calls to Send. The first one is given queue. The second one creates a brand new queue, fills it and throws it away.\n\nBoth tasks may write to the same ConcurrentQueue at once, because it was designed for that. An ordinary Queue<int> wouldn't be safe here.\n\nIn C# you can pass the same object twice.",
+    "Expected": null
+  },
+  {
+    "Path": "22_warnings/warnings1.cs",
+    "Hint": "In this module, warnings count as errors.\n\nThe variable pi is never used, and 3.14 isn't accurate enough for the check. .NET already has a much more precise value: look for a constant in the Math class.\n\nUse that constant in the calculation and delete the variable you no longer need.",
+    "Expected": null
+  },
+  {
+    "Path": "22_warnings/warnings2.cs",
+    "Hint": "bonus is an int?, so it may be null, and reading Value would then throw an exception. The compiler warns about this even though GetBonus happens to return 12.\n\nOnly add the bonus when there is one. You used a pattern for this in null_safety2:\n\nif (discount is int d) ...\n\nYou could also use ?? to supply a number to add when the value is null. Which number changes nothing?",
+    "Expected": null
+  },
+  {
+    "Path": "22_warnings/warnings3.cs",
+    "Hint": "There are three separate mistakes.\n\nThe if statement reads value.Value exactly when value is null. It should do the opposite.\n\nThe array should have six numbers. Look carefully at the commas: -3 -4 is a subtraction, and its result is -7.\n\nThe swap loses a value. After a = b, the old a is gone and both variables are the same. A tuple assignment swaps them in one step: (first, second) = (second, first);",
+    "Expected": null
+  },
+  {
+    "Path": "23_conversions/conversions1.cs",
+    "Hint": "Going from double to int can lose information, so C# only does it when you ask with a cast. The type goes in parentheses in front of the value: (long)distance.\n\nA cast simply drops everything after the decimal point.\n\nMath.Round finds the nearest whole number, but its result is still a double. What else do you need?",
+    "Expected": null
+  },
+  {
+    "Path": "23_conversions/conversions2.cs",
+    "Hint": "This is the same pattern that int.TryParse uses: return true or false, and hand the result back through an out parameter.\n\n1. text.Split(',') gives you an array of parts. There must be exactly two.\n2. The name must not be empty.\n3. int.TryParse(parts[1], out int age) tells you whether the age is a number.\n\nReturn false as soon as something is wrong. person is already null at that point. If everything is fine, assign a new Person to person and return true.\n\nCheck the number of parts first. Otherwise you may read a part that isn't there.",
+    "Expected": null
+  },
+  {
+    "Path": "23_conversions/conversions3.cs",
+    "Hint": "A byte holds only the numbers from 0 to 255. By default, casting an int variable that holds 256 to byte doesn't fail. It silently gives you 0.\n\nTest the values before you cast them. A pattern makes a range easy to read:\n\nif (hour is < 0 or > 23) return null;\n\nYou need this for all three values. You could write a small helper method so that you don't repeat yourself.",
+    "Expected": null
+  },
+  {
+    "Path": "23_conversions/conversions4.cs",
+    "Hint": "Main assigns a Celsius to a variable of type Fahrenheit. That works because Celsius defines an implicit conversion operator, which runs automatically.\n\nThe operator copies the number without changing it. Put the formula from the TODO there.\n\nUse implicit only when a conversion can never fail or lose information. If it can, declare it explicit so that callers have to write a cast, or offer a TryParse method as you did in conversions2.",
+    "Expected": null
+  },
+  {
+    "Path": "24_spans/spans1.cs",
+    "Hint": "IsColor wants just \"green\", but word also contains \"color:\". Skip the first six characters.\n\nword.Substring(6) would work, but it allocates a new string. word.AsSpan(start) gives you a ReadOnlySpan<char> instead, which is a view of the characters that are already there.",
+    "Expected": null
+  },
+  {
+    "Path": "24_spans/spans2.cs",
+    "Hint": "Look at the type of each argument. Text accepts only a string. View accepts a ReadOnlySpan<char>.\n\nAsSpan returns a span, so its result can't be passed to Text. ToUpperInvariant and ToString return strings.\n\nA string converts to a ReadOnlySpan<char> automatically, so passing a string to View already works. The conversion doesn't happen in the other direction.",
+    "Expected": "hello\nello\nHELLO\nworld\n42"
+  },
+  {
+    "Path": "24_spans/spans3.cs",
+    "Hint": "Longest may return either a or b, so both must be allowed to leave the method.\n\nscoped on a parameter is a promise that the span will not escape from the method. Returning it would break that promise. Only one of the two parameters is marked.\n\nYou don't need to add anything here. You need to remove a restriction.",
+    "Expected": null
+  },
+  {
+    "Path": "24_spans/spans4.cs",
+    "Hint": "A ReadOnlySpan<char> must stay on the stack. An ordinary struct could end up on the heap, for example as a field of a class, so it isn't allowed to contain a span.\n\nThere is a kind of struct that the compiler keeps on the stack. It takes one extra keyword in front of struct. You've already used that keyword to pass arguments by reference.",
     "Expected": "1984 by George Orwell"
-  },
-  {
-    "Path": "17_tests/tests1.cs",
-    "Hint": "Use ! to assert that a condition is false.",
-    "Expected": null
-  },
-  {
-    "Path": "17_tests/tests2.cs",
-    "Hint": "Each step doubles the previous value.",
-    "Expected": null
-  },
-  {
-    "Path": "17_tests/tests3.cs",
-    "Hint": "Supply one invalid argument at a time.",
-    "Expected": null
-  },
-  {
-    "Path": "18_iterators/iterators1.cs",
-    "Hint": "MoveNext advances to the next item.",
-    "Expected": null
-  },
-  {
-    "Path": "18_iterators/iterators2.cs",
-    "Hint": "Handle an empty string before indexing. Use Select.",
-    "Expected": null
-  },
-  {
-    "Path": "18_iterators/iterators3.cs",
-    "Hint": "Check long.MinValue divided by -1 before taking the remainder.",
-    "Expected": null
-  },
-  {
-    "Path": "18_iterators/iterators4.cs",
-    "Hint": "Seed Aggregate with the multiplicative identity.",
-    "Expected": null
-  },
-  {
-    "Path": "18_iterators/iterators5.cs",
-    "Hint": "Count the matching Values, then sum those counts.",
-    "Expected": null
-  },
-  {
-    "Path": "19_smart_pointers/box1.cs",
-    "Hint": "A struct cannot contain another instance of itself by value.",
-    "Expected": null
-  },
-  {
-    "Path": "19_smart_pointers/rc1.cs",
-    "Hint": "Count references explicitly. C# does not expose a reference count.",
-    "Expected": null
-  },
-  {
-    "Path": "19_smart_pointers/arc1.cs",
-    "Hint": "Each task can capture the same reference.",
-    "Expected": null
-  },
-  {
-    "Path": "19_smart_pointers/cow1.cs",
-    "Hint": "Check Any before allocating a transformed array.",
-    "Expected": null
-  },
-  {
-    "Path": "20_threads/threads1.cs",
-    "Hint": "Each Task<long> has a Result that waits for completion.",
-    "Expected": null
-  },
-  {
-    "Path": "20_threads/threads2.cs",
-    "Hint": "Use Interlocked with a reference to the counter.",
-    "Expected": null
-  },
-  {
-    "Path": "20_threads/threads3.cs",
-    "Hint": "Pass the same destination to each producer.",
-    "Expected": null
-  },
-  {
-    "Path": "21_macros/macros1.cs",
-    "Hint": "Use the syntax for a method call.",
-    "Expected": "Hello!"
-  },
-  {
-    "Path": "21_macros/macros2.cs",
-    "Hint": "A local delegate must be assigned before use.",
-    "Expected": "Hello!"
-  },
-  {
-    "Path": "21_macros/macros3.cs",
-    "Hint": "Qualify the static member.",
-    "Expected": "Hello!"
-  },
-  {
-    "Path": "21_macros/macros4.cs",
-    "Hint": "Expression-bodied methods end with a semicolon.",
-    "Expected": "Hello!\nValue: 7777"
-  },
-  {
-    "Path": "22_clippy/clippy1.cs",
-    "Hint": "Use the constant in Math. Warnings count as errors here.",
-    "Expected": null
-  },
-  {
-    "Path": "22_clippy/clippy2.cs",
-    "Hint": "Pattern matching can unwrap int? safely.",
-    "Expected": null
-  },
-  {
-    "Path": "22_clippy/clippy3.cs",
-    "Hint": "Check for a value before reading. Tuple assignment swaps two values.",
-    "Expected": null
-  },
-  {
-    "Path": "23_conversions/using_as.cs",
-    "Hint": "Cast either integer to double before division.",
-    "Expected": null
-  },
-  {
-    "Path": "23_conversions/from_into.cs",
-    "Hint": "Use an implicit conversion operator, Split and byte.TryParse.",
-    "Expected": null
-  },
-  {
-    "Path": "23_conversions/from_str.cs",
-    "Hint": "Validate the number of fields before indexing.",
-    "Expected": null
-  },
-  {
-    "Path": "23_conversions/try_from_into.cs",
-    "Hint": "Validate the span once and forward the tuple to it.",
-    "Expected": null
-  },
-  {
-    "Path": "23_conversions/as_ref_mut.cs",
-    "Hint": "Use Encoding.UTF8, EnumerateRunes and INumber<T>.",
-    "Expected": null
   }
 ]

@@ -1,0 +1,101 @@
+# Your first program
+
+A program is a set of instructions. Our first one will put two lines on an empty menu board. First we need a way to turn C# text into a running program.
+
+## Set up a place to experiment
+
+Install the [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0) for your operating system. The SDK includes the compiler, which checks your source code and translates it into instructions .NET can execute. Open a fresh terminal and run `dotnet --list-sdks`. Look for a line starting with `11.`.
+
+In a directory outside Sharplings, run these commands, one line at a time.
+
+```bash
+dotnet new console -n Cafe
+cd Cafe
+dotnet run
+```
+
+The last command builds the project and runs the starter program. Look for `Hello, World!`. If the terminal can't find a project, check that your current directory contains `Cafe.csproj`.
+
+## Put a message on the board
+
+Open `Program.cs` in a text editor. Replace its entire contents with the following program. Save it and run `dotnet run` again.
+
+```csharp
+Console.WriteLine("Welcome to the Corner Café");
+Console.WriteLine("Open until six");
+```
+
+**Output**
+
+```text
+Welcome to the Corner Café
+Open until six
+```
+
+Read from top to bottom. `Console` gives us access to the terminal. The dot selects an operation called `WriteLine`. Parentheses enclose what we give that operation. The double quotes mark the boundaries of a piece of text, called a *string*. The semicolon ends the instruction, or *statement*.
+
+Swap the two statements. Does anything besides the order change?
+
+::: {.callout-warning}
+## An intentional compiler error
+
+Remove the first semicolon and run again. Look for `CS1002` and the words `; expected`. The compiler stopped before either line ran. Restore the semicolon and verify the output. When several messages appear, start with the first. One missing symbol can confuse the compiler about what follows.
+:::
+
+Use this scratch project for every complete program in the book, replacing `Program.cs` each time. A console project supplies common imports for us. Some examples use *top-level statements* like the ones above. Others spell out the entry point, the method named `Main`, as Sharplings does.
+
+## Recognize the same program inside Sharplings
+
+The exercises show a little more of the machinery around your statements. Try this complete replacement for `Program.cs` in the scratch project.
+
+```csharp
+class MenuBoard
+{
+    public static void Main()
+    {
+        Console.WriteLine("Welcome to the Corner Café");
+        Console.WriteLine("Open until six");
+    }
+}
+```
+
+**Output**
+
+```text
+Welcome to the Corner Café
+Open until six
+```
+
+The braces come in pairs. The outer pair groups everything in `MenuBoard`. The inner pair marks the statements that run when the program starts. In your first exercise, look inside that inner pair for familiar calls. We'll unpack the words before `Main` in [Methods and arguments](functions.qmd).
+
+## Start the course
+
+Keep the scratch project separate. Open another terminal. Choose the route that matches your course.
+
+- **Installed class tool.** If you received a package, follow your instructor's installation instructions. Run `sharplings init` once in a directory without a `sharplings` folder. Enter that folder with `cd sharplings`, then run `sharplings`. If you already have a student folder, just run `sharplings` inside it.
+- **Source checkout.** From the repository root containing `Runner` and `sharplings`, run `dotnet run --project Runner`. Start it before editing so the runner can save clean reset copies.
+
+Open the student folder in your editor. Find the file named under the progress bar. The runner checks just that file when you save. Your editor may show errors in future exercises. Leave those for later.
+
+Read the `TODO` comment, change the program, and save. A comment beginning with `//` is a note for humans. Keep the supplied checks. Press **h** for a hint or **n** after passing. **q** quits and the same launch command resumes your progress.
+
+## Read a failed check
+
+Many exercises end with lines such as `Check.Equal(12, r.Area);`. The first value is what the exercise expects. The second is what your code produced. If they differ, the runner shows you both.
+
+```text
+Check failed: r.Area
+  Expected: 12
+  Actual:   7
+```
+
+The first line names the code that was checked. Start from the actual value and ask how your program could have produced it. Seven is three plus four. Was it supposed to be three times four?
+
+## Practice with Sharplings
+
+- `00_intro/intro1.cs` — Locate the calls that print the welcome message.
+- `00_intro/intro2.cs` — Match the requested text, including punctuation.
+
+## Take stock
+
+A compiler checks the program before it runs. How could you make your menu board compile successfully and still show the wrong message?

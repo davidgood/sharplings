@@ -1,0 +1,81 @@
+project:
+  type: book
+
+book:
+  output-file: The-CSharp-Book
+  title: "The C# Book"
+  author: "David Good"
+  date: "12/29/2026"
+  chapters:
+    - index.qmd
+    - foreword.qmd
+    - part: "Getting started"
+      chapters:
+        - intro.qmd
+    - part: "Programming fundamentals"
+      chapters:
+        - variables.qmd
+        - functions.qmd
+        - conditionals.qmd
+        - quiz1.qmd
+        - types.qmd
+        - loops.qmd
+        - lists.qmd
+    - part: "Building your own types"
+      chapters:
+        - copies.qmd
+        - classes.qmd
+        - records.qmd
+        - enums.qmd
+    - part: "Working with data"
+      chapters:
+        - strings.qmd
+        - namespaces.qmd
+        - dictionaries.qmd
+        - quiz2.qmd
+    - part: "Writing dependable code"
+      chapters:
+        - optional.qmd
+        - exceptions.qmd
+        - generics.qmd
+        - interfaces.qmd
+        - quiz3.qmd
+        - tests.qmd
+    - part: "Modern C#"
+      chapters:
+        - delegates.qmd
+        - linq.qmd
+        - async.qmd
+    - part: "Finishing touches"
+      chapters:
+        - diagnostics.qmd
+        - conversions.qmd
+        - summary.qmd
+        - spans.qmd
+  appendices:
+    - references.qmd
+
+format:
+  html:
+    theme:
+      - darkly
+      - custom.scss
+    code-copy: true
+    include-after-body:
+      text: |
+        <script>
+        // Pandoc includes simple C# placeholders in the surrounding string token.
+        for (const token of document.querySelectorAll("pre.csharp span.st")) {
+          if (!token.previousSibling?.textContent.endsWith("$")) continue;
+          const parts = token.textContent.split(/(\{\{|\}\}|\{[\w.]+\})/);
+          token.replaceChildren(...parts.map(part => {
+            if (!/^\{[\w.]+\}$/.test(part)) return part;
+            const span = document.createElement("span");
+            span.className = "interpolation";
+            span.textContent = part;
+            return span;
+          }));
+        }
+        </script>
+  typst:
+    toc-depth: 1

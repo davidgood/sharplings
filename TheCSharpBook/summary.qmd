@@ -1,0 +1,85 @@
+# Project — The wrong receipt
+
+Return to the customer in the preface. Two coffees at 3.00 and a muffin at 2.50 should cost 8.50. The receipt said 5.50.
+
+Let's separate recording an order from printing it. That gives us more than one place to look when the result is wrong.
+
+## Design the order
+
+Start with a paper trace. Decide what one line of an order needs to know, how its cost is calculated, and what to reject.
+
+| Event | Items | Total |
+|:---|---:|---:|
+| Empty order | 0 | 0.00 |
+| Add 2 coffees at 3.00 | 2 | 6.00 |
+| Add 1 muffin at 2.50 | 3 | 8.50 |
+
+Before reading on, implement the first two rows in your scratch project. Use a record for a line and a class for the order. If you get stuck, revisit [Classes](classes.qmd) and [Records and structs](records.qmd).
+
+## Run the order
+
+```csharp
+var order = new Order();
+Show(order);
+order.Add(new OrderLine("Coffee", 3.00m, 2));
+Show(order);
+order.Add(new OrderLine("Muffin", 2.50m, 1));
+Show(order);
+
+if (order.Total != 8.50m)
+    throw new Exception($"Wrong total: {order.Total}");
+
+static void Show(Order order)
+{
+    Console.WriteLine($"{order.ItemCount} items, {order.Total:0.00}");
+}
+
+record OrderLine(string Item, decimal Price, int Quantity)
+{
+    public decimal Cost => Price * Quantity;
+}
+
+class Order
+{
+    private readonly List<OrderLine> lines = [];
+
+    public int ItemCount => lines.Sum(line => line.Quantity);
+    public decimal Total => lines.Sum(line => line.Cost);
+
+    public void Add(OrderLine line)
+    {
+        if (line.Quantity < 1)
+            throw new ArgumentException("Order at least one.", nameof(line));
+
+        lines.Add(line);
+    }
+}
+```
+
+**Output**
+
+```text
+0 items, 0.00
+2 items, 6.00
+3 items, 8.50
+```
+
+The list of lines is private, so every line has to pass the check in `Add`. `readonly` means the field always refers to the same list, although the list itself can grow. The count and the total are calculated from the lines each time, so they can't disagree with them. In `{order.Total:0.00}`, the part after the colon asks for two decimal places.
+
+## Reproduce the bug
+
+Change `Price * Quantity` to `Price`. The last line now reads `3 items, 5.50` and the check fails. That's the receipt from the preface.
+
+Restore the calculation. Now change the quantity of the first line from 2 to 1. The total is 5.50 again and the check fails with the same message. This time the screen says `2 items`.
+
+The same wrong total had two causes. In the first case the order was recorded correctly and calculated wrongly. In the second it was recorded wrongly and calculated correctly. The item count told them apart. When a result looks wrong, find a second value that separates the possible explanations.
+
+## Finish the receipt
+
+1. Write a method that returns the whole receipt as a string, with one line per item and the total at the end. Check its result in a test.
+2. Reject a negative price. Verify that the order is unchanged after a rejected line.
+3. Add a discount as a `Func<decimal, decimal>` that is applied to the total. Test it with an empty order.
+4. Read lines such as `Coffee,3.00,2` from text. Decide what happens when a line can't be understood.
+5. Give a classmate a fresh order. Compare their paper trace against your program, one line at a time.
+
+You started with two lines of text. Now you can follow an order from its input through a calculation to the printed receipt, and tell which step needs fixing when the customer pays too little.

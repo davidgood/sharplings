@@ -1,0 +1,79 @@
+# Async and shared data
+
+A good barista starts the tea, then makes the coffee while the tea steeps. A program that waits for one job before starting the next wastes the same kind of time. Network requests and files involve a lot of waiting.
+
+```csharp
+static async Task<string> Brew(string drink, int milliseconds)
+{
+    await Task.Delay(milliseconds);
+    return $"{drink} ready";
+}
+
+Task<string> tea = Brew("Tea", 200);
+Task<string> coffee = Brew("Coffee", 100);
+Console.WriteLine("Both started");
+
+string[] drinks = await Task.WhenAll(tea, coffee);
+Console.WriteLine(string.Join(", ", drinks));
+```
+
+**Output**
+
+```text
+Both started
+Tea ready, Coffee ready
+```
+
+## Order now, collect later
+
+A `Task<string>` is a promise of a string that will arrive later. Calling `Brew` starts the work and returns that promise. `await` pauses this method until the task has finished, then gives you the result. While it waits, the thread is free to do something else.
+
+A method that uses `await` must be marked `async` and usually returns a task. In `Brew` you return an ordinary string, and `async` wraps it in a `Task<string>` for you.
+
+Both drinks were started before the first `await`, so the total time is about 200 milliseconds and not 300. `Task.WhenAll` keeps the results in the order of the tasks, even though the coffee finished first. Now write `string first = await Brew("Tea", 200);` followed by the same for coffee. Why does that take longer?
+
+## Failures arrive at the await
+
+If a task fails, its exception appears where you `await` it. A `try` block helps only if the `await` is inside it. A method that returns the task without awaiting it has already left its `try` block when the failure happens.
+
+Avoid reading `Result` or calling `Wait()` on a task. Both block the thread until the work is done, which is what `await` was made to avoid.
+
+## Share data carefully
+
+Two doors count visitors at the same time. Both read 41, each adds one, and each writes 42. We've lost a visitor.
+
+```csharp
+int visitors = 0;
+void Enter(int arrivals)
+{
+    for (int i = 0; i < arrivals; i++)
+        Interlocked.Increment(ref visitors);
+}
+
+Task front = Task.Run(() => Enter(30));
+Task back = Task.Run(() => Enter(12));
+await Task.WhenAll(front, back);
+Console.WriteLine(visitors);
+```
+
+**Output**
+
+```text
+42
+```
+
+`Task.Run` puts work on another thread, so both loops can run at the same moment. `visitors++` is really three steps: read, add and write. `Interlocked.Increment` performs them as one operation that can't be interrupted. Waiting for both tasks doesn't solve this problem. It only makes sure we don't print too early.
+
+If several tasks add items to one collection, use a type designed for it, such as `ConcurrentQueue<T>`. The order between tasks can vary, so check the contents after all of them finish. Often it's simpler to avoid sharing. Let each task return its own subtotal and add them up at the end.
+
+## Practice with Sharplings
+
+- `21_async/async1.cs` — Tell a promise from its result.
+- `21_async/async2.cs` — Start all the work before waiting for any of it.
+- `21_async/async3.cs` — Find the place where the failure appears.
+- `21_async/async4.cs` — Locate the shared read and write.
+- `21_async/async5.cs` — Follow each batch to its destination.
+
+## Take stock
+
+Waiting for work and protecting shared data are different problems. Would a single successful run of `visitors++` prove it correct?

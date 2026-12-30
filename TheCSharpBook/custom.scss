@@ -1,0 +1,82 @@
+/*-- scss:defaults --*/
+$body-bg: hsl(226, 23%, 11%);
+$body-color: #bcbdd0;
+$headings-color: $body-color;
+$headings-font-weight: 700;
+$link-color: #2b79a2;
+$link-hover-color: #58a6d0;
+$border-color: #2d334f;
+$sidebar-bg: #282d3f;
+$sidebar-fg: #c8c9db;
+$sidebar-hl: $link-color;
+
+$font-family-sans-serif: "Open Sans", sans-serif;
+$font-family-monospace: "Source Code Pro", Consolas, "Ubuntu Mono", Menlo, "DejaVu Sans Mono", monospace;
+$font-size-root: 16px;
+$line-height-base: 1.45;
+$code-color: #c5c8c6;
+$code-bg: transparent;
+
+// Match the editor's fenced code blocks.
+$code-block-bg: #2c2d30;
+$code-block-color: #cbc8c6;
+$code-block-font-size: 0.875rem;
+$code-block-bg-padding: 1rem;
+
+$web-font-path: "https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400;1,700&family=Source+Code+Pro:wght@400;600&display=swap";
+
+/*-- scss:rules --*/
+
+main.content {
+    h1 { font-size: 2rem; }
+    h2 { font-size: 1.5rem; border-bottom: none; }
+    h3 { font-size: 1.17rem; }
+
+    blockquote {
+        background: hsl(226, 15%, 17%);
+        border-left: 4px solid hsl(226, 15%, 22%);
+        color: inherit;
+        padding: 0.6em 1.2em;
+    }
+
+    table {
+        --bs-table-border-color: #{hsl(226, 23%, 16%)};
+        --bs-table-striped-bg: #{hsl(226, 23%, 14%)};
+    }
+
+    th { background-color: hsl(226, 23%, 31%); }
+
+    div.sourceCode, pre {
+        background-color: $code-block-bg;
+        color: $code-block-color;
+        border: none;
+        border-radius: 3px;
+    }
+
+    pre {
+        padding: $code-block-bg-padding;
+        font-size: $code-block-font-size;
+        line-height: 1.4;
+    }
+
+    pre > code.sourceCode > span {
+        line-height: inherit;
+    }
+
+    // Override Quarto's token styles only inside C# examples.
+    pre.csharp code {
+        color: $code-block-color;
+
+        span {
+            color: inherit;
+            font-weight: normal;
+            font-style: normal;
+        }
+
+        .kw, .dt, .cf, .im { color: #6a95eb; }
+        .dv, .bn, .fl, .cn { color: #da88ad; }
+        .st, .ch, .vs, .ss { color: #c9a26d; }
+        .co, .do { color: #91a18e; }
+        .interpolation { color: $code-block-color; }
+    }
+}

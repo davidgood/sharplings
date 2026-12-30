@@ -1,0 +1,59 @@
+# Strings
+
+A name comes in from the online order form with two extra spaces at either end. We want a tidy version for the cup and the original for our records. Can we keep both?
+
+```csharp
+string raw = "  Mina  ";
+string clean = raw.Trim();
+Console.WriteLine($"[{raw}]");
+Console.WriteLine(clean.ToUpperInvariant());
+Console.WriteLine(clean);
+```
+
+**Output**
+
+```text
+[  Mina  ]
+MINA
+Mina
+```
+
+## Follow the returned text
+
+Strings are *immutable*, which means they can't be changed. `Trim` returns the text without leading and trailing whitespace. The brackets expose the spaces still present in `raw`. `ToUpperInvariant` returns uppercase text and leaves `clean` alone, which explains the last line.
+
+Try replacing the second line with `raw.Trim(); string clean = raw;`. Ignoring the method's return value is legal. Look at what the program prints now. Whenever a string method seems to do nothing, check whether you kept its result.
+
+`Replace` works the same way. `"tea, tea".Replace("tea", "milk")` returns `"milk, milk"`. It replaces every occurrence.
+
+## Take text apart and put it together
+
+A string is a sequence of characters. `clean[0]` is the `char` `'M'`, and `clean[1..]` is the string `"ina"`. In the other direction, `new string(letters)` builds a string from a `char[]` called `letters`.
+
+Longer pieces are often separated by a symbol. `Split` cuts at that symbol and `string.Join` glues pieces together.
+
+```csharp
+string line = "milk;sugar;tea";
+string[] items = line.Split(';');
+Console.WriteLine(items.Length);
+Console.WriteLine(string.Join(" + ", items));
+```
+
+**Output**
+
+```text
+3
+milk + sugar + tea
+```
+
+Add a semicolon to the end of `line`. The length becomes 4, because `Split` finds an empty piece after the last separator.
+
+## Practice with Sharplings
+
+- `11_strings/strings1.cs` — Identify the element type in the input array.
+- `11_strings/strings2.cs` — Trace each method's returned string.
+- `11_strings/strings3.cs` — Choose where to cut and what to put between the pieces.
+
+## Take stock
+
+Strings keep their contents. How would you greet a customer as "Mina" if they typed "  mINA "?

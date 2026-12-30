@@ -1,0 +1,5 @@
+# Optional LaTeX build for systems with TeX installed:
+# quarto render --profile latex --to pdf
+format:
+  pdf:
+    documentclass: scrreprt

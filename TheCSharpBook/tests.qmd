@@ -1,0 +1,61 @@
+# Tests that catch mistakes
+
+A customer reports that the tea timer rings one second early. Testing it only at the start won't catch that mistake. We need examples close to the instant the timer runs out.
+
+```csharp
+static bool Rings(int seconds)
+{
+    if (seconds < 0)
+        throw new ArgumentOutOfRangeException(nameof(seconds));
+    return seconds == 0;
+}
+
+if (Rings(1)) throw new Exception("Rang early");
+if (!Rings(0)) throw new Exception("Didn't ring");
+
+bool rejected = false;
+try
+{
+    Rings(-1);
+}
+catch (ArgumentOutOfRangeException)
+{
+    rejected = true;
+}
+if (!rejected) throw new Exception("Accepted negative time");
+Console.WriteLine("Timer checks passed");
+```
+
+**Output**
+
+```text
+Timer checks passed
+```
+
+## Make the test earn your trust
+
+A test supplies an input, observes behavior and compares it with a stated expectation. Here `throw` stops the program when a check fails.
+
+Replace `seconds == 0` with `seconds <= 1`. Run the program. Which check fails first? Restore the original condition before continuing. Deliberately introducing a bug is a way to find out whether your test can see it.
+
+Work out the expected value yourself. A test that compares a method with its own result passes even when the method is wrong.
+
+## Check the failure path
+
+Notice where the final `if` sits. The test should fail if the method accepts a negative number. It should also fail if a different exception escapes. Catching every exception around the entire test could mistake a bug in the test itself for success.
+
+For a method with several arguments, vary one invalid argument at a time. Otherwise you might think you tested a negative width when it was a negative height that actually triggered the exception.
+
+## Beyond the exercises
+
+Real projects keep tests in a separate project and use a framework to find and run them. With xUnit, the first check would be a method marked `[Fact]` that calls `Assert.False(Rings(1));`. The command `dotnet test` runs them all and lists the failures. The thinking stays the same.
+
+## Practice with Sharplings
+
+- `18_tests/tests1.cs` — Read the failure condition aloud.
+- `18_tests/tests2.cs` — Compute the expected sequence independently.
+- `18_tests/tests3.cs` — Isolate each invalid argument.
+
+## Take stock
+
+A useful test distinguishes correct behavior from a plausible mistake. If the timer skipped straight from two seconds to zero, which part of the system would these tests leave untested?

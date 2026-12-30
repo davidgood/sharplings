@@ -1,0 +1,72 @@
+# Null safety
+
+A customer who hasn't paid yet hasn't decided about a tip. A customer who paid and left nothing has decided. If we store zero for both, how will the waiter tell the difference?
+
+```csharp
+static string Describe(int? tip)
+{
+    if (tip is int amount)
+    {
+        return $"Tip: {amount}";
+    }
+    return "Not paid yet";
+}
+
+Console.WriteLine(Describe(null));
+Console.WriteLine(Describe(0));
+```
+
+**Output**
+
+```text
+Not paid yet
+Tip: 0
+```
+
+## Give absence a representation
+
+An `int?` holds either an integer or `null`, which represents absence. The pattern `tip is int amount` does two jobs. It checks for a value and names that value `amount` inside the successful branch. There, `amount` is an ordinary integer.
+
+For reference types, `string?` tells the compiler to expect a possible null. The empty string `""` is a real string with length zero. It isn't null.
+
+Reading a member of null, such as the length of a missing name, throws a `NullReferenceException`. It is one of the most common crashes in C#. The compiler warns you when it sees the risk, so read those warnings.
+
+## Ask safely, then choose a fallback
+
+Two operators handle the usual cases in very little space.
+
+```csharp
+string? name = null;
+int? length = name?.Length;
+Console.WriteLine(length is null);
+Console.WriteLine(length ?? 0);
+Console.WriteLine($"Order for {name ?? "guest"}");
+```
+
+**Output**
+
+```text
+True
+0
+Order for guest
+```
+
+`name?.Length` reads the length only if there is a name. Otherwise the whole expression is null. `??` supplies a replacement when its left side is null. Give `name` a value and predict all three lines.
+
+A fallback is a decision about what missing information means. Printing "guest" is harmless. Treating an unknown tip as zero may not be.
+
+## Try before you take
+
+Many methods report absence with a Boolean. A stack stores items with the most recent on top. `stack.TryPop(out var item)` removes the top item if there is one and tells you whether it succeeded. Used as the condition of a `while` loop, it processes a stack until it is empty.
+
+## Practice with Sharplings
+
+- `14_null_safety/null_safety1.cs` — Separate invalid input from a valid zero.
+- `14_null_safety/null_safety2.cs` — Identify the type inside the successful branch.
+- `14_null_safety/null_safety3.cs` — Choose a replacement for a missing value.
+- `14_null_safety/null_safety4.cs` — Find the step of the chain that can be null.
+- `14_null_safety/null_safety5.cs` — Check each operation before using its result.
+
+## Take stock
+
+Absence deserves a distinct representation when zero has meaning. If the receipt shows a dash for a missing tip, where should the dash enter the program?

@@ -10,10 +10,9 @@ public class if1
 
     public static void Main()
     {
-
-
         // Keep these checks intact.
-        if (!(Bigger(10, 8) == 10 && Bigger(32, 42) == 42 && Bigger(42, 42) == 42))
-            throw new Exception("Check failed: Bigger(10, 8) == 10 && Bigger(32, 42) == 42 && Bigger(42, 42) == 42");
+        Check.Equal(10, Bigger(10, 8));
+        Check.Equal(42, Bigger(32, 42));
+        Check.Equal(42, Bigger(42, 42));
     }
 }

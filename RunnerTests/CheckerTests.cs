@@ -5,7 +5,7 @@ using Spectre.Console;
 
 namespace RunnerTests;
 
-public sealed class CheckerTests {
+public sealed class CompilerTests {
   [Theory]
   [InlineData(0, "anything", null, true)]
   [InlineData(1, "anything", null, false)]
@@ -21,7 +21,7 @@ public sealed class CheckerTests {
   [InlineData(0, "", "", true)]
   public void ValidateOutput_ExitCodeAndExpectedText_DetermineResult(
       int exitCode, string actual, string? expected, bool passes) {
-    var checker = new Checker();
+    var checker = new Compiler();
     var expectation = expected is null ? Option<string>.None : new Option<string>(expected);
 
     checker.ValidateOutput(exitCode, actual, expectation).Passed.Should().Be(passes);
@@ -31,7 +31,7 @@ public sealed class CheckerTests {
   public void PrintResult_Mismatch_PrintsExpectedValueLiterally() {
     using var output = new StringWriter();
     var display = new SpectreRunnerDisplay(AnsiConsole.Create(new AnsiConsoleSettings { Out = new AnsiConsoleOutput(output) }));
-    var result = new Checker().ValidateOutput(0, "wrong", new Option<string>("[hello] {0}"));
+    var result = new Compiler().ValidateOutput(0, "wrong", new Option<string>("[hello] {0}"));
 
     result.Status.Should().Be(CheckStatus.OutputMismatch);
     display.PrintResult(new Exercise { Path = "example.cs", Hint = "" }, result);
@@ -45,7 +45,7 @@ public sealed class CheckerTests {
   public void PrintResult_Passed_PreservesProgramOutput(string actual) {
     using var output = new StringWriter();
     var console = AnsiConsole.Create(new AnsiConsoleSettings { Out = new AnsiConsoleOutput(output) });
-    var result = new Checker().ValidateOutput(0, actual, Option<string>.None);
+    var result = new Compiler().ValidateOutput(0, actual, Option<string>.None);
 
     new SpectreRunnerDisplay(console).PrintResult(new Exercise { Path = "a.cs", Hint = "" }, result);
 
@@ -59,7 +59,7 @@ public sealed class CheckerTests {
       string path, string source, string diagnostic) {
     var exercise = new Exercise { Path = path, Hint = "" };
 
-    var result = await new Checker().Compile(exercise, path, source);
+    var result = await new Compiler().Compile(exercise, path, source);
 
     result.Status.Should().Be(CheckStatus.CompilationFailed);
     result.Diagnostics.Should().Contain(d => d.Id == diagnostic && d.IsError && d.Source!.Line == 1);
@@ -70,7 +70,7 @@ public sealed class CheckerTests {
     var exercise = new Exercise { Path = "a.cs", Hint = "" };
     const string source = "// before\r\n\tConsole.WriteLine(missing);\r\n// after";
 
-    var result = await new Checker().Compile(exercise, exercise.Path, source);
+    var result = await new Compiler().Compile(exercise, exercise.Path, source);
 
     var diagnostic = result.Diagnostics.Should().ContainSingle().Which;
     diagnostic.Id.Should().Be("CS0103");
@@ -82,7 +82,7 @@ public sealed class CheckerTests {
   public async Task Compile_EmptySource_DoesNotInventASourceLocation() {
     var exercise = new Exercise { Path = "empty.cs", Hint = "" };
 
-    var result = await new Checker().Compile(exercise, exercise.Path, "");
+    var result = await new Compiler().Compile(exercise, exercise.Path, "");
 
     result.Diagnostics.Should().Contain(d => d.Id == "CS5001" && d.Source == null);
   }
@@ -109,7 +109,7 @@ public sealed class CheckerTests {
     var exercise = new Exercise { Path = "last.cs", Hint = "" };
     const string source = "Console.WriteLine(1)";
 
-    var result = await new Checker().Compile(exercise, exercise.Path, source);
+    var result = await new Compiler().Compile(exercise, exercise.Path, source);
 
     var error = result.Diagnostics.Should().ContainSingle(d => d.Id == "CS1002").Which;
     var lines = new DiagnosticRenderer().Lines([error], exercise.Path, 80).ToArray();

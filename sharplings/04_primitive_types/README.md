@@ -1,6 +1,6 @@
-# Primitive types and tuples
+# Basic types and tuples
 
-Compare bool and char, then try arrays, ranges and tuples. Array indices start at zero. A range includes its first index and excludes its end.
+Work with bool, char, numbers, arrays, ranges and tuples. Array indices start at zero. Dividing one int by another drops the fraction, and decimal is the right type for money.
 
 ## Exercise order
 
@@ -10,3 +10,5 @@ Compare bool and char, then try arrays, ranges and tuples. Array indices start a
 4. `primitive_types4.cs`
 5. `primitive_types5.cs`
 6. `primitive_types6.cs`
+7. `primitive_types7.cs`
+8. `primitive_types8.cs`

@@ -13,12 +13,10 @@ public class if3
 
     public static void Main()
     {
-
-
         // Keep these checks intact.
-        if (!(Habitat("gopher") == "Burrow" && Habitat("snake") == "Desert"))
-            throw new Exception("Check failed: Habitat(\"gopher\") == \"Burrow\" && Habitat(\"snake\") == \"Desert\"");
-        if (!(Habitat("crab") == "Beach" && Habitat("dinosaur") == "Unknown"))
-            throw new Exception("Check failed: Habitat(\"crab\") == \"Beach\" && Habitat(\"dinosaur\") == \"Unknown\"");
+        Check.Equal("Burrow", Habitat("gopher"));
+        Check.Equal("Desert", Habitat("snake"));
+        Check.Equal("Beach", Habitat("crab"));
+        Check.Equal("Unknown", Habitat("dinosaur"));
     }
 }

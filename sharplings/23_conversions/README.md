@@ -1,11 +1,10 @@
 # Conversions
 
-Distinguish a numeric cast from parsing, a fallible conversion and a view into existing storage. Validate ranges before narrowing integers.
+Casting a number, parsing text and converting between your own types are different jobs. Check that a value fits before you convert it.
 
 ## Exercise order
 
-1. `using_as.cs`
-2. `from_into.cs`
-3. `from_str.cs`
-4. `try_from_into.cs`
-5. `as_ref_mut.cs`
+1. `conversions1.cs`
+2. `conversions2.cs`
+3. `conversions3.cs`
+4. `conversions4.cs`

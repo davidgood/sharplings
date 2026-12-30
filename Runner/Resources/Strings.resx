@@ -129,6 +129,16 @@
   <data name="BackCommand" xml:space="preserve">
     <value>[bold yellow](b)[/]:back / </value>
   </data>
+  <data name="CheckFailed" xml:space="preserve">
+    <value>Check failed: {0}
+  Expected: {1}
+  Actual:   {2}</value>
+    <comment>{0} is the code that was checked. {1} and {2} are values. Keep the two values aligned.</comment>
+  </data>
+  <data name="CheckNoException" xml:space="preserve">
+    <value>no exception</value>
+    <comment>Shown as the actual value in CheckFailed when an exception was expected but none was thrown.</comment>
+  </data>
   <data name="Checking" xml:space="preserve">
     <value>Checking…</value>
   </data>

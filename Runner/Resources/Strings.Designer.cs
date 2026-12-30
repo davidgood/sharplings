@@ -63,6 +63,18 @@ namespace Runner.Resources {
             }
         }
         
+        internal static string CheckFailed {
+            get {
+                return ResourceManager.GetString("CheckFailed", resourceCulture);
+            }
+        }
+        
+        internal static string CheckNoException {
+            get {
+                return ResourceManager.GetString("CheckNoException", resourceCulture);
+            }
+        }
+        
         internal static string Checking {
             get {
                 return ResourceManager.GetString("Checking", resourceCulture);

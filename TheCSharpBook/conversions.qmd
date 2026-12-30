@@ -1,0 +1,69 @@
+# Conversions
+
+The milk tank reports 2.75 liters. The order form wants a whole number. Should we order two or three? The computer will happily do either, so we have to say which.
+
+```csharp
+double liters = 2.75;
+Console.WriteLine((int)liters);
+Console.WriteLine((int)Math.Round(liters));
+
+int cups = 300;
+Console.WriteLine((byte)cups);
+```
+
+**Output**
+
+```text
+2
+3
+44
+```
+
+## Convert deliberately
+
+Every `int` fits in a `double`, so C# converts in that direction without asking. The other way can lose information, and the compiler insists on a *cast*. The cast to `int` drops everything after the decimal point. `Math.Round` finds the nearest whole number but still returns a `double`, so it needs a cast as well.
+
+Try rounding 2.5. You get 2, because `Math.Round` sends an exact half to the nearest *even* number. For the rule most people learn in school, pass `MidpointRounding.AwayFromZero` as a second argument.
+
+The last line is worse. A `byte` holds numbers from 0 to 255, and 300 doesn't fit. The cast didn't fail. It kept the part that fits and threw the rest away. Check the range before you cast. If you write `checked((byte)cups)`, the program throws an `OverflowException` instead.
+
+## Parse a record
+
+Casting converts a number. Parsing interprets text according to a format. For a simple comma-separated pair, `text.Split(',')` gives you fields. Check the field count before indexing, then validate each field.
+
+Your own types can follow the pattern of `int.TryParse`. Give the type a static `TryParse` method that returns a Boolean and passes the result back through an `out` parameter. Callers already know how to use it.
+
+## Convert between your own types
+
+A type can define how it converts to another.
+
+```csharp
+Milliliters small = new Liters(0.25);
+Console.WriteLine(small.Amount);
+
+record struct Milliliters(double Amount);
+record struct Liters(double Amount)
+{
+    public static implicit operator Milliliters(Liters value)
+        => new Milliliters(value.Amount * 1000);
+}
+```
+
+**Output**
+
+```text
+250
+```
+
+The assignment has a `Liters` on the right and a `Milliliters` on the left. The compiler finds the operator and calls it. Because an implicit conversion is invisible at the call site, reserve it for conversions that can't fail or lose information. Declare the operator `explicit` if the caller should have to write a cast.
+
+## Practice with Sharplings
+
+- `23_conversions/conversions1.cs` — Choose between cutting off and rounding.
+- `23_conversions/conversions2.cs` — Try too few and too many fields.
+- `23_conversions/conversions3.cs` — Test both endpoints and their nearest invalid neighbors.
+- `23_conversions/conversions4.cs` — Follow a value through the operator.
+
+## Take stock
+
+Conversions have consequences for precision and range. The café sells 7 muffins in 2 days. What does each of `7 / 2`, `7 / 2.0` and `(int)(7 / 2.0)` give you?

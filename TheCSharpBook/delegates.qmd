@@ -1,0 +1,68 @@
+# Delegates and lambdas
+
+The café has a student discount and a happy hour. Each one is a small calculation, and next month there will be others. We'd like to write the price list once and hand it whichever rule applies today.
+
+```csharp
+static void PrintPrices(int[] prices, Func<int, int> rule)
+{
+    foreach (int price in prices)
+        Console.WriteLine(rule(price));
+}
+
+static int HalfPrice(int price) => price / 2;
+
+PrintPrices([4, 6], price => price - 1);
+PrintPrices([4, 6], HalfPrice);
+```
+
+**Output**
+
+```text
+3
+5
+2
+3
+```
+
+## Store a call for later
+
+A *delegate* is a value that refers to a method. The parameter `rule` holds one, and the parentheses in `rule(price)` make the call. Its type tells you how. `Func<int, int>` takes an integer and returns an integer. The last type is always the result. `Func<string, bool>` takes a string and returns a Boolean.
+
+A method that returns nothing has the type `Action`. `Action ring = () => Console.WriteLine("Ding");` stores one without running it. The bell rings only when you write `ring();`.
+
+## Write a method where you need it
+
+`price => price - 1` is a *lambda*, a method without a name. The parameter is on the left and the result on the right. The compiler takes the types from `Func<int, int>`. Two parameters need parentheses, as in `(a, b) => a + b`.
+
+The second call passes an ordinary method by name. `HalfPrice` without parentheses means the method itself. `HalfPrice(4)` would mean its result, which is a number and not a rule. Try it and read the diagnostic.
+
+## Remember what's outside
+
+A lambda can use the variables around it, and it sees their current values.
+
+```csharp
+int served = 0;
+Action serve = () => served++;
+serve();
+serve();
+Console.WriteLine(served);
+```
+
+**Output**
+
+```text
+2
+```
+
+The lambda didn't copy `served`. It keeps using the variable itself, even if the method that declared it has returned. This is called a *closure*.
+
+## Practice with Sharplings
+
+- `19_delegates/delegates1.cs` — Tell naming a method from calling it.
+- `19_delegates/delegates2.cs` — Read the parameter and result from the type.
+- `19_delegates/delegates3.cs` — Find where the caller's rule should run.
+- `19_delegates/delegates4.cs` — Follow a variable that outlives its method.
+
+## Take stock
+
+A delegate lets a method leave one decision to its caller. How would you print the prices unchanged using the same `PrintPrices`?

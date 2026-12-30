@@ -1,0 +1,40 @@
+# Generics
+
+One shelf label shows a price in whole dollars and another shows a name. Both have a position on the shelf. We could write two nearly identical types, or we could describe exactly which part varies.
+
+```csharp
+var price = new Label<int>(2, 45);
+var name = new Label<string>(2, "Oat milk");
+Console.WriteLine(price.Value + 1);
+Console.WriteLine(name.Value.Length);
+
+record Label<T>(int Position, T Value);
+```
+
+**Output**
+
+```text
+46
+8
+```
+
+## Substitute a type by hand
+
+The angle brackets introduce a *type parameter*. In `Label<int>`, replace every `T` in the declaration with `int`. The constructor accepts two integers and the `Value` property gives back an integer. Repeat with `string`. The position stays an integer in both versions.
+
+Try `new Label<int>(2, "45")`. Although those digits look like a number to us, the quotes make them text. The compiler checks that the argument matches the selected type before allowing a label into our program.
+
+## Keep the promise small
+
+You've already used this idea with `List<int>`. Its `Add` operation expects the same element type as its indexer returns. A generic method can make a similar promise with `static T First<T>(T[] items) => items[0];`. Given an array of strings, the compiler can infer `T` from the argument.
+
+This method still fails on an empty array. A type parameter describes the elements. It says nothing about how many there are. A separate check must establish that fact.
+
+## Practice with Sharplings
+
+- `16_generics/generics1.cs` — Follow the element type from construction to insertion.
+- `16_generics/generics2.cs` — Identify which property changes type between calls.
+
+## Take stock
+
+A type parameter connects input and output types. Which member of `Label<T>` can you always add one to, regardless of `T`?

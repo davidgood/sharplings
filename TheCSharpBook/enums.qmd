@@ -1,0 +1,53 @@
+# Enums and messages
+
+The kitchen screen shows two kinds of news. An order needs an item and a size. The closing bell needs neither. How can one list hold both?
+
+```csharp
+Message[] news = [new NewOrder("Latte", Size.Large), new Closing()];
+foreach (Message message in news)
+{
+    switch (message)
+    {
+        case NewOrder order:
+            Console.WriteLine($"{order.Size} {order.Item}");
+            break;
+        case Closing:
+            Console.WriteLine("Kitchen closed");
+            break;
+    }
+}
+
+enum Size { Small, Large }
+abstract record Message;
+record NewOrder(string Item, Size Size) : Message;
+record Closing : Message;
+```
+
+**Output**
+
+```text
+Large Latte
+Kitchen closed
+```
+
+## Two kinds of choice
+
+An `enum` gives names to a fixed set of choices. Using `Size` helps the compiler catch a mix-up such as a misspelled string. An enum member is only a name. It has no space for a different item on each order.
+
+When each choice needs its own data, use a record for each. The colon after `NewOrder(...)` says a new order is a kind of `Message`. `abstract` prevents us from constructing a plain `Message`. We can still use `Message` as the element type because both records derive from it.
+
+## Open one message at a time
+
+The type pattern `case NewOrder order:` asks whether this message is a new order. On success, it gives us a variable named `order` with access to its properties. `break` leaves the switch and the loop advances.
+
+Add another kind of message to the array and omit its case. A switch statement can silently skip an unhandled value. A `default` case that reports an unexpected message makes omissions easier to spot.
+
+## Practice with Sharplings
+
+- `10_enums/enums1.cs` — Find the set of named choices.
+- `10_enums/enums2.cs` — Identify what data travels with each message.
+- `10_enums/enums3.cs` — Track which state changes after each case.
+
+## Take stock
+
+An enum names choices and derived records can attach different data to each choice. What information would you put in a message about a cancelled order?

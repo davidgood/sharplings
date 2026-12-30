@@ -1,0 +1,73 @@
+# Variables
+
+The café opens and nothing has been sold yet. We'll need to remember two numbers, one for coffees and one for teas, even though they happen to be equal. A *variable* gives each value a name.
+
+Read the first line aloud as "declare a whole number called coffees and start it at zero." That's a declaration with an initial value. Find the line where the count changes.
+
+```csharp
+int coffees = 0;
+int teas = 0;
+const int largeOrder = 3;
+
+coffees = coffees + largeOrder;
+Console.WriteLine($"Coffees {coffees}, Teas {teas}");
+```
+
+**Output**
+
+```text
+Coffees 3, Teas 0
+```
+
+## Read the right side first
+
+Break `int coffees = 0;` into pieces. The type is `int`, the name is `coffees`, and the initial value is `0`. The semicolon tells the compiler where the declaration ends. Names are case-sensitive, so `Coffees` and `coffees` would identify different things.
+
+In algebra, `coffees = coffees + 3` would be a puzzle. In C#, `=` means assignment. First read the old value of `coffees`, add three, then store the result back in `coffees`. The value of `teas` never enters that calculation.
+
+The `$` before the opening quote lets us insert the values of expressions between braces. This is *string interpolation*. Print the same line before the assignment. Why does it show a different count?
+
+## What can change?
+
+The type `int` tells the compiler what kind of value the variable holds. Replace `int teas = 0;` with `var teas = 0;`. The compiler infers `int` from the initial value. An assignment like `teas = "two";` still fails. Type inference saves typing while keeping the type fixed.
+
+A local variable declared as `int teas;` has a name and a type. Try reading it before giving it a value. You'll get `CS0165`. Even if you expect zero, the compiler needs proof that every path to that read assigned a value.
+
+A `const` declaration fixes a value at compile time. The size of a large order stays fixed while the count changes. Try assigning a different value to `largeOrder` and read the diagnostic.
+
+## Where does a name exist?
+
+A variable inside a method is a *local*. It exists from its declaration to the closing brace of the block around it. This region is its *scope*. Two statements in different blocks can see the same variable only if it was declared in a block that encloses both.
+
+```csharp
+int total = 0;
+{
+    int refill = 2;
+    total = total + refill;
+}
+Console.WriteLine(total);
+```
+
+**Output**
+
+```text
+2
+```
+
+Change the last line to print `refill`. The compiler reports `CS0103` because the name ended with its block. `total` was declared outside, so it survives.
+
+A variable declared directly inside a class is a *field*. If a local hides a static field called `coffees` on a class called `Till`, `Till.coffees` still identifies the field. Declaring a second local with the same name in the same block is an error.
+
+## Practice with Sharplings
+
+- `01_variables/variables1.cs` — Find the first use of an unknown name.
+- `01_variables/variables2.cs` — Trace the comparison with two initial values.
+- `01_variables/variables3.cs` — Identify every read before assignment.
+- `01_variables/variables4.cs` — Decide which value must change.
+- `01_variables/variables5.cs` — Distinguish the class field from the local.
+- `01_variables/variables6.cs` — Identify the type of the fixed value.
+- `01_variables/variables7.cs` — Find the block that encloses both uses.
+
+## Take stock
+
+Assignment replaces the value held by a variable. Add two more large orders. What happens if you accidentally write `coffees = largeOrder` each time?

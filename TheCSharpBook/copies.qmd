@@ -1,0 +1,57 @@
+# Values and references
+
+A regular keeps an open tab. The waiter wants to try out a change without touching the official record. Is giving the list a second name enough?
+
+Draw one box for each list created below. Draw an arrow from each variable to the box it refers to.
+
+```csharp
+List<string> tab = ["Tea", "Bagel"];
+var draft = tab;
+var backup = new List<string>(tab);
+draft.Add("Juice");
+Console.WriteLine(tab.Count);
+Console.WriteLine(backup.Count);
+draft = [];
+Console.WriteLine(tab.Count);
+```
+
+**Output**
+
+```text
+3
+2
+3
+```
+
+## What did assignment copy?
+
+A list is an object. The value in `tab` is a *reference* to that object. Assignment copies the reference. After the second line, two arrows point to one list. These names are *aliases*. Calling `Add` changes the object both arrows reach.
+
+An `int` works differently. The variable holds the number itself, so assigning it gives you an independent copy. Types that behave like `int` are called *value types*. Types that behave like a list are called *reference types*.
+
+The constructor creates another list and copies the elements. If the elements were lists themselves, the inner lists would still be shared. This is called a *shallow copy*.
+
+The final assignment moves just the `draft` arrow to a new empty list. It leaves the original three entries in place.
+
+## What can a method change?
+
+Ordinary parameters receive a copy of an argument's value, including when that value is a reference. A method taking `List<string> items` can call `items.Add("Scone")`, and the caller will see the scone. Assigning `items = [];` only replaces the method's own copy of the reference.
+
+A parameter declared `ref List<string> items` gives the method access to the caller's variable itself. The caller must agree by writing `Reset(ref tab)`. A parameter of type `IReadOnlyList<string>` exposes reading and indexing without an `Add` operation. Other aliases can still change the list.
+
+## Sharing on purpose
+
+Aliases aren't always a mistake. If every waiter should see the same tab, give each of them a reference to the one list. Creating a new list for each waiter would give you several tabs that slowly drift apart. Count how often `new` runs and you know how many objects exist.
+
+## Practice with Sharplings
+
+- `07_references/references1.cs` — Inspect the operations exposed by the parameter type.
+- `07_references/references2.cs` — Draw the two lists you want to end up with.
+- `07_references/references3.cs` — Mark where a caller variable must be replaced.
+- `07_references/references4.cs` — Count objects as well as names.
+- `07_references/references5.cs` — Compare each call with its declaration.
+- `07_references/references6.cs` — Count how many times `new` runs.
+
+## Take stock
+
+Every ordinary assignment copies a value. For a list, that value is a reference. Which line would you change to keep the waiter's draft private?

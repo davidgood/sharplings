@@ -1,0 +1,65 @@
+# Foreword {.unnumbered}
+
+I'm a professor, and I teach Intro to OOP I and II. Most of those students are freshmen, and some of them have never 
+written a line of code. Before we can talk about designing with objects, they need to be comfortable with variables, 
+methods, loops and a compiler that complains. Sharplings and this book are how I help them get there.
+
+Everything here is meant to be used both in and out of class. We can work through an exercise together during 
+a lecture, and you can pick up at the next one that night at your kitchen table. The runner checks your work as you 
+save, so you don't have to wait for me to find out whether something works. Go at your own pace, break things 
+and try again.
+
+If you aren't one of my students, you're welcome here too. This book is a companion to Sharplings and nothing in 
+the book depends on being in my classroom.  I designed it with my students in mind, but in the spirit of Rustlings, 
+so anyone can learn C#.  It is not a comprehensive book on C# or .NET.  It doesn't pretend to be.  For example, the 
+book shows you how inheritance works, but not when to use it and when to choose composition instead.  That's where 
+the classroom instruction comes in.
+
+If you're another instructor, please let me know how you're using this.  I'd love to hear how it goes.
+
+## Why C#?
+
+I could have picked Java, Python, C++ or something else. They're all good languages, and I hope you'll learn more 
+than one. I picked C# for a few reasons.  I have 20+ years of industry experience with C# and .NET, from 
+the first release of .NET in 2002 through modern cross-platform .NET.  In that time, I've watched it evolve from 
+a Java clone in the early days to a rich modern language with the support of a vast .NET ecosystem.  Here's what else 
+tipped the scale:
+
+- **It keeps moving.** A new version arrives every year, and C# tends to pick up new language features faster than Java does. Records, pattern matching and null safety all get a chapter in this book.
+- **It's open source.** The compiler, the runtime and the libraries are developed in public. When you get curious about how something works, you can go and read it.
+- **It runs everywhere.** You can use Windows, macOS or Linux. I built Sharplings on Linux.
+- **It catches mistakes early.** Python lets you start with less ceremony, but many type mistakes only show up when the program runs. The C# compiler reports them before then, which is a real help while you're learning.
+- **It takes encapsulation seriously.** In Python, private and protected are mostly naming conventions. In C#, the compiler enforces them.
+- **It lets you concentrate on objects.** C++ is powerful, but it asks you to think about managing memory early on. In C#, the runtime handles most of that, so we can spend our time on classes, interfaces and design.
+- **It goes places.** People use C# for websites, games, desktop and mobile apps, and cloud services. What you learn here will be useful after the course ends.
+
+The ideas matter more than the language. Once you understand classes, interfaces and references in C#, you'll recognize them elsewhere.
+
+## Why metric?
+
+When this book measures something, it uses metric units. The café's milk comes in liters and milliliters, not gallons 
+and fluid ounces. If you grew up with imperial or US customary units, that may feel odd at first.
+
+Most of the world uses metric, and so does nearly all of science and engineering. You'll meet it in your other courses 
+and probably in your job. It also keeps the arithmetic out of the way. There are 1,000 milliliters in a liter, but 
+128 fluid ounces in a US gallon. I'd rather you spend your effort on the C#.  (Plus, it makes the calculations feel
+bigger :) )
+
+Units matter in software, too. In 1999, NASA lost the Mars Climate Orbiter because one piece of software produced 
+values in pound-force seconds and another expected newton-seconds. Both sides were just passing numbers, and a number 
+doesn't know its own unit. Later, in [Conversions](conversions.qmd), you'll see how to give units their own types so the compiler 
+can help you keep them straight.  (I cover this one in class when we talk 
+about famous software engineering mistakes.)
+
+## Help make it better
+
+Sharplings is inspired by [Rustlings](https://github.com/rust-lang/rustlings), and the book follows in the spirit of *The Rust Programming Language*. 
+Both show how much a community can do for people learning a language.
+
+I welcome contributions. If you find a typo, a confusing explanation, a hint that doesn't help or an exercise 
+that could be better, open an issue or a pull request in the [Sharplings repository](https://github.com/davidgood/sharplings). That includes you, 
+students. If something confused you, it probably confused someone else, and you're in the best position to tell 
+me where.
+
+
+David Good

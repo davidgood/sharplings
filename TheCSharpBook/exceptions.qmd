@@ -1,0 +1,113 @@
+# Exceptions
+
+Someone types a quantity into the order form. The text might not be a number at all. It could also be a number the kitchen won't accept. Telling the customer which happened saves a second guess.
+
+```csharp
+static string CheckQuantity(string text)
+{
+    if (!int.TryParse(text, out int quantity))
+        return "Enter a whole number";
+    if (quantity < 1 || quantity > 20)
+        return "Choose a number from 1 to 20";
+    return $"Ordering {quantity}";
+}
+
+foreach (string entry in new[] { "two", "100", "3" })
+    Console.WriteLine(CheckQuantity(entry));
+```
+
+**Output**
+
+```text
+Enter a whole number
+Choose a number from 1 to 20
+Ordering 3
+```
+
+## Expect ordinary mistakes
+
+People mistype numbers every day. For failures like that, C# offers methods whose names start with `Try`. They return `true` or `false` and hand the result back through an `out` parameter. When `TryParse` fails, the early return stops us from using a quantity that means nothing.
+
+The second check answers a different question. A hundred is a perfectly good integer. It just isn't a sensible order.
+
+## Report what should never happen
+
+Some failures mean the calling code made a mistake. A method that can't do its job *throws* an exception. The exception interrupts normal execution and travels back through the callers until a matching `catch` handles it. If nobody does, the program stops.
+
+```csharp
+static void Brew(int cups)
+{
+    if (cups < 1) throw new ArgumentOutOfRangeException(nameof(cups));
+    Console.WriteLine($"Brewing {cups}");
+}
+
+try
+{
+    Brew(0);
+    Console.WriteLine("Served");
+}
+catch (ArgumentOutOfRangeException problem)
+{
+    Console.WriteLine($"Check the value of {problem.ParamName}");
+}
+finally
+{
+    Console.WriteLine("Machine off");
+}
+```
+
+**Output**
+
+```text
+Check the value of cups
+Machine off
+```
+
+"Served" never appears, because `Brew` didn't return normally. The `finally` block runs whether or not something went wrong. Change the argument to 2 and trace the program again.
+
+Catch a specific exception you can handle. `int.Parse("two")` throws a `FormatException`, and a number too large for `int` causes an `OverflowException`. A `try` can have a separate `catch` for each. A single `catch (Exception)` would also swallow bugs you didn't expect.
+
+## Clean up with using
+
+Files and network connections must be closed when you're done, even after an exception. Such types have a `Dispose` method. Instead of calling it in a `finally` block yourself, write `using (var file = File.OpenText("menu.txt")) { ... }`. When the block ends, for any reason, the file is closed.
+
+## Name your own problem
+
+When callers need to recognize one particular failure, give it a type of its own. An exception is a class that inherits from `Exception`.
+
+```csharp
+try
+{
+    throw new MachineBrokenException("No steam");
+}
+catch (MachineBrokenException problem)
+{
+    Console.WriteLine(problem.Message);
+}
+
+class MachineBrokenException : Exception
+{
+    public MachineBrokenException(string message) : base(message) { }
+}
+```
+
+**Output**
+
+```text
+No steam
+```
+
+`base(message)` passes the text to the constructor of `Exception`, which stores it in `Message`.
+
+## Practice with Sharplings
+
+- `15_exceptions/exceptions1.cs` — Identify the exception for malformed text.
+- `15_exceptions/exceptions2.cs` — Check whether parsing succeeded.
+- `15_exceptions/exceptions3.cs` — Refuse a bad argument before using it.
+- `15_exceptions/exceptions4.cs` — Give each kind of failure its own handler.
+- `15_exceptions/exceptions5.cs` — Clean up on every path out of the method.
+- `15_exceptions/exceptions6.cs` — Define an exception that carries a message.
+
+## Take stock
+
+Use `Try` methods for failures you expect and exceptions for those you don't. Which branch of `CheckQuantity` handles a string of fifty nines? Would its message help the customer?

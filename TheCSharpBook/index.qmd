@@ -1,0 +1,17 @@
+# Preface {.unnumbered}
+
+A customer orders two coffees and a muffin. Coffee costs 3.00 and a muffin costs 2.50. The receipt says 5.50. The customer smiles, pays and leaves quickly.
+
+Where would you look first? Did the program record both coffees? Did it multiply the price by the quantity? Did it print an old total?
+
+This is a book about learning to answer questions like those. We'll build small C# programs for a neighborhood café, from the first line on the menu board to a complete receipt. You can start here even if you've never written a program.
+
+## How to read with Sharplings
+
+Keep a terminal and an editor open beside the book. Before you run a program, cover the output and predict it. Change one thing, run it again, and explain the difference. A wrong prediction tells you exactly where to investigate.
+
+The chapters follow the modules of the Sharplings course. Read a chapter first, then do its exercises. Each **Practice with Sharplings** section gives you the files in course order. The paths start inside the student folder. Sometimes a file won't compile. Sometimes it runs and gives the wrong answer. Learning to tell those apart is your first debugging skill.
+
+The three quizzes give you a chance to combine ideas. If you need a reminder while working, the [field guide](references.qmd) collects the runner keys, operators and diagnostic codes.
+
+Start with [your first program](intro.qmd).

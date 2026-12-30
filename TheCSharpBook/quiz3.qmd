@@ -1,0 +1,9 @@
+# Quiz 3 — One report, two kinds of grades {.unnumbered}
+
+A race result might record a finishing time or the word "withdrawn." Sketch two race result cards side by side. Mark the fields whose types change. Would formatting either card require arithmetic on the result?
+
+Now compare the two constructor calls in the report card quiz. Read the type arguments aloud and follow each value into the printed sentence. Preserve the punctuation and spacing. Check whether the operation actually needs an interface constraint.
+
+If the constructor and the stored property disagree, go back to [substituting a type by hand](generics.qmd#substitute-a-type-by-hand).
+
+Open `quizzes/quiz3.cs`. Read the checks in `Main` before editing. Keep them intact. When the runner passes, explain one input the supplied checks skip and what you expect it to produce.

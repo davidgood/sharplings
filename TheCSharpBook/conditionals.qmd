@@ -1,0 +1,55 @@
+# Choosing a path
+
+The sign on the door has room for one message. If we only ask whether there are free tables, a full café and a closed one look the same. Let's give each situation its own path.
+
+```csharp
+static string Sign(int guests, int seats)
+{
+    if (guests < seats)
+    {
+        return "Come in";
+    }
+    else if (guests == seats)
+    {
+        return "Just full";
+    }
+    else
+    {
+        return "Too many guests";
+    }
+}
+
+Console.WriteLine(Sign(8, 10));
+Console.WriteLine(Sign(10, 10));
+Console.WriteLine(Sign(11, 10));
+```
+
+**Output**
+
+```text
+Come in
+Just full
+Too many guests
+```
+
+## Trace the boundary
+
+An `if` condition must produce a `bool`, either `true` or `false`. With 10 and 10, the first comparison is false. The second comparison, `==`, asks whether the numbers are equal. It succeeds and `return` ends the call. The final `else` covers everything that remains.
+
+Try changing `<` to `<=`. The program still compiles. Which line of output changes? The first matching branch wins, so the order of overlapping conditions matters.
+
+## Combine questions
+
+Use `&&` when both conditions must hold and `||` when either is enough. For example, `hour >= 8 && hour < 18` describes opening hours. The right side is skipped when the left side already determines the result. A leading `!` reverses a Boolean.
+
+For a choice among individual values, a switch expression can be easier to scan. In `size switch { "S" => 3, "L" => 5, _ => 4 }`, the underscore catches remaining values. Every arm produces an integer. The arms are tried from top to bottom.
+
+## Practice with Sharplings
+
+- `03_if/if1.cs` — Test greater, smaller and equal inputs.
+- `03_if/if2.cs` — Check the return type on every path.
+- `03_if/if3.cs` — Choose an input outside the listed cases.
+
+## Take stock
+
+A conditional selects a path based on a Boolean. How many calls would you need to visit every return in `Sign`? Which call would expose an accidental `<=`?

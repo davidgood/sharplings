@@ -1,0 +1,51 @@
+# Reading compiler warnings
+
+The name on an online order is optional. One day someone leaves it empty. Should the label printer crash?
+
+First consider this **deliberately unsafe fragment**. In a nullable-enabled project, `string? name = null; Console.WriteLine(name.Length);` produces warning `CS8602`. The compiler sees a path where there's no object whose length we can read. Running it would throw a `NullReferenceException`.
+
+Here's a complete program that decides what to do in that case.
+
+```csharp
+static void PrintLabel(string? name)
+{
+    if (name is null)
+    {
+        Console.WriteLine("No name");
+        return;
+    }
+    Console.WriteLine($"{name}, {name.Length} letters");
+}
+
+PrintLabel(null);
+PrintLabel("Mina");
+```
+
+**Output**
+
+```text
+No name
+Mina, 4 letters
+```
+
+## Read the evidence
+
+A diagnostic usually identifies a file, line, column, severity, code and message. Go to the expression it highlights. Ask what the compiler knows on the path that reaches this line. Here the early return removes the null path before we read `Length`. Adding `!` after a possibly null reference silences a warning without creating an object.
+
+Sharplings treats warnings as errors in this module. If you see `CS8629`, look for a nullable value type whose `Value` is read without evidence that it holds anything. `CS0219` points at a variable that is assigned and never used. Often that means you calculated something and then used the wrong name.
+
+## Green builds can still be wrong
+
+The array `int[] prices = [5, 3 -2];` is valid. Count its elements. The compiler sees subtraction where you might have intended a comma. Likewise, two consecutive assignments can overwrite an original value before you need it. Tuple assignment evaluates the right side before storing the results. In `(low, high) = (high - 1, high + 1);`, both calculations use the original high value.
+
+When a calculation needs a mathematical constant, check `Math.PI` and other named constants before typing rounded digits by hand. Verify the actual result even after the warning disappears.
+
+## Practice with Sharplings
+
+- `22_warnings/warnings1.cs` — Compare the chosen constant with the required precision.
+- `22_warnings/warnings2.cs` — Prove that a nullable number exists before use.
+- `22_warnings/warnings3.cs` — Check element count and final values separately.
+
+## Take stock
+
+Warnings describe potential problems and tests examine behavior. Which of the mistakes above would you catch by inspecting an array's length?

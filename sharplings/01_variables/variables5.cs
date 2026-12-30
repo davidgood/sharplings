@@ -4,7 +4,7 @@ public class variables5
 {
     static string number = "T-H-R-E-E"; // Don't change this line
     public static void Main() {
-        Console.WriteLine("Spell a number: {0}", variables5.number);
+        Console.WriteLine("Spell a number: {0}", number);
 
         // TODO: Fix the compiler error by changing the line below without renaming the variable.
         number = 3;

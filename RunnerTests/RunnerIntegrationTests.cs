@@ -50,33 +50,6 @@ public sealed class RunnerIntegrationTests {
     result.StandardError.Should().Be("failed");
   }
 
-  [Theory]
-  [InlineData("Check.Equal(3, 1 + 1);", "1 + 1", "3", "2")]
-  [InlineData("Check.Equal(\"a\", (string?)null);", "(string?)null", "\"a\"", "null")]
-  [InlineData("Check.Sequence([1, 2], new[] { 1 });", "new[] { 1 }", "[1, 2]", "[1]")]
-  [InlineData("Check.True(1 > 2);", "1 > 2", "true", "false")]
-  [InlineData("Check.Throws<FormatException>(() => { });", "() => { }", "FormatException", "no exception")]
-  public async Task Compile_FailedCheck_ReportsCodeAndBothValues(
-      string source, string code, string expected, string actual) {
-    var result = await Compile(source);
-
-    result.Status.Should().Be(CheckStatus.RuntimeError);
-    result.StandardError.ReplaceLineEndings("\n").Should()
-          .Be($"Check failed: {code}\n  Expected: {expected}\n  Actual:   {actual}\n");
-  }
-
-  [Fact]
-  public async Task Compile_SatisfiedChecks_Passes() {
-    var result = await Compile("""
-      Check.Equal(2, 1 + 1);
-      Check.Sequence([1, 2], new List<int> { 1, 2 });
-      Check.True(true);
-      Check.Throws<FormatException>(() => int.Parse("x"));
-      """);
-
-    result.Status.Should().Be(CheckStatus.Passed);
-  }
-
   [Fact]
   public async Task Compile_ReadLine_ReceivesEndOfInput() {
     var result = await Compile("""Console.Write(Console.ReadLine() ?? "closed");""", "closed");

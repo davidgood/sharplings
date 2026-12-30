@@ -1,0 +1,88 @@
+# Loops
+
+The jug holds 900 milliliters of milk and every latte needs 200. How many can we make before someone has to go to the shop? We could copy the same line four times, but the answer changes with every jug.
+
+```csharp
+int milk = 900;
+int lattes = 0;
+while (milk >= 200)
+{
+    milk -= 200;
+    lattes++;
+}
+Console.WriteLine($"{lattes} lattes, {milk} ml left");
+```
+
+**Output**
+
+```text
+4 lattes, 100 ml left
+```
+
+## Repeat until something changes
+
+A `while` loop checks its condition before every round. If the condition is true, the body runs and the condition is checked again. `milk -= 200` is short for `milk = milk - 200`, and `lattes++` adds one.
+
+| Round | Milk before | Milk after | Lattes |
+|---:|---:|---:|---:|
+| 1 | 900 | 700 | 1 |
+| 2 | 700 | 500 | 2 |
+| 3 | 500 | 300 | 3 |
+| 4 | 300 | 100 | 4 |
+
+Remove the line that takes milk out of the jug. The condition stays true forever and the program never ends. Press Ctrl+C to stop it. When a loop won't finish, look for the line that should bring its condition closer to false.
+
+## Count with for
+
+When you know how many rounds you need, `for` puts the start, the condition and the step on one line.
+
+```csharp
+for (int table = 1; table <= 3; table++)
+{
+    Console.WriteLine($"Wipe table {table}");
+}
+```
+
+**Output**
+
+```text
+Wipe table 1
+Wipe table 2
+Wipe table 3
+```
+
+Change `<=` to `<`. The last table stays dirty. This is an *off-by-one error*, one of the most common mistakes in programming. Check the first and last round of every loop you write.
+
+## Visit every item
+
+`foreach` takes one element at a time from an array or another collection. You don't manage an index, so you can't get it wrong. Two keywords change the course of any loop. `continue` skips the rest of the current round. `break` leaves the loop.
+
+```csharp
+string[] queue = ["tea", "", "latte", "closing", "mocha"];
+foreach (string order in queue)
+{
+    if (order == "") continue;
+    if (order == "closing") break;
+    Console.WriteLine($"Make {order}");
+}
+```
+
+**Output**
+
+```text
+Make tea
+Make latte
+```
+
+The empty order is skipped and the queue moves on. At `closing` we stop, so nobody makes the mocha. Swap the two keywords and predict the output before you run it.
+
+## Practice with Sharplings
+
+- `05_loops/loops1.cs` — Check the last round and how the total grows.
+- `05_loops/loops2.cs` — Find what should bring the condition closer to false.
+- `05_loops/loops3.cs` — Decide what happens to each item.
+- `05_loops/loops4.cs` — Choose between skipping a round and leaving the loop.
+
+## Take stock
+
+Every loop needs a reason to stop. How many lattes does the first program make if the jug starts with 150 milliliters? How many times does the body run?

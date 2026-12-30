@@ -1,0 +1,51 @@
+# Advanced: Spans
+
+This chapter is optional. Nothing else in the book depends on it.
+
+An online order arrives as `A17:Latte`. We want the code in front of the colon. `Substring` would create a new string for it. For one order that's fine. For a million orders it creates a million small objects that somebody has to clean up.
+
+```csharp
+static ReadOnlySpan<char> Code(ReadOnlySpan<char> order)
+{
+    int colon = order.IndexOf(':');
+    if (colon < 0) return order;
+    return order[..colon];
+}
+
+string text = "A17:Latte";
+ReadOnlySpan<char> code = Code(text);
+Console.WriteLine(code.ToString());
+Console.WriteLine(code.Length);
+```
+
+**Output**
+
+```text
+A17
+3
+```
+
+## Borrow a window
+
+A `ReadOnlySpan<char>` is a view of characters that already exist. `Code` returns a smaller window onto the same string, and no characters are copied. The string converts to a span automatically at the call. The other direction needs `ToString()`, which does make a copy.
+
+`AsSpan` takes a view of part of a string. The second argument is a **length**. Compare `text.AsSpan(4, 2)` with `text[4..5]`. The first covers two characters and the second covers one.
+
+## How far can a view travel?
+
+A view must not outlive the thing it looks at. The compiler enforces this with rules about where a span may go. A method can return a view of data that came from its caller, as `Code` does. It can't return a view of storage that disappears when the method ends.
+
+Add `scoped` before the parameter type in `Code`. Now you have promised that the view won't leave this call. The return statements break that promise and the compiler says so.
+
+For the same reason, a span can't be a field of an ordinary class or struct, because those may be stored anywhere for any length of time. A `ref struct` can contain a span, and in exchange it is subject to the same restrictions. If you need text to keep, use a string.
+
+## Practice with Sharplings
+
+- `24_spans/spans1.cs` — Count positions from zero.
+- `24_spans/spans2.cs` — Distinguish a view from an owned string.
+- `24_spans/spans3.cs` — Locate the storage behind both possible results.
+- `24_spans/spans4.cs` — Identify the field that restricts its containing type.
+
+## Take stock
+
+A span trades flexibility for speed. Measure before you make that trade. How does `Code` handle an order without a colon? Why is that branch needed?

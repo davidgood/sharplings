@@ -1,17 +1,17 @@
-# Lists and loops
+# Lists
 
-We know there are four regulation quarters. We can't predict how many baskets a team will make. A `List<int>` lets us add one entry per shot as the game unfolds.
+An array has a fixed length. We can't predict how many sales a café will make in a day. A `List<int>` lets us add one entry per sale as the day unfolds.
 
-Let's turn individual shots into the running totals a spectator would have seen.
+Let's turn individual sales into the running totals the till would have shown.
 
 ```csharp
-List<int> shots = [2, 3];
-shots.Add(1);
+List<int> sales = [4, 3];
+sales.Add(5);
 List<int> history = [];
 int total = 0;
-foreach (int shot in shots)
+foreach (int sale in sales)
 {
-    total += shot;
+    total += sale;
     history.Add(total);
 }
 Console.WriteLine(string.Join(", ", history));
@@ -20,31 +20,31 @@ Console.WriteLine(string.Join(", ", history));
 **Output**
 
 ```text
-2, 5, 6
+4, 7, 12
 ```
 
 ## Trace the loop
 
-`foreach` takes one element at a time, in list order. The braces enclose the work repeated for each element. `total += shot` adds the shot to the existing total. `Add` appends a new element. `string.Join` places the separator between adjacent results.
+`Add` appends a new element to the end of a list. `string.Join` places the separator between adjacent results.
 
-| Pass | Shot | Total before | History after |
+| Pass | Sale | Total before | History after |
 |---:|---:|---:|:---|
-| 1 | 2 | 0 | 2 |
-| 2 | 3 | 2 | 2, 5 |
-| 3 | 1 | 5 | 2, 5, 6 |
+| 1 | 4 | 0 | 4 |
+| 2 | 3 | 4 | 4, 7 |
+| 3 | 5 | 7 | 4, 7, 12 |
 
 Move `int total = 0;` inside the loop. You still get three numbers. Why did the last two change?
 
 ## One independent result per input
 
-If we wanted to label each shot independently, `shots.Select(s => $"Worth {s}").ToList()` would produce a list of strings. The little function `s => $"Worth {s}"` takes one number and returns a label such as `"Worth 2"`. This kind of function is called a *lambda*. The running total needs information from previous passes, which the loop makes explicit.
+If we wanted to label each sale independently, `sales.Select(s => $"Paid {s}").ToList()` would produce a list of strings. The little function `s => $"Paid {s}"` takes one number and returns a label such as `"Paid 4"`. This kind of function is called a *lambda*. You'll write your own in [Delegates and lambdas](delegates.qmd). The running total needs information from previous passes, which the loop makes explicit.
 
-Use `shots.Count` to find the current number of items. With an existing array called `values`, `new List<int>(values)` starts a list with those elements. Appending to the collection you're currently enumerating can invalidate the loop. Keep the input and output separate.
+Use `sales.Count` to find the current number of items. With an existing array called `values`, `new List<int>(values)` starts a list with those elements. So does the collection expression `[.. values]`. Changing the collection you're currently looping over makes the loop fail. Keep the input and output separate.
 
 ## Practice with Sharplings
 
-- `05_lists/lists1.cs` — Identify the starting sequence.
-- `05_lists/lists2.cs` — Compare a loop with a projection, element by element.
+- `06_lists/lists1.cs` — Identify the starting sequence.
+- `06_lists/lists2.cs` — Compare a loop with a projection, element by element.
 
 ## Take stock
 

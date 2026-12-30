@@ -1,0 +1,97 @@
+# Classes
+
+After ten stamps, a customer gets a free coffee. We could keep the owner's name in one variable and the stamps in another. With fifty customers, which stamps belong to whom? A *class* keeps related data together with the methods that work on it.
+
+```csharp
+var card = new StampCard("Mina");
+card.AddStamp();
+card.AddStamp();
+Console.WriteLine(card.Remaining);
+Console.WriteLine(card);
+
+class StampCard
+{
+    private int stamps;
+
+    public string Owner { get; }
+    public int Remaining => 10 - stamps;
+
+    public StampCard(string owner)
+    {
+        Owner = owner;
+    }
+
+    public void AddStamp()
+    {
+        if (stamps < 10) stamps++;
+    }
+
+    public override string ToString() => $"{Owner}: {stamps} of 10";
+}
+```
+
+**Output**
+
+```text
+8
+Mina: 2 of 10
+```
+
+## Build an object
+
+The class is a plan. `new StampCard("Mina")` follows the plan and creates one *object*, also called an *instance*. The *constructor* runs at that moment. You recognize it because it has the name of the class and no return type. Its job is to make sure a new object starts out complete.
+
+Create a second card for another customer and give it one stamp. Each object has its own `stamps`, so Mina's card doesn't change.
+
+## Decide what others may touch
+
+`stamps` is a *field*, a variable that belongs to the object. It is `private`, so only code inside `StampCard` can use it. Try writing `card.stamps = 99;` below the first line. The compiler refuses. The only way to earn a stamp is `AddStamp`, and that method knows the limit.
+
+`Owner` and `Remaining` are *properties*. From outside they read like fields. `{ get; }` stores a value that can be set only while the object is being constructed. `{ get; set; }` would let anyone change it later. `Remaining` stores nothing. It calculates its answer each time you ask, so it can never be out of date.
+
+A `static` member belongs to the class itself instead of to each object. If the café wanted to count all cards ever issued, a `private static int issued` would be shared by every card.
+
+## Build on another class
+
+Iced drinks are prepared differently from hot ones, but both are drinks. A class can *inherit* from another and replace part of its behavior.
+
+```csharp
+Drink[] orders = [new Drink(), new IcedDrink()];
+foreach (Drink drink in orders)
+    Console.WriteLine(drink.Prepare());
+
+class Drink
+{
+    public virtual string Prepare() => "Heat the water";
+}
+
+class IcedDrink : Drink
+{
+    public override string Prepare() => "Fill the glass with ice";
+}
+```
+
+**Output**
+
+```text
+Heat the water
+Fill the glass with ice
+```
+
+The colon says that an `IcedDrink` is a `Drink`, so it fits in the array. `virtual` allows a method to be replaced and `override` replaces it. The loop only knows about `Drink`, yet each object uses its own version. Remove `override` and read the compiler's warning. What does the second line print now?
+
+Every class inherits from `object`, which provides a virtual `ToString`. That is why `StampCard` could override it, and why `Console.WriteLine(card)` printed something readable.
+
+## Practice with Sharplings
+
+- `08_classes/classes1.cs` — Tell a declared variable from an existing object.
+- `08_classes/classes2.cs` — Match the constructor to the call in `Main`.
+- `08_classes/classes3.cs` — Calculate a property instead of storing it.
+- `08_classes/classes4.cs` — Protect a rule with a private field.
+- `08_classes/classes5.cs` — Decide what belongs to the class and what to each object.
+- `08_classes/classes6.cs` — Find out which method the loop variable really calls.
+- `08_classes/classes7.cs` — Give an object a readable description.
+
+## Take stock
+
+A class protects its own rules. If `stamps` were public, which other parts of the program would have to know about the limit of ten?

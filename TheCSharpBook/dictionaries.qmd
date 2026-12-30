@@ -1,17 +1,17 @@
-# Dictionaries and totals
+# Dictionaries
 
-The scorekeeper wants points by player. A list tells us what happened first, second and third. To answer “How many did Jo score?” we'd like to look up a name directly.
+At closing time the owner asks how many teas we sold. A list tells us what was sold first, second and third. To answer the question we'd like to look up an item by its name.
 
 ```csharp
-var plays = new[] { ("Jo", 2), ("Ari", 3), ("Jo", 1) };
-Dictionary<string, int> scores = [];
-foreach (var (name, points) in plays)
+var sales = new[] { ("Tea", 2), ("Latte", 3), ("Tea", 1) };
+Dictionary<string, int> sold = [];
+foreach (var (item, count) in sales)
 {
-    int before = scores.GetValueOrDefault(name);
-    scores[name] = before + points;
+    int before = sold.GetValueOrDefault(item);
+    sold[item] = before + count;
 }
-Console.WriteLine(scores["Jo"]);
-Console.WriteLine(scores.Count);
+Console.WriteLine(sold["Tea"]);
+Console.WriteLine(sold.Count);
 ```
 
 **Output**
@@ -23,22 +23,22 @@ Console.WriteLine(scores.Count);
 
 ## Follow one key
 
-A dictionary associates a unique *key* with a *value*. Here the key is a string and the value is an integer. The first lookup for Jo falls back to the default integer, zero. The assignment creates an entry. The second time Jo scores, the lookup finds 2 and the assignment replaces it with 3. Three plays produced two keys.
+A dictionary associates a unique *key* with a *value*. Here the key is a string and the value is an integer. The first lookup for tea falls back to the default integer, zero. The assignment creates an entry. The second time tea is sold, the lookup finds 2 and the assignment replaces it with 3. Three sales produced two keys.
 
 When the value is a tuple, read it into a local, calculate both new fields, and store the updated tuple back. Changing the local alone changes a copy.
 
 ## Choose a missing-key policy
 
-Reading `scores["Sam"]` throws when Sam is missing. Writing to that index creates or replaces the entry. `Add` rejects duplicate keys. `TryAdd` returns false for a duplicate and preserves the old value.
+Reading `sold["Mocha"]` throws when there is no mocha. Writing to that index creates or replaces the entry. `Add` rejects duplicate keys. `TryAdd` returns false for a duplicate and preserves the old value.
 
-A player on the bench can have a real score of zero. If the distinction matters, `scores.TryGetValue("Sam", out int score)` reports whether the key exists and puts the result in `score`. Check the Boolean before interpreting it.
+An item can be on the menu and still have sold zero times. If the distinction matters, `sold.TryGetValue("Mocha", out int count)` reports whether the key exists and puts the result in `count`. Check the Boolean before interpreting it.
 
 ## Practice with Sharplings
 
-- `11_hashmaps/hashmaps1.cs` — Choose the key and value types.
-- `11_hashmaps/hashmaps2.cs` — Protect an existing count from replacement.
-- `11_hashmaps/hashmaps3.cs` — Trace both teams through two consecutive games.
+- `13_dictionaries/dictionaries1.cs` — Choose the key and value types.
+- `13_dictionaries/dictionaries2.cs` — Protect an existing count from replacement.
+- `13_dictionaries/dictionaries3.cs` — Trace both teams through two consecutive matches.
 
 ## Take stock
 
-A dictionary retains one value per key. How would you distinguish two players who share a name?
+A dictionary retains one value per key. How would you keep separate counts for a small tea and a large tea?

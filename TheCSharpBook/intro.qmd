@@ -1,6 +1,6 @@
 # Your first program
 
-A program is a set of instructions. Our first one will put two lines on an empty scoreboard. First we need a way to turn C# text into a running program.
+A program is a set of instructions. Our first one will put two lines on an empty menu board. First we need a way to turn C# text into a running program.
 
 ## Set up a place to experiment
 
@@ -9,27 +9,27 @@ Install the [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0) for
 In a directory outside Sharplings, run these commands, one line at a time.
 
 ```bash
-dotnet new console -n Scoreboard
-cd Scoreboard
+dotnet new console -n Cafe
+cd Cafe
 dotnet run
 ```
 
-The last command builds the project and runs the starter program. Look for `Hello, World!`. If the terminal can't find a project, check that your current directory contains `Scoreboard.csproj`.
+The last command builds the project and runs the starter program. Look for `Hello, World!`. If the terminal can't find a project, check that your current directory contains `Cafe.csproj`.
 
 ## Put a message on the board
 
 Open `Program.cs` in a text editor. Replace its entire contents with the following program. Save it and run `dotnet run` again.
 
 ```csharp
-Console.WriteLine("Falcons vs Owls");
-Console.WriteLine("Tipoff at seven");
+Console.WriteLine("Welcome to the Corner Café");
+Console.WriteLine("Open until six");
 ```
 
 **Output**
 
 ```text
-Falcons vs Owls
-Tipoff at seven
+Welcome to the Corner Café
+Open until six
 ```
 
 Read from top to bottom. `Console` gives us access to the terminal. The dot selects an operation called `WriteLine`. Parentheses enclose what we give that operation. The double quotes mark the boundaries of a piece of text, called a *string*. The semicolon ends the instruction, or *statement*.
@@ -49,12 +49,12 @@ Use this scratch project for every complete program in the book, replacing `Prog
 The exercises show a little more of the machinery around your statements. Try this complete replacement for `Program.cs` in the scratch project.
 
 ```csharp
-class Scoreboard
+class MenuBoard
 {
     public static void Main()
     {
-        Console.WriteLine("Falcons vs Owls");
-        Console.WriteLine("Tipoff at seven");
+        Console.WriteLine("Welcome to the Corner Café");
+        Console.WriteLine("Open until six");
     }
 }
 ```
@@ -62,11 +62,11 @@ class Scoreboard
 **Output**
 
 ```text
-Falcons vs Owls
-Tipoff at seven
+Welcome to the Corner Café
+Open until six
 ```
 
-The braces come in pairs. The outer pair groups everything in `Scoreboard`. The inner pair marks the statements that run when the program starts. In your first exercise, look inside that inner pair for familiar calls. We’ll unpack the words before `Main` in [Methods and arguments](functions.qmd).
+The braces come in pairs. The outer pair groups everything in `MenuBoard`. The inner pair marks the statements that run when the program starts. In your first exercise, look inside that inner pair for familiar calls. We'll unpack the words before `Main` in [Methods and arguments](functions.qmd).
 
 ## Start the course
 
@@ -77,7 +77,19 @@ Keep the scratch project separate. Open another terminal. Choose the route that 
 
 Open the student folder in your editor. Find the file named under the progress bar. The runner checks just that file when you save. Your editor may show errors in future exercises. Leave those for later.
 
-Read the `TODO` comment, change the program, and save. A comment beginning with `//` is a note for humans. Keep the supplied checks. If the program runs but a check fails, compare the actual result with what the check asks for. Press **h** for a hint or **n** after passing. **q** quits and the same launch command resumes your progress.
+Read the `TODO` comment, change the program, and save. A comment beginning with `//` is a note for humans. Keep the supplied checks. Press **h** for a hint or **n** after passing. **q** quits and the same launch command resumes your progress.
+
+## Read a failed check
+
+Many exercises end with lines such as `Check.Equal(12, r.Area);`. The first value is what the exercise expects. The second is what your code produced. If they differ, the runner shows you both.
+
+```text
+Check failed: r.Area
+  Expected: 12
+  Actual:   7
+```
+
+The first line names the code that was checked. Start from the actual value and ask how your program could have produced it. Seven is three plus four. Was it supposed to be three times four?
 
 ## Practice with Sharplings
 
@@ -86,4 +98,4 @@ Read the `TODO` comment, change the program, and save. A comment beginning with 
 
 ## Take stock
 
-A compiler checks the program before it runs. How could you make your scoreboard compile successfully and still show the wrong message?
+A compiler checks the program before it runs. How could you make your menu board compile successfully and still show the wrong message?

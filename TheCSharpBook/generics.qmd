@@ -1,28 +1,28 @@
 # Generics
 
-A camera records a caption and a clock records an integer. Both readings need a period number. We could write two nearly identical types, or we could describe exactly which part varies.
+One shelf label shows a price in whole dollars and another shows a name. Both have a position on the shelf. We could write two nearly identical types, or we could describe exactly which part varies.
 
 ```csharp
-var clock = new Reading<int>(2, 45);
-var sign = new Reading<string>(2, "Timeout");
-Console.WriteLine(clock.Value + 1);
-Console.WriteLine(sign.Value.Length);
+var price = new Label<int>(2, 45);
+var name = new Label<string>(2, "Oat milk");
+Console.WriteLine(price.Value + 1);
+Console.WriteLine(name.Value.Length);
 
-record Reading<T>(int Period, T Value);
+record Label<T>(int Position, T Value);
 ```
 
 **Output**
 
 ```text
 46
-7
+8
 ```
 
 ## Substitute a type by hand
 
-The angle brackets introduce a *type parameter*. In `Reading<int>`, replace every `T` in the declaration with `int`. The constructor accepts two integers and the `Value` property gives back an integer. Repeat with `string`. The period stays an integer in both versions.
+The angle brackets introduce a *type parameter*. In `Label<int>`, replace every `T` in the declaration with `int`. The constructor accepts two integers and the `Value` property gives back an integer. Repeat with `string`. The position stays an integer in both versions.
 
-Try `new Reading<int>(2, "45")`. Although those digits look like a number to us, the quotes make them text. The compiler checks that the argument matches the selected type before allowing a reading into our program.
+Try `new Label<int>(2, "45")`. Although those digits look like a number to us, the quotes make them text. The compiler checks that the argument matches the selected type before allowing a label into our program.
 
 ## Keep the promise small
 
@@ -32,9 +32,9 @@ This method still fails on an empty array. A type parameter describes the elemen
 
 ## Practice with Sharplings
 
-- `14_generics/generics1.cs` — Follow the element type from construction to insertion.
-- `14_generics/generics2.cs` — Identify which property changes type between calls.
+- `16_generics/generics1.cs` — Follow the element type from construction to insertion.
+- `16_generics/generics2.cs` — Identify which property changes type between calls.
 
 ## Take stock
 
-A type parameter connects input and output types. Which member of `Reading<T>` can you always add one to, regardless of `T`?
+A type parameter connects input and output types. Which member of `Label<T>` can you always add one to, regardless of `T`?

@@ -1,38 +1,64 @@
-# Primitive types, arrays and tuples
+# Basic types, arrays and tuples
 
-The announcer wants the score at halftime. We recorded how many points the home team scored in each quarter. Which numbers belong in the calculation?
+The owner wants to know how the morning went. We recorded how many cups were sold in each part of the day. Which numbers belong in the calculation, and which type should hold the money?
 
-An *array* holds a fixed number of elements of one type. A *tuple* groups a fixed set of values that can have different types. We'll use both to prepare the announcement.
+An *array* holds a fixed number of elements of one type. A *tuple* groups a fixed set of values that can have different types. We'll use both to prepare the report.
 
 ```csharp
-int[] quarters = [12, 9, 15, 8];
-int[] firstHalf = quarters[0..2];
-char court = 'B';
-bool final = false;
-var report = (court, firstHalf[0] + firstHalf[1], final);
-var (location, points, finished) = report;
-Console.WriteLine($"Court {location}: {points}");
-Console.WriteLine($"Final? {finished}");
+int[] cups = [12, 9, 15, 8];
+int[] morning = cups[0..2];
+char size = 'L';
+decimal price = 3.50m;
+var report = (size, morning[0] + morning[1], price);
+var (label, sold, each) = report;
+Console.WriteLine($"Size {label}: {sold} cups");
+Console.WriteLine(sold * each);
 ```
 
 **Output**
 
 ```text
-Court B: 21
-Final? False
+Size L: 21 cups
+73.50
 ```
+
+If your computer is set to a language that writes decimals with a comma, you'll see `73,50`. The value is the same.
 
 ## Count the gaps
 
 Imagine a fence post before each number and one after the last. Number the posts from zero. The range `0..2` takes everything between posts 0 and 2. It includes indices 0 and 1. Slicing an array this way copies the selected elements to a new array.
 
-`quarters.Length` is 4. The last element is `quarters[3]`, also written `quarters[^1]`. Try index 4. This time the compiler accepts the program, but execution stops with `IndexOutOfRangeException`. The error occurs when the running program attempts an impossible access.
+`cups.Length` is 4. The last element is `cups[3]`, also written `cups[^1]`. Try index 4. This time the compiler accepts the program, but execution stops with `IndexOutOfRangeException`. The error occurs when the running program attempts an impossible access.
 
-`new int[4]` allocates four slots initially containing zero. Assign to an individual slot with `quarters[0] = 14;`.
+`new int[4]` allocates four slots initially containing zero. Assign to an individual slot with `cups[0] = 14;`.
 
 ## Unpack a result
 
-The `char` literal `'B'` represents one UTF-16 code unit. Double quotes would give us a string. The `bool` records a yes or no. Deconstruction gives the tuple's three parts local names in order. Tuple positions have a surprising convention. `report.Item1` is the first field, while `quarters[0]` is the first quarter.
+The `char` literal `'L'` represents one UTF-16 code unit. Double quotes would give us a string. A `bool` holds `true` or `false`. Deconstruction gives the tuple's three parts local names in order. Tuple positions have a surprising convention. `report.Item1` is the first item, while `cups[0]` is the first element.
+
+## Choose a number type
+
+Three kinds of number cover most programs. An `int` holds whole numbers. A `double` holds measurements with a fraction. A `decimal` holds amounts of money, and its literals end in `m`.
+
+```csharp
+Console.WriteLine(7 / 2);
+Console.WriteLine(7 / 2.0);
+Console.WriteLine(0.1 + 0.2 == 0.3);
+Console.WriteLine(0.1m + 0.2m == 0.3m);
+```
+
+**Output**
+
+```text
+3
+3.5
+False
+True
+```
+
+Dividing two integers drops the fraction. If either side is a `double`, the whole division keeps it. To convert an integer variable before dividing, write a cast such as `(double)sold / days`.
+
+The third line surprises most people once. A `double` stores fractions in binary, and 0.1 has no exact binary form. The tiny difference doesn't matter for a temperature. On a receipt it does.
 
 ## Practice with Sharplings
 
@@ -42,7 +68,9 @@ The `char` literal `'B'` represents one UTF-16 code unit. Double quotes would gi
 - `04_primitive_types/primitive_types4.cs` — Mark both boundaries on paper.
 - `04_primitive_types/primitive_types5.cs` — Give each tuple position a name.
 - `04_primitive_types/primitive_types6.cs` — Compare tuple and array numbering.
+- `04_primitive_types/primitive_types7.cs` — Locate the first operation that loses a fraction.
+- `04_primitive_types/primitive_types8.cs` — Choose the type that adds prices exactly.
 
 ## Take stock
 
-Arrays use zero-based indices and ranges exclude their end. Which range gives you just the second half? How would you represent a court with a two-letter name?
+Arrays use zero-based indices and ranges exclude their end. Which range gives you just the afternoon? What would go wrong if the price were a `double` and you checked the total with `==`?

@@ -1,20 +1,20 @@
 # Namespaces and access
 
-Both the gym display and the radio studio have a type called `Board`. We want to tell them apart without renaming either one. A *namespace* gives each type a longer address.
+The kitchen and the web shop both have a type called `Menu`. We want to tell them apart without renaming either one. A *namespace* gives each type a longer address.
 
 ```csharp
-using Screen = Gym.Board;
+using KitchenMenu = Kitchen.Menu;
 using static System.Math;
 
-Console.WriteLine(Screen.Describe(-4));
+Console.WriteLine(KitchenMenu.Describe(4, 7));
 
-namespace Gym
+namespace Kitchen
 {
-    public static class Board
+    public static class Menu
     {
-        public static string Describe(int margin)
+        public static string Describe(int soups, int salads)
         {
-            return $"Gap: {Abs(margin)}";
+            return $"Longest list: {Max(soups, salads)}";
         }
     }
 }
@@ -23,27 +23,27 @@ namespace Gym
 **Output**
 
 ```text
-Gap: 4
+Longest list: 7
 ```
 
 ## Find the name
 
-Read `Gym.Board.Describe` from left to right. The namespace contains the type. The type provides a static method. The first `using` introduces a short name for that type in this file. It makes `Screen.Describe` and `Gym.Board.Describe` refer to the same method.
+Read `Kitchen.Menu.Describe` from left to right. The namespace contains the type. The type provides a static method. The first `using` introduces a short name for that type in this file. It makes `KitchenMenu.Describe` and `Kitchen.Menu.Describe` refer to the same method.
 
-An ordinary `using Gym;` lets us refer to `Board` without its namespace. A `using static` directive brings static members into scope, so `Abs` stands for `System.Math.Abs`. It returns the absolute value of the margin.
+An ordinary `using Kitchen;` lets us refer to `Menu` without its namespace. A `using static` directive brings static members into scope, so `Max` stands for `System.Math.Max`. It returns the larger of two numbers.
 
 ## Check access
 
-Change `public static string Describe` to `private static string Describe`. The compiler still knows which method you mean, but the call outside `Board` loses access. A `using` directive cannot change that.
+Change `public static string Describe` to `private static string Describe`. The compiler still knows which method you mean, but the call outside `Menu` loses access. A `using` directive cannot change that.
 
-A private member belongs to the implementation of its containing type. A public member is available wherever its containing type is accessible. For a nested type, inspect the accessibility of the enclosing types too. In Sharplings you'll often see `namespace Name;` applying to the rest of a file instead of a block.
+A private member belongs to the implementation of its containing type. You used this in [Classes](classes.qmd) to protect the number of stamps. A public member is available wherever its containing type is accessible. `internal` allows access from anywhere in the same project. In Sharplings you'll often see `namespace Name;` applying to the rest of a file instead of a block.
 
 ## Practice with Sharplings
 
-- `10_modules/modules1.cs` — Find which type owns the inaccessible method.
-- `10_modules/modules2.cs` — Trace each alias through the enclosing type.
-- `10_modules/modules3.cs` — Distinguish a property from a method call.
+- `12_namespaces/namespaces1.cs` — Find which type owns the inaccessible method.
+- `12_namespaces/namespaces2.cs` — Trace each alias through the enclosing type.
+- `12_namespaces/namespaces3.cs` — Distinguish a static member from a method call.
 
 ## Take stock
 
-Name resolution finds a member and access rules determine who can use it. How could you call `Abs` after removing the static import?
+Name resolution finds a member and access rules determine who can use it. How could you call `Max` after removing the static import?

@@ -1,62 +1,57 @@
-# Project — Six seconds left
+# Project — The wrong receipt
 
-Return to the game in the preface. The Falcons trail the Owls 58 to 60. A three-pointer should put the Falcons ahead. The operator confirms the shot, but the screen still shows the Owls leading.
+Return to the customer in the preface. Two coffees at 3.00 and a muffin at 2.50 should cost 8.50. The receipt said 5.50.
 
-Let's separate recording a play from displaying the score. That gives us two places to look when the two disagree.
+Let's separate recording an order from printing it. That gives us more than one place to look when the result is wrong.
 
-## Design the replay
+## Design the order
 
-Start with a paper trace. Keep the score immediately before the shot so that a reviewer can undo a mistake. Each new shot should produce a new score. Decide which team changes, how many points to add, and what to reject.
+Start with a paper trace. Decide what one line of an order needs to know, how its cost is calculated, and what to reject.
 
-| Event | Home | Away | Leader |
-|:---|---:|---:|:---|
-| Start | 58 | 60 | Away |
-| Home scores 3 | 61 | 60 | Home |
-| Away scores 1 | 61 | 61 | Tie |
+| Event | Items | Total |
+|:---|---:|---:|
+| Empty order | 0 | 0.00 |
+| Add 2 coffees at 3.00 | 2 | 6.00 |
+| Add 1 muffin at 2.50 | 3 | 8.50 |
 
-Before reading on, implement the first two rows in your scratch project. Use a record struct for the score and a method that returns the updated value. If you get stuck, revisit [snapshots](structs.qmd) and [messages](enums.qmd).
+Before reading on, implement the first two rows in your scratch project. Use a record for a line and a class for the order. If you get stuck, revisit [Classes](classes.qmd) and [Records and structs](records.qmd).
 
-## Run the replay
+## Run the order
 
 ```csharp
-var start = new Score(58, 60);
-var current = start;
-Shot[] plays = [new(Team.Home, 3), new(Team.Away, 1)];
+var order = new Order();
+Show(order);
+order.Add(new OrderLine("Coffee", 3.00m, 2));
+Show(order);
+order.Add(new OrderLine("Muffin", 2.50m, 1));
+Show(order);
 
-Show(current);
-foreach (var shot in plays)
+if (order.Total != 8.50m)
+    throw new Exception($"Wrong total: {order.Total}");
+
+static void Show(Order order)
 {
-    current = current.Apply(shot);
-    Show(current);
+    Console.WriteLine($"{order.ItemCount} items, {order.Total:0.00}");
 }
 
-if (start != new Score(58, 60))
-    throw new Exception("Original score changed");
-if (current != new Score(61, 61))
-    throw new Exception("Replay mismatch");
-
-static void Show(Score board)
+record OrderLine(string Item, decimal Price, int Quantity)
 {
-    string leader = board.Home == board.Away ? "Tie"
-        : board.Home > board.Away ? "Home" : "Away";
-    Console.WriteLine($"{board.Home}-{board.Away} {leader}");
+    public decimal Cost => Price * Quantity;
 }
 
-enum Team { Home, Away }
-readonly record struct Shot(Team Side, int Points);
-readonly record struct Score(int Home, int Away)
+class Order
 {
-    public Score Apply(Shot shot)
+    private readonly List<OrderLine> lines = [];
+
+    public int ItemCount => lines.Sum(line => line.Quantity);
+    public decimal Total => lines.Sum(line => line.Cost);
+
+    public void Add(OrderLine line)
     {
-        if (shot.Points < 1 || shot.Points > 3)
-            throw new ArgumentOutOfRangeException(nameof(shot));
+        if (line.Quantity < 1)
+            throw new ArgumentException("Order at least one.", nameof(line));
 
-        return shot.Side switch
-        {
-            Team.Home => this with { Home = Home + shot.Points },
-            Team.Away => this with { Away = Away + shot.Points },
-            _ => throw new ArgumentException("Unknown team")
-        };
+        lines.Add(line);
     }
 }
 ```
@@ -64,24 +59,27 @@ readonly record struct Score(int Home, int Away)
 **Output**
 
 ```text
-58-60 Away
-61-60 Home
-61-61 Tie
+0 items, 0.00
+2 items, 6.00
+3 items, 8.50
 ```
 
-Inside `Apply`, `this` refers to the score that received the call. Each `with` expression builds a new value. In `Show`, the expression `condition ? first : second` selects its first result when the condition is true and its second otherwise. The tie check gets the first chance.
+The list of lines is private, so every line has to pass the check in `Add`. `readonly` means the field always refers to the same list, although the list itself can grow. The count and the total are calculated from the lines each time, so they can't disagree with them. In `{order.Total:0.00}`, the part after the colon asks for two decimal places.
 
 ## Reproduce the bug
 
-Change just the call inside the loop from `Show(current)` to `Show(start)`. The display sticks at 58 to 60, yet both checks still pass. They verify the stored scores. Neither one examines the displayed text.
+Change `Price * Quantity` to `Price`. The last line now reads `3 items, 5.50` and the check fails. That's the receipt from the preface.
 
-Restore the display call. Now replace `current = current.Apply(shot);` with `current.Apply(shot);`. The screen looks just as broken. This time the replay check fails because the new value was discarded. The same symptom had two causes, and one small test told them apart.
+Restore the calculation. Now change the quantity of the first line from 2 to 1. The total is 5.50 again and the check fails with the same message. This time the screen says `2 items`.
 
-## Finish the game
+The same wrong total had two causes. In the first case the order was recorded correctly and calculated wrongly. In the second it was recorded wrongly and calculated correctly. The item count told them apart. When a result looks wrong, find a second value that separates the possible explanations.
 
-1. Extract a method that returns the display string. Check its result immediately after the three-pointer. A test of the final tie alone can't tell you whether the lead ever changed.
-2. Reject a four-point entry and verify that the last good score remains available. Test a zero-point entry separately.
-3. Keep a list of snapshots and add undo. After one undo you should see `61-60 Home`. Decide what another undo at the beginning should do.
-4. Give a classmate a fresh sequence of plays. Compare their paper trace against your program, one line at a time.
+## Finish the receipt
 
-You started with two lines of text. Now you can follow a play from its input through a state change to the screen, and tell which step needs fixing when the crowd sees the wrong score.
+1. Write a method that returns the whole receipt as a string, with one line per item and the total at the end. Check its result in a test.
+2. Reject a negative price. Verify that the order is unchanged after a rejected line.
+3. Add a discount as a `Func<decimal, decimal>` that is applied to the total. Test it with an empty order.
+4. Read lines such as `Coffee,3.00,2` from text. Decide what happens when a line can't be understood.
+5. Give a classmate a fresh order. Compare their paper trace against your program, one line at a time.
+
+You started with two lines of text. Now you can follow an order from its input through a calculation to the printed receipt, and tell which step needs fixing when the customer pays too little.

@@ -1,0 +1,70 @@
+# Records and structs
+
+Two receipts list one latte each. Are they the same order? For a stamp card we care about *which* card it is. For a line on a receipt we only care about *what it says*. A *record* is a class made for that second case.
+
+```csharp
+var first = new OrderLine("Latte", 1);
+var changed = first with { Quantity = 3 };
+Console.WriteLine(first.Quantity);
+Console.WriteLine(changed);
+Console.WriteLine(first == new OrderLine("Latte", 1));
+
+record OrderLine(string Item, int Quantity)
+{
+    public bool IsLarge() => Quantity >= 10;
+}
+```
+
+**Output**
+
+```text
+1
+OrderLine { Item = Latte, Quantity = 3 }
+True
+```
+
+## Describe the data once
+
+The parentheses after the name declare a constructor and two properties, `Item` and `Quantity`. The record also supplies a readable `ToString` and compares by value. Two separate objects with matching contents are equal. Change `record` to `class` and the comparison no longer succeeds, because two objects of a class are equal only if they are the same object.
+
+A record can have methods like any other class. `IsLarge` uses the quantity of whichever line you call it on.
+
+## Correct a copy
+
+The properties of a record can't be changed after construction. The `with` expression makes a copy and sets the properties you list. Everything else keeps its old value. The original remains available if the customer changes their mind.
+
+## Copy the whole value
+
+A `struct` is a value type, like `int`. Assigning it copies all of its contents instead of a reference. A `record struct` combines that with the convenience of a record.
+
+```csharp
+var cup = new Cup(250);
+var refill = cup;
+refill.Milliliters = 400;
+Console.WriteLine(cup.Milliliters);
+Console.WriteLine(refill.Milliliters);
+
+record struct Cup(int Milliliters);
+```
+
+**Output**
+
+```text
+250
+400
+```
+
+`refill` is a separate cup from the moment of the assignment. Compare that with the two names for one list in [Values and references](copies.qmd). A struct variable always holds a value, so it can't be null.
+
+Which should you choose? Start with a class when an object has behavior and changes over time. Use a record for data you want to compare and pass around. Structs suit small values, such as a coordinate or a color.
+
+## Practice with Sharplings
+
+- `09_records/records1.cs` — Compare identity with matching contents.
+- `09_records/records2.cs` — Check positional arguments against property order.
+- `09_records/records3.cs` — List which properties should differ from the template.
+- `09_records/records4.cs` — Infer each result type from the expression it returns.
+
+## Take stock
+
+A record compares what it contains. If two customers both order one latte, would a record alone tell you who gets which cup?

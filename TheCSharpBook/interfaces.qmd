@@ -1,56 +1,67 @@
-# Interfaces and capabilities
+# Interfaces
 
-We want to announce either a score or a timeout. The announcer shouldn't have to inspect every kind of object. What if each object could supply its own description?
+A receipt can list a drink, a gift card or a line of thanks. The printer shouldn't have to inspect every kind of object. What if each object could supply its own line?
 
 ```csharp
-static void Announce(IAnnouncement item)
+static void Print(IReceiptLine item)
 {
     Console.WriteLine(item.Describe());
 }
 
-Announce(new TimeoutCall("Owls"));
-Announce(new Buzzer());
+Print(new GiftCard("Mina"));
+Print(new ThankYou());
 
-interface IAnnouncement
+interface IReceiptLine
 {
-    string Describe() => "Time is up";
+    string Describe() => "Thank you";
 }
 
-record TimeoutCall(string Team) : IAnnouncement
+class GiftCard : IReceiptLine
 {
-    public string Describe() => $"Timeout for {Team}";
+    private readonly string recipient;
+
+    public GiftCard(string recipient)
+    {
+        this.recipient = recipient;
+    }
+
+    public string Describe() => $"Gift card for {recipient}";
 }
 
-record Buzzer : IAnnouncement;
+class ThankYou : IReceiptLine;
 ```
 
 **Output**
 
 ```text
-Timeout for Owls
-Time is up
+Gift card for Mina
+Thank you
 ```
 
 ## Call through a contract
 
-An *interface* names operations a type promises to support. `Announce` can accept either record because both declare that they implement `IAnnouncement`. Inside the method the compiler knows about `Describe`. It can't assume every announcement has a `Team`.
+An *interface* names operations a type promises to support. `Print` can accept either object because both classes declare that they implement `IReceiptLine`. Inside the method the compiler knows about `Describe`. It can't assume every line has a recipient. In the constructor, `this.recipient` means the field and `recipient` means the parameter.
 
-The timeout provides a public instance method with the required name, arguments and result. The buzzer relies on the default body in the interface. To call that default directly, give the variable the interface type, as in `IAnnouncement end = new Buzzer();` followed by `end.Describe()`. The default member is available through the interface.
+`GiftCard` provides a public method with the required name, parameters and result. `ThankYou` relies on the default body in the interface. A default method is available only through the interface. With `IReceiptLine end = new ThankYou();` you can call `end.Describe()`.
+
+## Depend on what you need
+
+`Print` works with classes that don't exist yet. Any new kind of line only has to keep the promise. This is the main reason to use interfaces. A method that saves a log message shouldn't care whether the message goes to the screen, to a file or into a list used by a test.
 
 ## Make a generic requirement explicit
 
-A generic method accepting an arbitrary `T` can't assume it can call `Describe`. After the parameter list, `where T : IAnnouncement` makes that promise explicit. Multiple interface names separated by commas require all their capabilities.
+A generic method accepting an arbitrary `T` can't assume it can call `Describe`. After the parameter list, `where T : IReceiptLine` makes that promise explicit. Multiple interface names separated by commas require all their capabilities.
 
-Use a plain interface parameter when you only need its operations. Preserve `T` when it matters that two values have the same concrete type, or when you want to return an object with its original type.
+Use a plain interface parameter when you only need its operations. Preserve `T` when you want to return an object with its original type.
 
 ## Practice with Sharplings
 
-- `15_interfaces/interfaces1.cs` — Follow the returned text through a call.
-- `15_interfaces/interfaces2.cs` — Compare the implementation signature with the contract.
-- `15_interfaces/interfaces3.cs` — Find where the default behavior lives.
-- `15_interfaces/interfaces4.cs` — Look for the capability shared by both arguments.
-- `15_interfaces/interfaces5.cs` — List all operations the generic body needs.
+- `17_interfaces/interfaces1.cs` — Compare the class with the promise it makes.
+- `17_interfaces/interfaces2.cs` — Follow each message through the interface.
+- `17_interfaces/interfaces3.cs` — Find where the default behavior lives.
+- `17_interfaces/interfaces4.cs` — Look for the capability shared by both arguments.
+- `17_interfaces/interfaces5.cs` — List all operations the generic body needs.
 
 ## Take stock
 
-An interface lets callers ask for behavior. Add a substitution announcement with player names. Which existing method can stay exactly as it is?
+An interface lets callers ask for behavior. Add a receipt line for a drink with a price. Which existing method can stay exactly as it is?

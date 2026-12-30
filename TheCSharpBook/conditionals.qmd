@@ -1,48 +1,48 @@
 # Choosing a path
 
-The scoreboard has room for one message. If we only ask whether the home team leads, a tie can look like an away win. Let's give the tie its own path.
+The sign on the door has room for one message. If we only ask whether there are free tables, a full café and a closed one look the same. Let's give each situation its own path.
 
 ```csharp
-static string Leader(int home, int away)
+static string Sign(int guests, int seats)
 {
-    if (home > away)
+    if (guests < seats)
     {
-        return "Home leads";
+        return "Come in";
     }
-    else if (home == away)
+    else if (guests == seats)
     {
-        return "Tied";
+        return "Just full";
     }
     else
     {
-        return "Away leads";
+        return "Too many guests";
     }
 }
 
-Console.WriteLine(Leader(8, 6));
-Console.WriteLine(Leader(8, 8));
-Console.WriteLine(Leader(8, 9));
+Console.WriteLine(Sign(8, 10));
+Console.WriteLine(Sign(10, 10));
+Console.WriteLine(Sign(11, 10));
 ```
 
 **Output**
 
 ```text
-Home leads
-Tied
-Away leads
+Come in
+Just full
+Too many guests
 ```
 
-## Trace a tie
+## Trace the boundary
 
-An `if` condition must produce a `bool`, either `true` or `false`. With 8 and 8, the first comparison is false. The second comparison, `==`, asks whether the scores are equal. It succeeds and `return` ends the call. The final `else` covers everything that remains.
+An `if` condition must produce a `bool`, either `true` or `false`. With 10 and 10, the first comparison is false. The second comparison, `==`, asks whether the numbers are equal. It succeeds and `return` ends the call. The final `else` covers everything that remains.
 
-Try changing `>` to `>=`. The program still compiles. Which line of output changes? The first matching branch wins, so the order of overlapping conditions matters.
+Try changing `<` to `<=`. The program still compiles. Which line of output changes? The first matching branch wins, so the order of overlapping conditions matters.
 
 ## Combine questions
 
-Use `&&` when both conditions must hold and `||` when either is enough. For example, `seconds == 0 && home == away` describes a tie at the buzzer. The right side is skipped when the left side already determines the result. A leading `!` reverses a Boolean.
+Use `&&` when both conditions must hold and `||` when either is enough. For example, `hour >= 8 && hour < 18` describes opening hours. The right side is skipped when the left side already determines the result. A leading `!` reverses a Boolean.
 
-For a choice among individual values, a switch expression can be easier to scan. In `points switch { 1 => "free throw", 2 => "basket", _ => "other" }`, the underscore catches remaining values. Every arm produces a string. In a switch statement, `default:` introduces the fallback group of statements.
+For a choice among individual values, a switch expression can be easier to scan. In `size switch { "S" => 3, "L" => 5, _ => 4 }`, the underscore catches remaining values. Every arm produces an integer. The arms are tried from top to bottom.
 
 ## Practice with Sharplings
 
@@ -52,4 +52,4 @@ For a choice among individual values, a switch expression can be easier to scan.
 
 ## Take stock
 
-A conditional selects a path based on a Boolean. How many calls would you need to visit every return in `Leader`? Which call would expose an accidental `>=`?
+A conditional selects a path based on a Boolean. How many calls would you need to visit every return in `Sign`? Which call would expose an accidental `<=`?

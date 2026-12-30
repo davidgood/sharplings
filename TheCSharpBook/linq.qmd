@@ -1,0 +1,68 @@
+# LINQ
+
+The owner wants a list of all sales of at least two dollars, in cents. A late sale arrives between the request and the printout. Should it appear in the report?
+
+```csharp
+List<int> sales = [1, 2, 3];
+var query = sales.Where(n => n >= 2)
+                 .Select(n => n * 100);
+var snapshot = query.ToList();
+sales.Add(2);
+Console.WriteLine(string.Join(", ", snapshot));
+Console.WriteLine(string.Join(", ", query));
+Console.WriteLine(query.Sum());
+```
+
+**Output**
+
+```text
+200, 300
+200, 300, 200
+700
+```
+
+## Ask when the work happens
+
+LINQ is a set of methods for querying data. Each one takes a lambda that says what to do with an item. `Where` keeps items for which the condition is true. `Select` turns each remaining sale into cents. Defining the query only saves the instructions for later.
+
+`ToList` executes those instructions and stores the results. Printing the query visits the source again, after the extra sale. `Sum` makes another pass. Try moving `sales.Add(2)` before `ToList` and predict both lines.
+
+## Sort and group
+
+```csharp
+string[] orders = ["tea", "latte", "tea", "mocha"];
+var groups = orders.GroupBy(name => name)
+                   .OrderByDescending(group => group.Count())
+                   .ThenBy(group => group.Key);
+foreach (var group in groups)
+    Console.WriteLine($"{group.Key}: {group.Count()}");
+```
+
+**Output**
+
+```text
+tea: 2
+latte: 1
+mocha: 1
+```
+
+`GroupBy` puts items with the same *key* together. `OrderByDescending` sorts the groups by size. `ThenBy` settles ties, here alphabetically. To keep the result as a dictionary, end the chain with `ToDictionary` and give it one lambda for the key and one for the value.
+
+## One step at a time
+
+Behind every `foreach` is an *enumerator*. It starts before the first item. Call `MoveNext()` and check its Boolean result before reading `Current`. After the last item, `MoveNext()` returns false.
+
+`Aggregate` carries a running result between steps. In `sales.Aggregate(10, (total, n) => total + n)`, the first argument is a ten-dollar float already in the till. For an empty input that's also the answer. For addition, starting at zero leaves the sum unchanged. Which starting value plays that role for multiplication?
+
+## Practice with Sharplings
+
+- `20_linq/linq1.cs` — Trace the first and last successful advance.
+- `20_linq/linq2.cs` — Filter while the items still have a price.
+- `20_linq/linq3.cs` — Consider an empty string before reading its first character.
+- `20_linq/linq4.cs` — Work out the result for an empty product.
+- `20_linq/linq5.cs` — Count matches within each collection before combining totals.
+- `20_linq/linq6.cs` — Pick the key to sort by and the key to group by.
+
+## Take stock
+
+A query can see changes made before enumeration. Which report should you store if you need to reproduce exactly what the owner saw yesterday?

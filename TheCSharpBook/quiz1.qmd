@@ -1,6 +1,6 @@
 # Quiz 1 — The price break {.unnumbered}
 
-A gym gives groups of **at least** twelve people a discount. A second gym gives the same discount to groups of **more than** twelve. Draw two columns and work out what happens for groups of 11, 12 and 13. Circle the one row where the gyms disagree.
+A museum gives groups of **at least** twelve people a discount. A second museum gives the same discount to groups of **more than** twelve. Draw two columns and work out what happens for groups of 11, 12 and 13. Circle the one row where the museums disagree.
 
 Now read the apple offer in the quiz. Underline the words that tell you which price applies at the boundary. Does the lower price apply to the whole order or just the extra items? Work out the totals on paper before choosing a comparison operator.
 

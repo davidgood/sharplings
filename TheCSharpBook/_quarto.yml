@@ -17,37 +17,40 @@ book:
         - functions.qmd
         - conditionals.qmd
         - quiz1.qmd
+        - types.qmd
+        - loops.qmd
+        - lists.qmd
+    - part: "Building your own types"
+      chapters:
+        - copies.qmd
+        - classes.qmd
+        - records.qmd
+        - enums.qmd
     - part: "Working with data"
       chapters:
-        - types.qmd
-        - lists.qmd
-        - copies.qmd
-        - structs.qmd
-        - enums.qmd
         - strings.qmd
         - namespaces.qmd
         - dictionaries.qmd
         - quiz2.qmd
-    - part: "Writing flexible code"
+    - part: "Writing dependable code"
       chapters:
         - optional.qmd
-        - errors.qmd
+        - exceptions.qmd
         - generics.qmd
         - interfaces.qmd
         - quiz3.qmd
-    - part: "Beyond the fundamentals"
-      chapters:
-        - lifetimes.qmd
         - tests.qmd
-        - iterators.qmd
-        - sharing.qmd
-        - tasks.qmd
-    - part: "Writing better C#"
+    - part: "Modern C#"
       chapters:
-        - calls.qmd
+        - delegates.qmd
+        - linq.qmd
+        - async.qmd
+    - part: "Finishing touches"
+      chapters:
         - diagnostics.qmd
         - conversions.qmd
         - summary.qmd
+        - spans.qmd
   appendices:
     - references.qmd
 

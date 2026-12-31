@@ -2,7 +2,7 @@
 
 A receipt can list a drink, a gift card or a line of thanks. The printer shouldn't have to inspect every kind of object. What if each object could supply its own line?
 
-```csharp
+```cs
 static void Print(IReceiptLine item)
 {
     Console.WriteLine(item.Describe());

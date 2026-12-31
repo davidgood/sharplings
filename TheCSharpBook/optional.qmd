@@ -2,7 +2,7 @@
 
 A customer who hasn't paid yet hasn't decided about a tip. A customer who paid and left nothing has decided. If we store zero for both, how will the waiter tell the difference?
 
-```csharp
+```cs
 static string Describe(int? tip)
 {
     if (tip is int amount)
@@ -35,7 +35,7 @@ Reading a member of null, such as the length of a missing name, throws a `NullRe
 
 Two operators handle the usual cases in very little space.
 
-```csharp
+```cs
 string? name = null;
 int? length = name?.Length;
 Console.WriteLine(length is null);

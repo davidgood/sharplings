@@ -2,7 +2,7 @@
 
 The café has a student discount and a happy hour. Each one is a small calculation, and next month there will be others. We'd like to write the price list once and hand it whichever rule applies today.
 
-```csharp
+```cs
 static void PrintPrices(int[] prices, Func<int, int> rule)
 {
     foreach (int price in prices)
@@ -40,7 +40,7 @@ The second call passes an ordinary method by name. `HalfPrice` without parenthes
 
 A lambda can use the variables around it, and it sees their current values.
 
-```csharp
+```cs
 int served = 0;
 Action serve = () => served++;
 serve();

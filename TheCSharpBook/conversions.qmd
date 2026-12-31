@@ -2,7 +2,7 @@
 
 The milk tank reports 2.75 liters. The order form wants a whole number. Should we order two or three? The computer will happily do either, so we have to say which.
 
-```csharp
+```cs
 double liters = 2.75;
 Console.WriteLine((int)liters);
 Console.WriteLine((int)Math.Round(liters));
@@ -37,7 +37,7 @@ Your own types can follow the pattern of `int.TryParse`. Give the type a static 
 
 A type can define how it converts to another.
 
-```csharp
+```cs
 Milliliters small = new Liters(0.25);
 Console.WriteLine(small.Amount);
 

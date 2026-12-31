@@ -97,6 +97,10 @@ Three quizzes along the way combine what you've learned.
 
 The [foreword](TheCSharpBook/foreword.qmd) explains who it's for and why it uses C#.
 
+The companion book passes axesCheck accessessibility checks. 
+
+<img src="images/axesCheck.png" alt="PDF output is fully accessible." width="500">
+
 ## Teach with it
 
 I'm a professor, and I use Sharplings in Intro to OOP I and II to get freshmen comfortable with C# before we design with objects. It works in class and at home, and the runner gives students feedback without waiting for me.

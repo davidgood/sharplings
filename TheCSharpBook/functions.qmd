@@ -4,7 +4,7 @@ The cashier updates the bill after every item. We'd like to give that operation 
 
 Here is the explicit entry point you'll see in the exercises. Start reading inside `Main` even though another method appears first.
 
-```csharp
+```cs
 class Till
 {
     static int AddItem(int bill, int price)

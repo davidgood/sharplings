@@ -4,7 +4,7 @@ The owner wants to know how the morning went. We recorded how many cups were sol
 
 An *array* holds a fixed number of elements of one type. A *tuple* groups a fixed set of values that can have different types. We'll use both to prepare the report.
 
-```csharp
+```cs
 int[] cups = [12, 9, 15, 8];
 int[] morning = cups[0..2];
 char size = 'L';
@@ -40,7 +40,7 @@ The `char` literal `'L'` represents one UTF-16 code unit. Double quotes would gi
 
 Three kinds of number cover most programs. An `int` holds whole numbers. A `double` holds measurements with a fraction. A `decimal` holds amounts of money, and its literals end in `m`.
 
-```csharp
+```cs
 Console.WriteLine(7 / 2);
 Console.WriteLine(7 / 2.0);
 Console.WriteLine(0.1 + 0.2 == 0.3);

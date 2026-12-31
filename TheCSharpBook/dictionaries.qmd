@@ -2,7 +2,7 @@
 
 At closing time the owner asks how many teas we sold. A list tells us what was sold first, second and third. To answer the question we'd like to look up an item by its name.
 
-```csharp
+```cs
 var sales = new[] { ("Tea", 2), ("Latte", 3), ("Tea", 1) };
 Dictionary<string, int> sold = [];
 foreach (var (item, count) in sales)

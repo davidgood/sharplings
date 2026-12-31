@@ -2,7 +2,7 @@
 
 The kitchen screen shows two kinds of news. An order needs an item and a size. The closing bell needs neither. How can one list hold both?
 
-```csharp
+```cs
 Message[] news = [new NewOrder("Latte", Size.Large), new Closing()];
 foreach (Message message in news)
 {

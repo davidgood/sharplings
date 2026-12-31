@@ -4,7 +4,7 @@ This chapter is optional. Nothing else in the book depends on it.
 
 An online order arrives as `A17:Latte`. We want the code in front of the colon. `Substring` would create a new string for it. For one order that's fine. For a million orders it creates a million small objects that somebody has to clean up.
 
-```csharp
+```cs
 static ReadOnlySpan<char> Code(ReadOnlySpan<char> order)
 {
     int colon = order.IndexOf(':');

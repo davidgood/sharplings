@@ -2,7 +2,7 @@
 
 After ten stamps, a customer gets a free coffee. We could keep the owner's name in one variable and the stamps in another. With fifty customers, which stamps belong to whom? A *class* keeps related data together with the methods that work on it.
 
-```csharp
+```cs
 var card = new StampCard("Mina");
 card.AddStamp();
 card.AddStamp();
@@ -55,7 +55,7 @@ A `static` member belongs to the class itself instead of to each object. If the 
 
 Iced drinks are prepared differently from hot ones, but both are drinks. A class can *inherit* from another and replace part of its behavior.
 
-```csharp
+```cs
 Drink[] orders = [new Drink(), new IcedDrink()];
 foreach (Drink drink in orders)
     Console.WriteLine(drink.Prepare());

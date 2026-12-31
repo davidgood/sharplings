@@ -2,7 +2,7 @@
 
 A customer reports that the tea timer rings one second early. Testing it only at the start won't catch that mistake. We need examples close to the instant the timer runs out.
 
-```csharp
+```cs
 static bool Rings(int seconds)
 {
     if (seconds < 0)

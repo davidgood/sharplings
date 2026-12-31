@@ -78,4 +78,10 @@ format:
         }
         </script>
   typst:
+    pdf-standard: ua-1
+    callout-icon: false
     toc-depth: 1
+    mainfont: "Garamond"
+    papersize: "a4"
+    template-partials:
+      - typst-show.typ

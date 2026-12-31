@@ -2,7 +2,7 @@
 
 The sign on the door has room for one message. If we only ask whether there are free tables, a full café and a closed one look the same. Let's give each situation its own path.
 
-```csharp
+```cs
 static string Sign(int guests, int seats)
 {
     if (guests < seats)

@@ -2,7 +2,7 @@
 
 A good barista starts the tea, then makes the coffee while the tea steeps. A program that waits for one job before starting the next wastes the same kind of time. Network requests and files involve a lot of waiting.
 
-```csharp
+```cs
 static async Task<string> Brew(string drink, int milliseconds)
 {
     await Task.Delay(milliseconds);
@@ -42,7 +42,7 @@ Avoid reading `Result` or calling `Wait()` on a task. Both block the thread unti
 
 Two doors count visitors at the same time. Both read 41, each adds one, and each writes 42. We've lost a visitor.
 
-```csharp
+```cs
 int visitors = 0;
 void Enter(int arrivals)
 {

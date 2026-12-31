@@ -2,7 +2,7 @@
 
 Someone types a quantity into the order form. The text might not be a number at all. It could also be a number the kitchen won't accept. Telling the customer which happened saves a second guess.
 
-```csharp
+```cs
 static string CheckQuantity(string text)
 {
     if (!int.TryParse(text, out int quantity))
@@ -34,7 +34,7 @@ The second check answers a different question. A hundred is a perfectly good int
 
 Some failures mean the calling code made a mistake. A method that can't do its job *throws* an exception. The exception interrupts normal execution and travels back through the callers until a matching `catch` handles it. If nobody does, the program stops.
 
-```csharp
+```cs
 static void Brew(int cups)
 {
     if (cups < 1) throw new ArgumentOutOfRangeException(nameof(cups));
@@ -75,7 +75,7 @@ Files and network connections must be closed when you're done, even after an exc
 
 When callers need to recognize one particular failure, give it a type of its own. An exception is a class that inherits from `Exception`.
 
-```csharp
+```cs
 try
 {
     throw new MachineBrokenException("No steam");

@@ -18,7 +18,7 @@ Before reading on, implement the first two rows in your scratch project. Use a r
 
 ## Run the order
 
-```csharp
+```cs
 var order = new Order();
 Show(order);
 order.Add(new OrderLine("Coffee", 3.00m, 2));

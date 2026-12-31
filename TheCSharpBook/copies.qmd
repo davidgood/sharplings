@@ -4,7 +4,7 @@ A regular keeps an open tab. The waiter wants to try out a change without touchi
 
 Draw one box for each list created below. Draw an arrow from each variable to the box it refers to.
 
-```csharp
+```cs
 List<string> tab = ["Tea", "Bagel"];
 var draft = tab;
 var backup = new List<string>(tab);

@@ -2,7 +2,7 @@
 
 The jug holds 900 milliliters of milk and every latte needs 200. How many can we make before someone has to go to the shop? We could copy the same line four times, but the answer changes with every jug.
 
-```csharp
+```cs
 int milk = 900;
 int lattes = 0;
 while (milk >= 200)
@@ -36,7 +36,7 @@ Remove the line that takes milk out of the jug. The condition stays true forever
 
 When you know how many rounds you need, `for` puts the start, the condition and the step on one line.
 
-```csharp
+```cs
 for (int table = 1; table <= 3; table++)
 {
     Console.WriteLine($"Wipe table {table}");
@@ -57,7 +57,7 @@ Change `<=` to `<`. The last table stays dirty. This is an *off-by-one error*, o
 
 `foreach` takes one element at a time from an array or another collection. You don't manage an index, so you can't get it wrong. Two keywords change the course of any loop. `continue` skips the rest of the current round. `break` leaves the loop.
 
-```csharp
+```cs
 string[] queue = ["tea", "", "latte", "closing", "mocha"];
 foreach (string order in queue)
 {

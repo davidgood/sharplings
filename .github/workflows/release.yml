@@ -41,19 +41,19 @@ jobs:
     needs: verify
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
 
-      - uses: actions/setup-dotnet@v5
+      - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: '11.0.x'
 
       - name: Pack the .NET tool
         run: dotnet pack Runner/Runner.csproj --configuration Release --output packages
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: sharplings-nuget
           path: packages/sharplings.*.nupkg
@@ -84,7 +84,7 @@ jobs:
           cd TheCSharpBook/_book
           zip -qr "$GITHUB_WORKSPACE/book/The-CSharp-Book-html.zip" .
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: companion-book
           path: book/

@@ -79,4 +79,7 @@ format:
         </script>
   typst:
     toc-depth: 1
-    papersize: us-letter
+    mainfont: "Garamond"
+    papersize: "a4"
+    template-partials:
+      - typst-show.typ

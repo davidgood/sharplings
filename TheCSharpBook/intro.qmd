@@ -20,7 +20,7 @@ The last command builds the project and runs the starter program. Look for `Hell
 
 Open `Program.cs` in a text editor. Replace its entire contents with the following program. Save it and run `dotnet run` again.
 
-```csharp
+```cs
 Console.WriteLine("Welcome to the Corner Café");
 Console.WriteLine("Open until six");
 ```
@@ -48,7 +48,7 @@ Use this scratch project for every complete program in the book, replacing `Prog
 
 The exercises show a little more of the machinery around your statements. Try this complete replacement for `Program.cs` in the scratch project.
 
-```csharp
+```cs
 class MenuBoard
 {
     public static void Main()

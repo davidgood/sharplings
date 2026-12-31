@@ -2,7 +2,7 @@
 
 Two receipts list one latte each. Are they the same order? For a stamp card we care about *which* card it is. For a line on a receipt we only care about *what it says*. A *record* is a class made for that second case.
 
-```csharp
+```cs
 var first = new OrderLine("Latte", 1);
 var changed = first with { Quantity = 3 };
 Console.WriteLine(first.Quantity);
@@ -37,7 +37,7 @@ The properties of a record can't be changed after construction. The `with` expre
 
 A `struct` is a value type, like `int`. Assigning it copies all of its contents instead of a reference. A `record struct` combines that with the convenience of a record.
 
-```csharp
+```cs
 var cup = new Cup(250);
 var refill = cup;
 refill.Milliliters = 400;

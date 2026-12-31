@@ -2,7 +2,7 @@
 
 A name comes in from the online order form with two extra spaces at either end. We want a tidy version for the cup and the original for our records. Can we keep both?
 
-```csharp
+```cs
 string raw = "  Mina  ";
 string clean = raw.Trim();
 Console.WriteLine($"[{raw}]");
@@ -32,7 +32,7 @@ A string is a sequence of characters. `clean[0]` is the `char` `'M'`, and `clean
 
 Longer pieces are often separated by a symbol. `Split` cuts at that symbol and `string.Join` glues pieces together.
 
-```csharp
+```cs
 string line = "milk;sugar;tea";
 string[] items = line.Split(';');
 Console.WriteLine(items.Length);

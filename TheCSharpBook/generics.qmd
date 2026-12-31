@@ -2,7 +2,7 @@
 
 One shelf label shows a price in whole dollars and another shows a name. Both have a position on the shelf. We could write two nearly identical types, or we could describe exactly which part varies.
 
-```csharp
+```cs
 var price = new Label<int>(2, 45);
 var name = new Label<string>(2, "Oat milk");
 Console.WriteLine(price.Value + 1);

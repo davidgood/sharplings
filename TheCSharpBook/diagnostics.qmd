@@ -6,7 +6,7 @@ First consider this **deliberately unsafe fragment**. In a nullable-enabled proj
 
 Here's a complete program that decides what to do in that case.
 
-```csharp
+```cs
 static void PrintLabel(string? name)
 {
     if (name is null)

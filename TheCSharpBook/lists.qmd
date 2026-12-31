@@ -4,7 +4,7 @@ An array has a fixed length. We can't predict how many sales a café will make i
 
 Let's turn individual sales into the running totals the till would have shown.
 
-```csharp
+```cs
 List<int> sales = [4, 3];
 sales.Add(5);
 List<int> history = [];

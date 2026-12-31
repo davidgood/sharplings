@@ -2,7 +2,7 @@
 
 The owner wants a list of all sales of at least two dollars, in cents. A late sale arrives between the request and the printout. Should it appear in the report?
 
-```csharp
+```cs
 List<int> sales = [1, 2, 3];
 var query = sales.Where(n => n >= 2)
                  .Select(n => n * 100);
@@ -29,7 +29,7 @@ LINQ is a set of methods for querying data. Each one takes a lambda that says wh
 
 ## Sort and group
 
-```csharp
+```cs
 string[] orders = ["tea", "latte", "tea", "mocha"];
 var groups = orders.GroupBy(name => name)
                    .OrderByDescending(group => group.Count())

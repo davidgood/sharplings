@@ -4,7 +4,7 @@ The café opens and nothing has been sold yet. We'll need to remember two number
 
 Read the first line aloud as "declare a whole number called coffees and start it at zero." That's a declaration with an initial value. Find the line where the count changes.
 
-```csharp
+```cs
 int coffees = 0;
 int teas = 0;
 const int largeOrder = 3;
@@ -39,7 +39,7 @@ A `const` declaration fixes a value at compile time. The size of a large order s
 
 A variable inside a method is a *local*. It exists from its declaration to the closing brace of the block around it. This region is its *scope*. Two statements in different blocks can see the same variable only if it was declared in a block that encloses both.
 
-```csharp
+```cs
 int total = 0;
 {
     int refill = 2;
